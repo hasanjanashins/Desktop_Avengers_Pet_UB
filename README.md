@@ -1,32 +1,35 @@
 # Desktop-PokemonPet
 
-A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pixel transparency (**GTK3 + GdkPixbuf** on Linux, **AppKit / Cocoa** on macOS). Summon animated pixel-art Pokemon directly onto your desktop with **zero window frame, zero titlebar, zero square outline, and zero drop shadow**, staying always on top without interrupting your workflow.
+A lightweight **Linux, macOS & Windows** desktop virtual-pet overlay using native per-pixel transparency (**GTK3 + GdkPixbuf** on Linux, **AppKit / Cocoa** on macOS, **Win32 `UpdateLayeredWindow`** on Windows). Summon animated Pokemon and classic cartoon buddies directly onto your desktop with **zero window frame, zero titlebar, zero square outline, and zero drop shadow**, staying always on top without interrupting your workflow.
 
 ---
 
 ## Features
 
-- **Pure Transparent Floating Sprites (Linux & macOS)**:
+- **Pure Transparent Floating Sprites (Linux, macOS & Windows)**:
   - **Linux**: GTK3 32-bit RGBA visual + undecorated window + transparent CSS + X11/XWayland `XFixes` click-through.
   - **macOS**: Native `NSPanel` (`NSWindowStyleMaskBorderless`, `opaque=False`, `clearColor`, `hasShadow=False`, `ignoresMouseEvents=True`, `NSApplicationActivationPolicyAccessory`).
-- **12 Animated Pixel-Art & Cartoon Desktop Buddies**: 8 Pokemon (Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, and Squirtle Squad with black sunglasses) plus 4 classic characters (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
+  - **Windows 10 / 11**: Native Win32 32-bit premultiplied BGRA layered window (`WS_EX_LAYERED` + `UpdateLayeredWindow`, `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, `WS_EX_NOACTIVATE`, `WS_EX_TRANSPARENT`) using Python's built-in `ctypes` + Pillow (no heavy GUI framework required).
+- **12 Animated Desktop Buddies with Proportional Widget Sizing**:
+  - **8 Pokemon** (Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, and Squirtle Squad with black sunglasses) plus **4 classic characters** (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
+  - **Scaled Widget Sizes**: **Mario**, **Luigi**, and **Snorlax** render larger than standard Pokemon (`154×154`–`156×156` canvas), and **Johnny Bravo** is the biggest widget (`178×178` canvas).
+- **Cel-Shaded Cartoon Action & Power Animations**:
+  - Smooth 4×-supersampled cartoon animations triggered on mouse-driven direction changes: Pikachu lightning bolts, Charmander fireballs, Meowth curved claw slashes, Snorlax snore bubble & `Z`s, Squirtle water gun, Psyduck psychic rings & teardrops, Bulbasaur spinning razor leaves, Jigglypuff musical notes, Johnny Bravo dance/jump, and Mario/Luigi jumping to bonk a `?` Question Block that pops out a **Super Mushroom** / **1-Up Mushroom**.
 - **Non-Intrusive Always-On-Top Overlay (Default)**:
   - **100% Click-Through & Scroll-Through**: Clicks, drags, text selection, and scrolling pass straight through the pet to apps underneath.
   - **Never Steals Focus**: Active editors, browsers, and terminals never lose keyboard focus.
-  - **Zero Dock / Taskbar / Switcher Clutter**: Hidden from Linux dock/Alt+Tab and macOS Dock/Cmd+Tab while staying always on top across all workspaces/Spaces.
+  - **Zero Dock / Taskbar / Switcher Clutter**: Hidden from Linux dock/Alt+Tab, macOS Dock/Cmd+Tab, and Windows Taskbar/Alt+Tab while staying always on top.
 - **3D Front-and-Back Depth Movement**:
   - Uses both **front** (`assets/<name>.gif`) and **back** (`assets/<name>_back.gif`) animated sprites.
   - Walking upward/away switches to the back sprite and shrinks smoothly (`0.76×`) for 3D perspective depth; walking downward/toward you switches to the front sprite and scales closer (`1.10×`).
 - **Modular Playful & Movement Animations** ([`pet_animations.py`](./pet_animations.py)):
-  - **Movement**: `animate_walk()` (step bounce & waddle), `animate_sprint()` (fast dash with pixel dust puffs), and `animate_depth_walk()` (3D front/back curved depth walks).
-  - **Playful Stationary & Hover Animations**: `animate_happy_hop()` (joyful hops with floating `♥`), `animate_spin_dance()` (360° 3D turnaround spin with `✦`), `animate_look_around()` (curious left/right/behind peek), `animate_wiggle_play()` (excited shimmy with `♪`), and `animate_cozy_nap()` (peaceful breathing bob with `zZ`).
-  - **Unpredictable Randomized Sequencing**: `BehaviorDirector` combines all movements and playful animations in a non-repeating weighted random order tailored to each Pokemon's personality.
-  - **Passive Cursor Avoidance & Hover Reactions**: Moving your mouse near a pet makes it playfully scurry away from the pointer while obeying active roaming rules (including the 5 cm top/left border band), and hovering triggers playful reactions even while click-through is active (`XQueryPointer` on Linux, `NSEvent.mouseLocation()` on macOS).
+  - **Movement**: `animate_walk()`, `animate_sprint()` (fast dash with cartoon dust puffs), and `animate_depth_walk()` (3D front/back curved depth walks).
+  - **Mouse-Triggered Powers & Dizzy Fall**: Moving your mouse near a pet triggers its signature cartoon power/jump/dance animation before scurrying away (`XQueryPointer`/Wayland motion sensor on Linux, `NSEvent.mouseLocation()` on macOS, `GetCursorPos` on Windows). Rapid direction reversals (> 6 changes within 5s by default) trigger a dizzy fall-and-lay-down animation.
 - **Activity-Aware Top & Left Border Mode**:
-  - **Active use (mouse/keyboard used within the last 60 seconds)**: Pets smoothly move to the top or left screen edge and stay confined within an L-shaped **5 cm** margin band along the top and left borders (computed from physical monitor dimensions in mm, falling back to 96 DPI).
+  - **Active use (mouse/keyboard used within the last 60 seconds)**: Pets smoothly move to the top or left screen edge and stay confined within an L-shaped **5 cm** margin band along the top and left borders (tracked via GNOME Mutter DBus / X11 `libXss` on Linux, CoreGraphics on macOS, and Win32 `GetLastInputInfo` on Windows).
   - **Idle (> 1 minute without mouse or keyboard activity)**: Pets automatically resume full-screen animations and roaming across the entire desktop.
 - **Optional Interactive Mode (`--interactive`)**: Re-enables direct dragging, hover-to-pause, double-click Poke Ball toggle, right-click close, and a subtle floating red `×` badge on hover.
-- **One-Script Install & Cleanup**: [`install.sh`](./install.sh) works on both Linux and macOS (Bash 3.2+ compatible), cleaning up old runtime state and generated files without resetting your pet settings.
+- **One-Script Install & Cleanup**: [`install.sh`](./install.sh) for Linux & macOS and [`install-windows.ps1`](./install-windows.ps1) / [`install-windows.bat`](./install-windows.bat) for Windows cleanly install or uninstall without touching your persistent settings file.
 
 ---
 
@@ -114,7 +117,73 @@ source ~/.zshrc
 
 ---
 
-## Clean Reinstall & Uninstall (Both OSes)
+## Installation — Windows
+
+### 1. Prerequisites
+- **Windows 10 or Windows 11** (64-bit or ARM64).
+- **Python 3.9+** — install from [python.org](https://www.python.org/downloads/windows/) (check **"Add python.exe to PATH"** during setup) or via `winget`:
+  ```powershell
+  winget install Python.Python.3.12
+  ```
+- No external GUI toolkit (PyQt/GTK/pywin32) is needed — Windows overlays use native Win32 layered windows (`UpdateLayeredWindow`) via Python's built-in `ctypes` plus `Pillow`.
+
+### 2. Install (From Scratch or Clean Reinstall)
+
+**Option A — PowerShell (recommended):**
+```powershell
+git clone https://github.com/psyduck-13/Desktop-PokemonPet.git
+cd Desktop-PokemonPet
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+**Option B — Command Prompt (`cmd`) or File Explorer:**
+```bat
+git clone https://github.com/psyduck-13/Desktop-PokemonPet.git
+cd Desktop-PokemonPet
+install-windows.bat
+```
+*(You can also double-click `install-windows.bat` directly in File Explorer.)*
+
+After installation finishes, **open a new PowerShell or Command Prompt window** so the updated User `PATH` takes effect, then run:
+```powershell
+spawn-pikachu
+spawn-mario
+spawn-luigi
+spawn-snorlax
+spawn-johnny-bravo
+
+# Launch all 12 buddies at once
+spawn-all
+
+# Stop running buddies
+stop-pokemon
+```
+
+### 3. What `install-windows.ps1` Sets Up on Windows
+- Automatically locates Python 3.9+ (`py -3`, `python`, or `python3`), or accepts `-Python <path>`.
+- Creates a clean local virtual environment at `win-env\` and installs [`requirements-windows.txt`](./requirements-windows.txt) (`Pillow`).
+- Validates all bundled sprites in `assets\` via `main.py --check-assets`.
+- Generates [`launch-windows.cmd`](./install-windows.ps1) (launches pets silently in the background via `pythonw.exe` with no console window, or runs in the foreground when `--debug`, `--stop`, `--list-pets`, or `--check-assets` is passed).
+- Creates `.cmd` command shims for all `spawn-*`, `spwan-*`, `spawn-all`, `stop-pokemon`, and `stop-all` commands in `%LOCALAPPDATA%\PokeDeskBuddy\bin` and adds that folder to your User `PATH`.
+
+### 4. Clean Reinstall & Uninstall on Windows
+
+Re-running the installer cleanly resets old launchers, `win-env\`, and runtime PID state while keeping your optional settings file at `%APPDATA%\poke-deskbuddy\config.json` intact:
+
+```powershell
+# Clean reinstall
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+
+# Specify an explicit Python interpreter
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Python C:\Python312\python.exe
+
+# Completely uninstall (removes command shims, PATH entry, win-env\, and runtime state)
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Uninstall
+```
+
+---
+
+## Clean Reinstall & Uninstall (Linux & macOS)
 
 Reinstall and uninstall both clean up the previous installation:
 - Stops running Desktop-PokemonPet instances
@@ -197,6 +266,7 @@ Create a JSON file at the default location for your platform:
 - **Linux:** `$XDG_CONFIG_HOME/poke-deskbuddy/config.json` if `XDG_CONFIG_HOME` is nonempty
   and absolute; otherwise `~/.config/poke-deskbuddy/config.json`.
 - **macOS:** `~/Library/Application Support/poke-deskbuddy/config.json` (ignores `XDG_CONFIG_HOME`).
+- **Windows:** `%APPDATA%\poke-deskbuddy\config.json` (fallback: `~\AppData\Roaming\poke-deskbuddy\config.json`).
 
 Include all five keys. These defaults preserve the usual pet behavior:
 
@@ -364,34 +434,55 @@ does not repair or remove it. `--list-pets`, `--check-assets`, and
 
 ---
 
+### Windows Troubleshooting
+
+- **`Python 3.9+ was not found`**:
+  - Install Python from [python.org](https://www.python.org/downloads/windows/) (check **"Add python.exe to PATH"**) or run `winget install Python.Python.3.12`, open a new terminal, and re-run `.\install-windows.bat`.
+  - Or pass your Python path explicitly:
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Python "C:\Users\<You>\AppData\Local\Programs\Python\Python312\python.exe"
+    ```
+- **PowerShell says `running scripts is disabled on this system`**:
+  - Use `.\install-windows.bat` or run PowerShell with `-ExecutionPolicy Bypass`:
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+    ```
+- **`spawn-pikachu` is not recognized after installing**:
+  - Open a **new** PowerShell or Command Prompt window so Windows reloads your updated User `PATH`, and verify `%LOCALAPPDATA%\PokeDeskBuddy\bin` exists.
+- **Pet does not appear on screen or closes immediately**:
+  - Run in foreground debug mode to view any Python errors directly:
+    ```powershell
+    spawn-mario --debug
+    ```
+  - Verify the Windows runtime inside `win-env\`:
+    ```powershell
+    .\win-env\Scripts\python.exe -c "import ctypes, win_overlay; from PIL import Image; print('Windows runtime OK')"
+    ```
+- **Moved or renamed the repository folder**:
+  - Re-run `.\install-windows.bat` from the new location to rebuild `win-env\` and refresh all `%LOCALAPPDATA%\PokeDeskBuddy\bin` shims.
+
+---
+
 ## Project Structure
 
 ```text
 Desktop-PokemonPet/
-├── main.py                  # Cross-platform CLI, PID manager & Linux GTK3 backend
-├── mac_overlay.py           # Native macOS AppKit/Cocoa transparent overlay backend
-├── pet_animations.py        # Modular walk/sprint/3D-depth/playful animations & BehaviorDirector
-├── pet_config.py            # Persistent JSON configuration defaults, validation & atomic persistence
-├── activity_monitor.py      # Cross-platform keyboard/mouse idle monitor & 5cm border math
-├── x11_overlay.py           # Linux X11/XWayland click-through, no-focus & passive cursor helper
-├── install.sh               # Cross-platform (Linux & macOS) installer and uninstaller
-├── build.sh                 # Wrapper delegating to install.sh
-├── requirements.txt         # Linux Python dependencies
-├── requirements-macos.txt   # macOS Python dependencies (Pillow + pyobjc-framework-Cocoa)
-└── assets/                  # Animated Gen V front & back Pokemon GIFs + poke-ball.png
-    ├── pikachu.gif / pikachu_back.gif
-    ├── bulbasaur.gif / bulbasaur_back.gif
-    ├── charmander.gif / charmander_back.gif
-    ├── jigglypuff.gif / jigglypuff_back.gif
-    ├── psyduck.gif / psyduck_back.gif
-    ├── snorlax.gif / snorlax_back.gif
-    ├── meowth.gif / meowth_back.gif
-    ├── squirtle.gif / squirtle_back.gif
-    ├── mario.gif / mario_back.gif / mario_dance.gif / mario_jump.gif
-    ├── luigi.gif / luigi_back.gif / luigi_dance.gif / luigi_jump.gif
-    ├── dexter.gif / dexter_back.gif
-    ├── johnnybravo.gif / johnnybravo_back.gif / johnnybravo_dance.gif / johnnybravo_jump.gif
-    └── poke-ball.png
+├── main.py                   # Cross-platform CLI, sizing, PID manager & Linux GTK3 backend
+├── mac_overlay.py            # Native macOS AppKit/Cocoa transparent overlay backend
+├── win_overlay.py            # Native Windows Win32 layered-window transparent overlay backend
+├── pet_animations.py         # Modular animations, cel-shaded cartoon effects & BehaviorDirector
+├── pet_config.py             # Persistent JSON configuration defaults, validation & atomic persistence
+├── activity_monitor.py       # Cross-platform keyboard/mouse idle monitor & 5cm border math
+├── x11_overlay.py            # Linux X11/XWayland click-through, no-focus & passive cursor helper
+├── install.sh                # Linux & macOS installer and uninstaller
+├── install-windows.ps1       # Windows 10/11 PowerShell installer and uninstaller
+├── install-windows.bat       # Windows Command Prompt / double-click installer wrapper
+├── build.sh                  # Wrapper delegating to install.sh
+├── config.example.json       # Example configuration with all core & optional keys
+├── requirements.txt          # Linux Python dependencies
+├── requirements-macos.txt    # macOS Python dependencies (Pillow + pyobjc-framework-Cocoa)
+├── requirements-windows.txt  # Windows Python dependencies (Pillow)
+└── assets/                   # Animated front/back/dance/jump GIFs + poke-ball.png
 ```
 
 ---

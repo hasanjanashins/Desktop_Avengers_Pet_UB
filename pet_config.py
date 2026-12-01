@@ -15,6 +15,12 @@ def default_config_path() -> str:
     """Get the absolute config directory path."""
     if sys.platform == "darwin":
         base = os.path.join(os.path.expanduser("~"), "Library", "Application Support")
+    elif sys.platform == "win32":
+        appdata = os.environ.get("APPDATA")
+        if appdata and os.path.isabs(appdata):
+            base = appdata
+        else:
+            base = os.path.join(os.path.expanduser("~"), "AppData", "Roaming")
     else:
         xdg = os.environ.get("XDG_CONFIG_HOME")
         if xdg and xdg.startswith("/"):  # use only if absolute

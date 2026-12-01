@@ -89,6 +89,20 @@ BASE_SPRITE_SIZE = 76
 POKEBALL_SIZE = 44
 TICK_MS = 50
 
+# Per-character (canvas_size, base_sprite_size) overrides.
+# Mario, Luigi, and Snorlax are larger than standard Pokemon; Johnny Bravo is the biggest widget.
+CHARACTER_WIDGET_SIZES = {
+    "mario": (154, 94),
+    "luigi": (154, 94),
+    "snorlax": (156, 98),
+    "johnnybravo": (178, 118),
+}
+
+
+def get_widget_dimensions(pokemon_name):
+    """Return (canvas_size, base_sprite_size) for the requested character."""
+    return CHARACTER_WIDGET_SIZES.get(pokemon_name, (CANVAS_SIZE, BASE_SPRITE_SIZE))
+
 _pid_file_path = None
 
 
@@ -150,6 +164,11 @@ def check_assets(*, json_output=False):
 
 
 def get_pid_dir():
+    if sys.platform == "win32":
+        local_app_data = os.environ.get("LOCALAPPDATA") or os.path.join(
+            os.path.expanduser("~"), "AppData", "Local"
+        )
+        return os.path.join(local_app_data, "poke-deskbuddy", "pids")
     state_home = os.environ.get("XDG_STATE_HOME") or os.path.join(
         os.path.expanduser("~"), ".local", "state"
     )
@@ -180,9 +199,36 @@ def cleanup_pid_file():
         _pid_file_path = None
 
 
+def _terminate_windows_pid(pid):
+    """Terminate a Windows process tree cleanly without flashing a console window."""
+    kwargs = {
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+    }
+    create_no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    if create_no_window:
+        kwargs["creationflags"] = create_no_window
+    try:
+        res = subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], **kwargs)
+        if res.returncode == 0:
+            return True
+    except OSError:
+        pass
+    try:
+        os.kill(pid, signal.SIGTERM)
+        return True
+    except OSError:
+        return False
+
+
 def stop_running_pets(target_pokemon=None):
     """Stop running PokeDeskBuddy instances cleanly (all or one Pokemon)."""
-    from x11_overlay import find_descendant_pids
+    is_windows = sys.platform == "win32"
+    find_descendant_pids = None
+    if not is_windows:
+        from x11_overlay import find_descendant_pids as _find_descendants
+
+        find_descendant_pids = _find_descendants
 
     pid_dir = get_pid_dir()
     stopped = 0
@@ -203,18 +249,23 @@ def stop_running_pets(target_pokemon=None):
                 continue
             if pid == os.getpid():
                 continue
-            for child_pid in sorted(find_descendant_pids(pid) - {pid}, reverse=True):
+            if is_windows:
+                if _terminate_windows_pid(pid):
+                    stopped += 1
+            else:
+                assert find_descendant_pids is not None
+                for child_pid in sorted(find_descendant_pids(pid) - {pid}, reverse=True):
+                    try:
+                        os.kill(child_pid, signal.SIGTERM)
+                    except OSError:
+                        pass
                 try:
-                    os.kill(child_pid, signal.SIGTERM)
+                    os.kill(pid, signal.SIGTERM)
+                    stopped += 1
+                except ProcessLookupError:
+                    pass
                 except OSError:
                     pass
-            try:
-                os.kill(pid, signal.SIGTERM)
-                stopped += 1
-            except ProcessLookupError:
-                pass
-            except OSError:
-                pass
             try:
                 os.remove(path)
             except OSError:
@@ -250,7 +301,9 @@ def load_pil_frames(path):
     return frames
 
 
-def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE):
+def composite_pose_image(
+    frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE, canvas_size=CANVAS_SIZE
+):
     """Composite a sprite frame with 3D depth scaling, walk bounce, tilt & emotes.
 
     Gen V front sprites naturally face left; back sprites naturally face right.
@@ -269,8 +322,8 @@ def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE)
 
     fw, fh = img.size
     base_scale = min(target_base / fw, target_base / fh) * pose.depth_scale
-    nw = max(4, min(CANVAS_SIZE - 8, round(fw * base_scale * pose.scale_x)))
-    nh = max(4, min(CANVAS_SIZE - 8, round(fh * base_scale * pose.scale_y)))
+    nw = max(4, min(canvas_size - 8, round(fw * base_scale * pose.scale_x)))
+    nh = max(4, min(canvas_size - 8, round(fh * base_scale * pose.scale_y)))
     scaled = img.resize((nw, nh), Image.Resampling.NEAREST)
 
     if abs(pose.tilt_deg) >= 1.0:
@@ -281,14 +334,15 @@ def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE)
         )
 
     sw, sh = scaled.size
-    canvas = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
     # Anchor feet near the bottom of the canvas so squash/stretch stays grounded
     # and hops rise smoothly upward without clipping.
-    ground_y = CANVAS_SIZE - 14
-    paste_x = round((CANVAS_SIZE - sw) / 2.0 + pose.offset_x)
-    paste_y = round(ground_y - sh + pose.offset_y)
-    paste_x = max(0, min(CANVAS_SIZE - sw, paste_x))
-    paste_y = max(0, min(CANVAS_SIZE - sh, paste_y))
+    offset_scale = canvas_size / float(CANVAS_SIZE)
+    ground_y = round(canvas_size * ((CANVAS_SIZE - 14.0) / float(CANVAS_SIZE)))
+    paste_x = round((canvas_size - sw) / 2.0 + pose.offset_x * offset_scale)
+    paste_y = round(ground_y - sh + pose.offset_y * offset_scale)
+    paste_x = max(0, min(canvas_size - sw, paste_x))
+    paste_y = max(0, min(canvas_size - sh, paste_y))
     canvas.paste(scaled, (paste_x, paste_y), scaled)
 
     draw_pixel_emote(canvas, pose.emote, pose.emote_progress, pose.facing_right)
@@ -406,6 +460,7 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     css_provider = Gtk.CssProvider()
     css_provider.load_from_data(css)
 
+    canvas_size, base_sprite_size = get_widget_dimensions(pokemon_name)
     window_title = f"Poke-DeskBuddy - {pokemon_name.title()}"
     window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
     window.set_title(window_title)
@@ -418,8 +473,8 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     window.set_skip_pager_hint(True)
     window.stick()
     window.set_type_hint(Gdk.WindowTypeHint.UTILITY)
-    window.set_default_size(CANVAS_SIZE, CANVAS_SIZE)
-    window.set_size_request(CANVAS_SIZE, CANVAS_SIZE)
+    window.set_default_size(canvas_size, canvas_size)
+    window.set_size_request(canvas_size, canvas_size)
 
     if not interactive:
         window.set_accept_focus(False)
@@ -482,14 +537,14 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     ) = get_workarea_and_metrics()
     min_x = float(area_x)
     min_y = float(area_y)
-    max_x = float(max(area_x, area_x + area_w - CANVAS_SIZE))
-    max_y = float(max(area_y, area_y + area_h - CANVAS_SIZE))
+    max_x = float(max(area_x, area_x + area_w - canvas_size))
+    max_y = float(max(area_y, area_y + area_h - canvas_size))
     left_max_x, top_max_y = compute_active_border_limits(
         min_x,
         min_y,
         max_x,
         max_y,
-        CANVAS_SIZE,
+        canvas_size,
         band_cm=float(get_config_value(settings, "active_border_band_cm")),
         monitor_width_px=mon_w_px,
         monitor_height_px=mon_h_px,
@@ -580,7 +635,10 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
         window.add(image)
 
     ball_canvas = composite_pose_image(
-        ball_frames[0][0], Pose(view="front", facing_right=False), target_base=POKEBALL_SIZE
+        ball_frames[0][0],
+        Pose(view="front", facing_right=False),
+        target_base=POKEBALL_SIZE,
+        canvas_size=canvas_size,
     )
     ball_pixbuf = pil_to_pixbuf(ball_canvas, GdkPixbuf, GLib)
     image.set_from_pixbuf(ball_pixbuf)
@@ -604,7 +662,9 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
             state["frame_elapsed_ms"] = 0.0
             state["last_view"] = pose.view
         frame_rgba, _dur = frames[state["frame_idx"] % len(frames)]
-        canvas = composite_pose_image(frame_rgba, pose, target_base=BASE_SPRITE_SIZE)
+        canvas = composite_pose_image(
+            frame_rgba, pose, target_base=base_sprite_size, canvas_size=canvas_size
+        )
         image.set_from_pixbuf(pil_to_pixbuf(canvas, GdkPixbuf, GLib))
 
     def _scale_x11_pointer(raw_px, raw_py):
@@ -680,15 +740,15 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
         if pos is None:
             return
         px, py = _scale_x11_pointer(pos[0], pos[1])
-        margin = 16
+        margin = round(16 * (canvas_size / float(CANVAS_SIZE)))
         inside = (
-            ctx.x + margin <= px <= ctx.x + CANVAS_SIZE - margin
-            and ctx.y + margin <= py <= ctx.y + CANVAS_SIZE - margin
+            ctx.x + margin <= px <= ctx.x + canvas_size - margin
+            and ctx.y + margin <= py <= ctx.y + canvas_size - margin
         )
         if inside and not state["cursor_was_inside"]:
             director.trigger_hover_play()
         state["cursor_was_inside"] = inside
-        if director.evade_pointer(px, py, canvas_size=CANVAS_SIZE):
+        if director.evade_pointer(px, py, canvas_size=canvas_size):
             trigger_dodge_passthrough()
 
     def main_loop_tick():
@@ -864,7 +924,7 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
             if state["closing"] or state["is_withdrawn"]:
                 return False
             px, py = float(event.x_root), float(event.y_root)
-            if director.evade_pointer(px, py, canvas_size=CANVAS_SIZE):
+            if director.evade_pointer(px, py, canvas_size=canvas_size):
                 trigger_dodge_passthrough()
                 prev_x, prev_y = round(ctx.x), round(ctx.y)
                 pose = director.step()
@@ -912,7 +972,11 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Launch a Pokemon desktop buddy.")
-    command_pokemon = COMMAND_POKEMON.get(os.path.basename(sys.argv[0]))
+    prog_name = os.path.basename(sys.argv[0].replace("\\", "/"))
+    command_pokemon = COMMAND_POKEMON.get(prog_name)
+    if command_pokemon is None:
+        prog_stem = os.path.splitext(prog_name)[0].lower()
+        command_pokemon = COMMAND_POKEMON.get(prog_stem)
     parser.add_argument(
         "pokemon",
         nargs="?",
@@ -979,12 +1043,21 @@ def parse_args():
 
 
 def launch_all(interactive=False, *, config_path=None):
-    command = [sys.executable, os.path.abspath(__file__)]
+    executable = sys.executable
+    popen_kwargs = {}
+    if sys.platform == "win32":
+        pythonw = os.path.join(os.path.dirname(executable), "pythonw.exe")
+        if os.path.basename(executable).lower() == "python.exe" and os.path.isfile(pythonw):
+            executable = pythonw
+        create_no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        if create_no_window:
+            popen_kwargs["creationflags"] = create_no_window
+    command = [executable, os.path.abspath(__file__)]
     extra_flags = ["--interactive"] if interactive else []
     if config_path is not None:
         extra_flags.extend(["--config", config_path])
     for pokemon_name in POKEMON:
-        subprocess.Popen(command + [pokemon_name] + extra_flags)
+        subprocess.Popen(command + [pokemon_name] + extra_flags, **popen_kwargs)
 
 
 def main():
@@ -1009,8 +1082,11 @@ def main():
         print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
         return 0
 
-    if sys.platform != "darwin" and not sys.platform.startswith("linux"):
-        print(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)", file=sys.stderr)
+    if sys.platform not in ("darwin", "win32") and not sys.platform.startswith("linux"):
+        print(
+            f"Unsupported platform: {sys.platform} (supported: Linux, macOS, Windows)",
+            file=sys.stderr,
+        )
         return 1
 
     from pet_config import default_config_path, load_config
@@ -1027,6 +1103,7 @@ def main():
         return 0
 
     register_pid_file(args.resolved_pokemon)
+    canvas_size, base_sprite_size = get_widget_dimensions(args.resolved_pokemon)
     if sys.platform == "darwin":
         from mac_overlay import run_mac_pet_window
 
@@ -1035,8 +1112,23 @@ def main():
             interactive=args.interactive,
             assets_dir=os.path.join(get_project_dir(), "assets"),
             pokemon_map=POKEMON,
-            canvas_size=CANVAS_SIZE,
-            base_sprite_size=BASE_SPRITE_SIZE,
+            canvas_size=canvas_size,
+            base_sprite_size=base_sprite_size,
+            pokeball_size=POKEBALL_SIZE,
+            load_pil_frames=load_pil_frames,
+            composite_pose_image=composite_pose_image,
+            config=config,
+        )
+    elif sys.platform == "win32":
+        from win_overlay import run_win_pet_window
+
+        run_win_pet_window(
+            args.resolved_pokemon,
+            interactive=args.interactive,
+            assets_dir=os.path.join(get_project_dir(), "assets"),
+            pokemon_map=POKEMON,
+            canvas_size=canvas_size,
+            base_sprite_size=base_sprite_size,
             pokeball_size=POKEBALL_SIZE,
             load_pil_frames=load_pil_frames,
             composite_pose_image=composite_pose_image,

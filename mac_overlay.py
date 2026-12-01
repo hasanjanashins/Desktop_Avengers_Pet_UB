@@ -168,6 +168,7 @@ def run_mac_pet_window(
         ball_frames[0][0],
         Pose(view="front", facing_right=False),
         target_base=pokeball_size,
+        canvas_size=canvas_size,
     )
     ball_nsimage = _pil_to_nsimage(ball_canvas, AppKit, Foundation)
 
@@ -239,7 +240,9 @@ def run_mac_pet_window(
             state["frame_elapsed_ms"] = 0.0
             state["last_view"] = pose.view
         frame_rgba, _ = frames[state["frame_idx"] % len(frames)]
-        canvas = composite_pose_image(frame_rgba, pose, target_base=base_sprite_size)
+        canvas = composite_pose_image(
+            frame_rgba, pose, target_base=base_sprite_size, canvas_size=canvas_size
+        )
         state["current_nsimage"] = _pil_to_nsimage(canvas, AppKit, Foundation)
 
     def toggle_pokeball():

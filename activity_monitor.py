@@ -49,6 +49,13 @@ class _CGSize(Structure):
     ]
 
 
+class _LASTINPUTINFO(Structure):
+    _fields_ = [
+        ("cbSize", c_uint32),
+        ("dwTime", c_uint32),
+    ]
+
+
 _XErrorHandler = ctypes.CFUNCTYPE(c_int, c_void_p, c_void_p)
 _IGNORE_X_ERROR = _XErrorHandler(lambda _dpy, _err: 0)
 
@@ -129,6 +136,28 @@ def get_macos_display_size_mm(display_id: int) -> Optional[Tuple[float, float]]:
     return None
 
 
+def get_windows_display_size_mm() -> Optional[Tuple[float, float]]:
+    """Return physical (width_mm, height_mm) for the primary Windows display."""
+    if sys.platform != "win32":
+        return None
+    try:
+        user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+        gdi32 = ctypes.windll.gdi32  # type: ignore[attr-defined]
+        hdc = user32.GetDC(0)
+        if not hdc:
+            return None
+        try:
+            horz_mm = int(gdi32.GetDeviceCaps(hdc, 4))  # HORZSIZE
+            vert_mm = int(gdi32.GetDeviceCaps(hdc, 6))  # VERTSIZE
+            if horz_mm > 0 and vert_mm > 0:
+                return float(horz_mm), float(vert_mm)
+        finally:
+            user32.ReleaseDC(0, hdc)
+    except Exception:
+        pass
+    return None
+
+
 class UserActivityMonitor:
     """Passively queries system-wide mouse and keyboard idle duration."""
 
@@ -143,6 +172,8 @@ class UserActivityMonitor:
         self._mutter_disabled = False
         self._mutter_failures = 0
         self._cg = None
+        self._win_user32 = None
+        self._win_kernel32 = None
 
         if sys.platform.startswith("linux"):
             self._init_mutter_dbus()
@@ -154,6 +185,8 @@ class UserActivityMonitor:
                 self._init_x11_xss()
         elif sys.platform == "darwin":
             self._init_macos_cg()
+        elif sys.platform == "win32":
+            self._init_windows_input()
 
     def _init_x11_xss(self) -> None:
         if not os.environ.get("DISPLAY"):
@@ -242,6 +275,20 @@ class UserActivityMonitor:
         except OSError:
             self._cg = None
 
+    def _init_windows_input(self) -> None:
+        try:
+            user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+            kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+            user32.GetLastInputInfo.argtypes = [POINTER(_LASTINPUTINFO)]
+            user32.GetLastInputInfo.restype = c_int
+            kernel32.GetTickCount.argtypes = []
+            kernel32.GetTickCount.restype = c_uint32
+            self._win_user32 = user32
+            self._win_kernel32 = kernel32
+        except Exception:
+            self._win_user32 = None
+            self._win_kernel32 = None
+
     def _query_x11_idle_seconds(self) -> Optional[float]:
         if not self._dpy or not self._xss or not self._xss_info:
             return None
@@ -296,6 +343,20 @@ class UserActivityMonitor:
             pass
         return None
 
+    def _query_windows_idle_seconds(self) -> Optional[float]:
+        if self._win_user32 is None or self._win_kernel32 is None:
+            return None
+        try:
+            info = _LASTINPUTINFO()
+            info.cbSize = ctypes.sizeof(_LASTINPUTINFO)
+            if self._win_user32.GetLastInputInfo(byref(info)):
+                now_ms = int(self._win_kernel32.GetTickCount())
+                elapsed_ms = (now_ms - int(info.dwTime)) & 0xFFFFFFFF
+                return float(elapsed_ms) / 1000.0
+        except Exception:
+            pass
+        return None
+
     def get_idle_seconds(self) -> Optional[float]:
         """Return seconds since the last mouse or keyboard input, or None if unavailable."""
         if sys.platform.startswith("linux"):
@@ -307,6 +368,8 @@ class UserActivityMonitor:
             return self._query_x11_idle_seconds()
         if sys.platform == "darwin":
             return self._query_macos_idle_seconds()
+        if sys.platform == "win32":
+            return self._query_windows_idle_seconds()
         return None
 
     def is_user_active(self) -> bool:

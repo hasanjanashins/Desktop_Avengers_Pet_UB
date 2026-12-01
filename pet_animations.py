@@ -1705,19 +1705,561 @@ class BehaviorDirector:
 # ---------------------------------------------------------------------------
 
 
+def _scale_rgba(col: Tuple[int, int, int, int], alpha_factor: float) -> Tuple[int, int, int, int]:
+    return (col[0], col[1], col[2], max(0, min(255, int(round(col[3] * alpha_factor)))))
+
+
+def _draw_cartoon_star(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    outer_r: float,
+    inner_r: float,
+    points: int,
+    rotation: float,
+    fill: Tuple[int, int, int, int],
+    outline: Tuple[int, int, int, int],
+    outline_w: float,
+    S: int,
+    highlight: Optional[Tuple[int, int, int, int]] = None,
+) -> None:
+    """Draw a smooth outlined 4-point or 5-point cartoon star on a supersampled canvas."""
+    verts = []
+    total = points * 2
+    for idx in range(total):
+        ang = rotation + idx * (math.pi / points) - math.pi / 2.0
+        rad = outer_r if idx % 2 == 0 else inner_r
+        verts.append(((cx + math.cos(ang) * rad) * S, (cy + math.sin(ang) * rad) * S))
+    draw.polygon(verts, fill=fill)
+    if highlight is not None and inner_r >= 1.5:
+        hr = inner_r * 0.58
+        draw.ellipse(
+            ((cx - hr) * S, (cy - hr) * S, (cx + hr) * S, (cy + hr) * S),
+            fill=highlight,
+        )
+    if outline[3] > 0 and outline_w > 0:
+        closed = verts + [verts[0]]
+        draw.line(closed, fill=outline, width=max(1, int(round(outline_w * S))), joint="curve")
+
+
+def _draw_cartoon_z(
+    draw: ImageDraw.ImageDraw,
+    x: float,
+    y: float,
+    size: float,
+    fill: Tuple[int, int, int, int],
+    outline: Tuple[int, int, int, int],
+    S: int,
+) -> None:
+    """Draw a bold comic-style outlined 'Z'."""
+    pts = [
+        (x * S, y * S),
+        ((x + size) * S, (y - size * 0.08) * S),
+        ((x + size * 0.10) * S, (y + size * 0.95) * S),
+        ((x + size * 1.05) * S, (y + size * 0.88) * S),
+    ]
+    outer_w = max(2, int(round(size * 0.36 * S)))
+    inner_w = max(1, int(round(size * 0.20 * S)))
+    draw.line(pts, fill=outline, width=outer_w, joint="curve")
+    for px, py in pts:
+        r = outer_w * 0.48
+        draw.ellipse((px - r, py - r, px + r, py + r), fill=outline)
+    draw.line(pts, fill=fill, width=inner_w, joint="curve")
+    for px, py in pts:
+        r = inner_w * 0.48
+        draw.ellipse((px - r, py - r, px + r, py + r), fill=fill)
+
+
+def _draw_cartoon_note(
+    draw: ImageDraw.ImageDraw,
+    x: float,
+    y: float,
+    scale: float,
+    fill: Tuple[int, int, int, int],
+    outline: Tuple[int, int, int, int],
+    S: int,
+    beamed: bool = False,
+) -> None:
+    """Draw a smooth cel-shaded cartoon musical note (single eighth or double beamed)."""
+    ink_w = max(1, int(round(1.3 * scale * S)))
+    stem_w = max(1, int(round(2.1 * scale * S)))
+    head_rx = 3.4 * scale
+    head_ry = 2.5 * scale
+
+    def _head(hx: float, hy: float) -> None:
+        # Slightly tilted cartoon oval note head
+        pts = []
+        tilt = -0.35
+        ct, st = math.cos(tilt), math.sin(tilt)
+        for i in range(18):
+            a = i * (math.tau / 18.0)
+            lx = math.cos(a) * head_rx
+            ly = math.sin(a) * head_ry
+            px = hx + lx * ct - ly * st
+            py = hy + lx * st + ly * ct
+            pts.append((px * S, py * S))
+        draw.polygon(pts, fill=fill)
+        draw.line(pts + [pts[0]], fill=outline, width=ink_w, joint="curve")
+        # Glossy white catchlight dot
+        gx = (hx - head_rx * 0.28) * S
+        gy = (hy - head_ry * 0.26) * S
+        gr = max(1.0, 0.85 * scale * S)
+        draw.ellipse((gx - gr, gy - gr, gx + gr, gy + gr), fill=(255, 255, 255, min(230, fill[3])))
+
+    if beamed:
+        h1x, h1y = x, y + 8.0 * scale
+        h2x, h2y = x + 8.5 * scale, y + 6.4 * scale
+        s1_top = ((h1x + head_rx * 0.78) * S, (y - 1.0 * scale) * S)
+        s1_bot = ((h1x + head_rx * 0.78) * S, (h1y - 0.5 * scale) * S)
+        s2_top = ((h2x + head_rx * 0.78) * S, (y - 2.6 * scale) * S)
+        s2_bot = ((h2x + head_rx * 0.78) * S, (h2y - 0.5 * scale) * S)
+        # Outlined stems & slanted top beam
+        beam = [
+            (s1_top[0] - 0.6 * S, s1_top[1] - 0.6 * S),
+            (s2_top[0] + 0.6 * S, s2_top[1] - 0.6 * S),
+            (s2_top[0] + 0.6 * S, s2_top[1] + 2.6 * scale * S),
+            (s1_top[0] - 0.6 * S, s1_top[1] + 2.6 * scale * S),
+        ]
+        draw.line([s1_bot, s1_top], fill=outline, width=stem_w + ink_w * 2)
+        draw.line([s2_bot, s2_top], fill=outline, width=stem_w + ink_w * 2)
+        draw.polygon(beam, fill=fill)
+        draw.line(beam + [beam[0]], fill=outline, width=ink_w, joint="curve")
+        draw.line([s1_bot, s1_top], fill=fill, width=stem_w)
+        draw.line([s2_bot, s2_top], fill=fill, width=stem_w)
+        _head(h1x, h1y)
+        _head(h2x, h2y)
+    else:
+        hx, hy = x, y + 8.0 * scale
+        sx = hx + head_rx * 0.78
+        s_top = (sx * S, (y - 1.6 * scale) * S)
+        s_bot = (sx * S, (hy - 0.5 * scale) * S)
+        flag_pts = [
+            (sx * S, (y - 1.6 * scale) * S),
+            ((sx + 5.0 * scale) * S, (y + 0.6 * scale) * S),
+            ((sx + 5.8 * scale) * S, (y + 4.4 * scale) * S),
+            ((sx + 3.2 * scale) * S, (y + 2.2 * scale) * S),
+            (sx * S, (y + 1.4 * scale) * S),
+        ]
+        draw.line([s_bot, s_top], fill=outline, width=stem_w + ink_w * 2)
+        draw.polygon(flag_pts, fill=fill)
+        draw.line(flag_pts + [flag_pts[0]], fill=outline, width=ink_w, joint="curve")
+        draw.line([s_bot, s_top], fill=fill, width=stem_w)
+        _head(hx, hy)
+
+
+def _draw_cartoon_teardrop(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    rx: float,
+    ry: float,
+    angle: float,
+    fill: Tuple[int, int, int, int],
+    outline: Tuple[int, int, int, int],
+    S: int,
+) -> None:
+    """Draw a pointed glossy anime teardrop oriented along `angle` (0 = pointing up)."""
+    pts = []
+    ca, sa = math.cos(angle), math.sin(angle)
+    for i in range(24):
+        t = i * (math.tau / 24.0)
+        # Smooth teardrop curve: pointed at top (-ry), plump at bottom (+ry)
+        lx = math.sin(t) * (0.55 + 0.45 * math.sin(t * 0.5)) * rx * 1.25
+        # Use standard teardrop parameterization: x = sin(t)*(1-cos(t))/2, y = -cos(t)
+        lx = math.sin(t) * ((1.0 - math.cos(t)) * 0.62) * rx
+        ly = -math.cos(t) * ry
+        px = cx + lx * ca - ly * sa
+        py = cy + lx * sa + ly * ca
+        pts.append((px * S, py * S))
+    draw.polygon(pts, fill=fill)
+    draw.line(pts + [pts[0]], fill=outline, width=max(1, int(round(1.1 * S))), joint="curve")
+    # Glossy white catchlight on the plump lower belly
+    gx = cx + (-rx * 0.25) * ca - (ry * 0.25) * sa
+    gy = cy + (-rx * 0.25) * sa + (ry * 0.25) * ca
+    gr = max(1.0, min(rx, ry) * 0.28 * S)
+    draw.ellipse((gx * S - gr, gy * S - gr, gx * S + gr, gy * S + gr), fill=(248, 254, 255, min(245, fill[3])))
+
+
+def _draw_cartoon_heart(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    size: float,
+    fill: Tuple[int, int, int, int],
+    hi_fill: Tuple[int, int, int, int],
+    outline: Tuple[int, int, int, int],
+    S: int,
+) -> None:
+    """Draw a smooth glossy cartoon heart."""
+    pts = []
+    for i in range(32):
+        t = i * (math.tau / 32.0)
+        hx = 16.0 * (math.sin(t) ** 3)
+        hy = -(13.0 * math.cos(t) - 5.0 * math.cos(2 * t) - 2.0 * math.cos(3 * t) - math.cos(4 * t))
+        pts.append(((cx + hx * (size / 16.0)) * S, (cy + hy * (size / 16.0)) * S))
+    draw.polygon(pts, fill=fill)
+    # Glossy top-left shine dot
+    draw.ellipse(
+        (
+            (cx - size * 0.52) * S,
+            (cy - size * 0.48) * S,
+            (cx - size * 0.18) * S,
+            (cy - size * 0.18) * S,
+        ),
+        fill=hi_fill,
+    )
+    draw.line(pts + [pts[0]], fill=outline, width=max(1, int(round(1.4 * S))), joint="curve")
+
+
+def _draw_tapered_ribbon(
+    draw: ImageDraw.ImageDraw,
+    spine: list,
+    max_half_w: float,
+    fill: Tuple[int, int, int, int],
+    S: int,
+) -> None:
+    """Draw a smooth tapered anime crescent/slash polygon along a polyline spine."""
+    if len(spine) < 2:
+        return
+    left_pts = []
+    right_pts = []
+    n = len(spine)
+    for i, (px, py) in enumerate(spine):
+        frac = i / max(1, n - 1)
+        # Taper smoothly to razor points at both ends
+        hw = max_half_w * math.sin(frac * math.pi)
+        if i == 0:
+            tx, ty = spine[1][0] - px, spine[1][1] - py
+        elif i == n - 1:
+            tx, ty = px - spine[i - 1][0], py - spine[i - 1][1]
+        else:
+            tx, ty = spine[i + 1][0] - spine[i - 1][0], spine[i + 1][1] - spine[i - 1][1]
+        mag = math.hypot(tx, ty) or 1.0
+        nx, ny = -ty / mag, tx / mag
+        left_pts.append(((px + nx * hw) * S, (py + ny * hw) * S))
+        right_pts.append(((px - nx * hw) * S, (py - ny * hw) * S))
+    poly = left_pts + list(reversed(right_pts))
+    draw.polygon(poly, fill=fill)
+
+
+def _draw_cartoon_brick_mushroom(
+    overlay: Image.Image,
+    draw: ImageDraw.ImageDraw,
+    w: int,
+    h: int,
+    p: float,
+    is_1up: bool,
+    S: int,
+) -> None:
+    """Draw a smooth cel-shaded cartoon ? Question Block bumped from below -> Mushroom pops out!"""
+    hit_t = 0.35
+    was_hit = p >= hit_t
+    bump_y = 0.0
+    squash_x = 0.0
+    if hit_t <= p <= 0.56:
+        bp = (p - hit_t) / (0.56 - hit_t)
+        bump_wave = math.sin(bp * math.pi)
+        bump_y = -bump_wave * 7.5
+        squash_x = bump_wave * 1.4
+
+    bw = 25.0 + squash_x * 2.0
+    bh = 24.0 - squash_x * 0.9
+    bx = w * 0.5 - bw * 0.5
+    by = 20.5 + bump_y
+    block_top_px = int(round(by * S))
+
+    # 1. Draw the Cartoon Mushroom on a cropped layer clipped cleanly at the block top edge!
+    if p >= 0.40:
+        mp = min(1.0, (p - 0.40) / 0.36)
+        hop_out = (
+            math.sin(min(1.0, max(0.0, (p - 0.76) / 0.24)) * math.pi) * 3.4
+            if p > 0.76
+            else 0.0
+        )
+        # Subtle cartoon bounce stretch as the mushroom pops out
+        pop_scale_x = 1.0 + (math.sin(mp * math.pi) * 0.06 if mp < 1.0 else 0.0)
+        mx = w * 0.5
+        my = max(1.0, by + 2.5 - mp * 19.0 - hop_out)
+
+        m_layer = Image.new("RGBA", overlay.size, (0, 0, 0, 0))
+        mdraw = ImageDraw.Draw(m_layer, "RGBA")
+        ink = (34, 22, 18, 255)
+        ink_w = max(2, int(round(1.55 * S)))
+
+        # Colors: Red Super Mushroom (Mario) vs Emerald 1-Up Mushroom (Luigi)
+        if not is_1up:
+            cap_base = (238, 42, 42, 255)
+            cap_shade = (186, 20, 28, 255)
+            cap_hi = (255, 118, 108, 185)
+        else:
+            cap_base = (44, 202, 68, 255)
+            cap_shade = (22, 148, 44, 255)
+            cap_hi = (140, 245, 145, 185)
+        stem_base = (255, 232, 194, 255)
+        stem_shade = (238, 196, 148, 255)
+
+        # Plump rounded cartoon stem
+        st_rx = 6.2 * pop_scale_x
+        st_top = my + 8.5
+        st_bot = my + 18.0
+        mdraw.rounded_rectangle(
+            ((mx - st_rx) * S, st_top * S, (mx + st_rx) * S, st_bot * S),
+            radius=int(round(3.8 * S)),
+            fill=stem_base,
+        )
+        # Warm shadow band along stem top (cast by cap overhang) & bottom right
+        mdraw.rectangle(
+            ((mx - st_rx + 0.8) * S, st_top * S, (mx + st_rx - 0.8) * S, (st_top + 2.5) * S),
+            fill=stem_shade,
+        )
+        mdraw.rounded_rectangle(
+            ((mx - st_rx) * S, st_top * S, (mx + st_rx) * S, st_bot * S),
+            radius=int(round(3.8 * S)),
+            outline=ink,
+            width=ink_w,
+        )
+        # Cute rosy cartoon cheeks + expressive vertical oval eyes with white catchlights
+        for side in (-1, 1):
+            cx_cheek = mx + side * 3.8
+            cy_cheek = my + 14.5
+            mdraw.ellipse(
+                ((cx_cheek - 1.3) * S, (cy_cheek - 0.8) * S, (cx_cheek + 1.3) * S, (cy_cheek + 0.8) * S),
+                fill=(255, 152, 152, 175),
+            )
+            ex = mx + side * 2.1
+            ey = my + 13.0
+            mdraw.ellipse(
+                ((ex - 1.05) * S, (ey - 1.95) * S, (ex + 1.05) * S, (ey + 1.95) * S),
+                fill=ink,
+            )
+            mdraw.ellipse(
+                ((ex - 0.55) * S, (ey - 1.35) * S, (ex + 0.25) * S, (ey - 0.35) * S),
+                fill=(255, 255, 255, 245),
+            )
+
+        # Plump cel-shaded Mushroom dome cap
+        cap_rx = 10.6 * pop_scale_x
+        cap_top = my
+        cap_bot = my + 12.2
+        # Build smooth dome silhouette (wide rounded dome + slightly flatter tucked underside)
+        cap_pts = []
+        for i in range(28):
+            a = i * (math.tau / 28.0)
+            ca, sa = math.cos(a), math.sin(a)
+            if sa < 0:
+                px = mx + ca * cap_rx
+                py = my + 7.2 + sa * 7.2
+            else:
+                px = mx + ca * (cap_rx * 0.96)
+                py = my + 7.2 + sa * 4.4
+            cap_pts.append((px * S, py * S))
+        mdraw.polygon(cap_pts, fill=cap_base)
+        # Cel-shaded darker lower rim crescent
+        mdraw.chord(
+            ((mx - cap_rx * 0.96) * S, (my + 2.5) * S, (mx + cap_rx * 0.96) * S, (my + 11.6) * S),
+            start=14,
+            end=166,
+            fill=cap_shade,
+        )
+        # Soft warm highlight dome crescent at top-left
+        mdraw.ellipse(
+            ((mx - cap_rx * 0.72) * S, (cap_top + 1.0) * S, (mx + cap_rx * 0.38) * S, (cap_top + 6.4) * S),
+            fill=cap_hi,
+        )
+        # Classic plump white cartoon spots (center + curved left/right spots)
+        mdraw.ellipse(
+            ((mx - 3.6) * S, (cap_top + 1.8) * S, (mx + 3.6) * S, (cap_top + 8.0) * S),
+            fill=(255, 255, 255, 255),
+        )
+        mdraw.ellipse(
+            ((mx - cap_rx + 0.8) * S, (cap_top + 4.4) * S, (mx - cap_rx + 5.2) * S, (cap_top + 9.4) * S),
+            fill=(255, 255, 255, 255),
+        )
+        mdraw.ellipse(
+            ((mx + cap_rx - 5.2) * S, (cap_top + 4.4) * S, (mx + cap_rx - 0.8) * S, (cap_top + 9.4) * S),
+            fill=(255, 255, 255, 255),
+        )
+        # Glossy white curved specular shine on upper-left cap
+        mdraw.ellipse(
+            ((mx - 6.8) * S, (cap_top + 1.6) * S, (mx - 3.6) * S, (cap_top + 3.6) * S),
+            fill=(255, 255, 255, 220),
+        )
+        # Crisp dark cartoon outline around cap
+        mdraw.line(cap_pts + [cap_pts[0]], fill=ink, width=ink_w, joint="curve")
+
+        # Clip everything below block_top_px so mushroom emerges seamlessly out of the brick!
+        if block_top_px < overlay.height:
+            clear_box = (0, max(0, block_top_px + int(1.0 * S)), overlay.width, overlay.height)
+            mdraw.rectangle(clear_box, fill=(0, 0, 0, 0))
+        overlay.alpha_composite(m_layer)
+
+        # Twinkling celebration sparkles once mushroom has mostly emerged
+        if p >= 0.62:
+            sp = (p - 0.62) / 0.38
+            s_alpha = int(255 * math.sin(min(1.0, sp) * math.pi))
+            if s_alpha > 15:
+                for sx, sy, sr in ((mx - 13.5, my + 3.0, 3.6), (mx + 14.0, my + 5.5, 3.2)):
+                    _draw_cartoon_star(
+                        draw,
+                        sx,
+                        sy,
+                        sr,
+                        sr * 0.35,
+                        4,
+                        sp * 0.8,
+                        (255, 246, 130, s_alpha),
+                        (180, 115, 20, s_alpha),
+                        0.9,
+                        S,
+                        highlight=(255, 255, 240, s_alpha),
+                    )
+
+    # 2. Draw the Cartoon ? Question Block (cel-shaded rounded block)
+    ink = (42, 24, 14, 255)
+    ink_w = max(2, int(round(1.8 * S)))
+    rad = int(round(4.0 * S))
+    x0, y0 = bx * S, by * S
+    x1, y1 = (bx + bw) * S, (by + bh) * S
+
+    # Soft cartoon drop shadow behind block
+    draw.rounded_rectangle(
+        (x0 + 1.2 * S, y0 + 2.0 * S, x1 + 1.2 * S, y1 + 2.0 * S),
+        radius=rad,
+        fill=(20, 14, 10, 62),
+    )
+
+    if not was_hit:
+        base_col = (252, 192, 34, 255)
+        hi_col = (255, 232, 118, 255)
+        sh_col = (212, 130, 18, 255)
+        rivet_col = (146, 82, 14, 255)
+    else:
+        base_col = (182, 118, 64, 255)
+        hi_col = (218, 162, 108, 255)
+        sh_col = (132, 78, 38, 255)
+        rivet_col = (94, 52, 24, 255)
+
+    # Base rounded block
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=rad, fill=base_col)
+    # Bottom & right cel-shaded shadow band
+    draw.rounded_rectangle(
+        (x0 + 2.2 * S, y0 + (bh - 5.2) * S, x1 - 1.2 * S, y1 - 1.0 * S),
+        radius=max(1, int(round(2.0 * S))),
+        fill=sh_col,
+    )
+    draw.rounded_rectangle(
+        (x0 + (bw - 4.4) * S, y0 + 2.2 * S, x1 - 1.0 * S, y1 - 1.2 * S),
+        radius=max(1, int(round(2.0 * S))),
+        fill=sh_col,
+    )
+    # Top & left glossy cel-shaded highlight band
+    draw.rounded_rectangle(
+        (x0 + 1.6 * S, y0 + 1.4 * S, x1 - 3.6 * S, y0 + 4.4 * S),
+        radius=max(1, int(round(1.6 * S))),
+        fill=hi_col,
+    )
+    draw.rounded_rectangle(
+        (x0 + 1.4 * S, y0 + 1.6 * S, x0 + 4.0 * S, y1 - 3.6 * S),
+        radius=max(1, int(round(1.6 * S))),
+        fill=hi_col,
+    )
+    # Crisp dark cartoon outline
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=rad, outline=ink, width=ink_w)
+
+    # 4 smooth shaded corner rivets
+    inset = 4.2
+    for rx, ry in (
+        (bx + inset, by + inset),
+        (bx + bw - inset, by + inset),
+        (bx + inset, by + bh - inset),
+        (bx + bw - inset, by + bh - inset),
+    ):
+        rr = 1.35 * S
+        draw.ellipse((rx * S - rr, ry * S - rr, rx * S + rr, ry * S + rr), fill=rivet_col, outline=ink, width=max(1, int(0.6 * S)))
+        draw.ellipse((rx * S - rr * 0.55, ry * S - rr * 0.55, rx * S, ry * S), fill=(255, 244, 195, 210))
+
+    if not was_hit:
+        # Smooth rounded cartoon '?' mark (curved hook + stem + round dot, with warm drop shadow!)
+        cx_q = bx + bw * 0.5
+        cy_q = by + bh * 0.45
+        hook_pts = []
+        # Smooth circular arc from 205 deg clockwise around top to 40 deg, then curving inward to stem
+        for deg in range(205, 396, 15):
+            a = math.radians(deg)
+            hook_pts.append((cx_q + math.cos(a) * 3.8, cy_q - 2.3 + math.sin(a) * 3.5))
+        hook_pts.extend([
+            (cx_q + 1.6, cy_q + 0.8),
+            (cx_q + 0.1, cy_q + 2.2),
+            (cx_q + 0.1, cy_q + 3.6),
+        ])
+        for ox, oy, col, w_mul in (
+            (1.0, 1.1, (118, 62, 12, 235), 1.28),
+            (0.0, 0.0, ink, 1.25),
+            (0.0, 0.0, (255, 253, 240, 255), 0.78),
+        ):
+            s_pts = [((px + ox) * S, (py + oy) * S) for px, py in hook_pts]
+            lw = max(2, int(round(3.0 * w_mul * S)))
+            draw.line(s_pts, fill=col, width=lw, joint="curve")
+            cap_r = lw * 0.48
+            for ep in (s_pts[0], s_pts[-1]):
+                draw.ellipse((ep[0] - cap_r, ep[1] - cap_r, ep[0] + cap_r, ep[1] + cap_r), fill=col)
+            # Round '?' dot
+            dot_x = (cx_q + 0.1 + ox) * S
+            dot_y = (cy_q + 7.2 + oy) * S
+            dot_r = 1.65 * w_mul * S
+            draw.ellipse((dot_x - dot_r, dot_y - dot_r, dot_x + dot_r, dot_y + dot_r), fill=col)
+    elif hit_t <= p <= 0.60:
+        # Cartoon bonk impact: starbursts + golden radial action lines!
+        ip = (p - hit_t) / (0.60 - hit_t)
+        fade = 1.0 - max(0.0, (ip - 0.55) / 0.45)
+        alpha = int(255 * fade)
+        if alpha > 12:
+            burst_cx = bx + bw * 0.5
+            burst_cy = by + bh * 0.5
+            for deg in (-155, -25, -90, 200, 340):
+                a = math.radians(deg)
+                r0 = 15.5 + ip * 4.0
+                r1 = 20.5 + ip * 8.0
+                p0 = ((burst_cx + math.cos(a) * r0) * S, (burst_cy + math.sin(a) * r0) * S)
+                p1 = ((burst_cx + math.cos(a) * r1) * S, (burst_cy + math.sin(a) * r1) * S)
+                draw.line([p0, p1], fill=(255, 230, 96, alpha), width=max(2, int(round(2.0 * S))))
+            for sx, sy, sr in (
+                (bx - 6.5 - ip * 3.0, by + 11.0, 4.4),
+                (bx + bw + 6.5 + ip * 3.0, by + 9.0, 4.0),
+                (bx + bw * 0.5, by - 7.0 - ip * 3.5, 4.6),
+            ):
+                _draw_cartoon_star(
+                    draw,
+                    sx,
+                    sy,
+                    sr,
+                    sr * 0.36,
+                    4,
+                    ip * 1.1,
+                    (255, 238, 92, alpha),
+                    (178, 96, 16, alpha),
+                    1.0,
+                    S,
+                    highlight=(255, 255, 242, alpha),
+                )
+
+
 def draw_pixel_emote(
     canvas: Image.Image,
     emote: Optional[str],
     progress: float,
     facing_right: bool = True,
 ) -> None:
-    """Draw small crisp pixel-art reaction emotes directly onto an RGBA canvas."""
+    """Draw smooth, cel-shaded 4x-supersampled cartoon reaction & power animations onto an RGBA canvas."""
     if not emote:
         return
 
-    w, h = canvas.size
+    out_w, out_h = canvas.size
+    # Render cartoon effects in a canonical 128x128 virtual coordinate space at 4x supersampling,
+    # then LANCZOS-resample cleanly to the target canvas size (e.g. 128, 154, 156, 178).
+    w, h = 128, 128
     p = min(1.0, max(0.0, progress))
-    # Smooth fade-in then fade-out
+    # Smooth fade-in then fade-out for ambient emotes; full vivid presence for powers & brick hits
     if emote in (
         "dizzy",
         "lightning",
@@ -1732,329 +2274,504 @@ def draw_pixel_emote(
         "brick_1up",
     ):
         alpha = 255
-    elif p < 0.2:
-        alpha = int(255 * (p / 0.2))
-    elif p > 0.75:
-        alpha = int(255 * max(0.0, (1.0 - p) / 0.25))
+    elif p < 0.18:
+        alpha = int(255 * (p / 0.18))
+    elif p > 0.78:
+        alpha = int(255 * max(0.0, (1.0 - p) / 0.22))
     else:
         alpha = 255
     if alpha <= 5:
         return
 
-    draw = ImageDraw.Draw(canvas, "RGBA")
+    S = 4
+    overlay = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay, "RGBA")
+    af = alpha / 255.0
 
     if emote == "heart":
-        # Tiny 7x6 pixel heart floating upward near top-right
-        cx = int(w * 0.72 + math.sin(p * math.pi * 2) * 3)
-        cy = int(22 - p * 14)
-        px = 2
-        pattern = (
-            "0110110",
-            "1111111",
-            "1111111",
-            "0111110",
-            "0011100",
-            "0001000",
+        cx = w * 0.75 + math.sin(p * math.tau) * 3.5
+        cy = 24.0 - p * 14.0
+        _draw_cartoon_heart(
+            draw,
+            cx,
+            cy,
+            7.2,
+            (255, 76, 128, alpha),
+            (255, 196, 218, int(alpha * 0.9)),
+            (132, 22, 62, alpha),
+            S,
         )
-        color = (255, 78, 120, alpha)
-        for ry, row in enumerate(pattern):
-            for rx, ch in enumerate(row):
-                if ch == "1":
-                    x0 = cx + rx * px
-                    y0 = cy + ry * px
-                    draw.rectangle((x0, y0, x0 + px - 1, y0 + px - 1), fill=color)
 
     elif emote == "sparkle":
-        # Two twinkling 4-point pixel stars
         stars = (
-            (int(w * 0.74), int(18 - p * 10), (255, 224, 72, alpha)),
-            (int(w * 0.22), int(24 - p * 12), (130, 230, 255, alpha)),
+            (w * 0.75, 20.0 - p * 10.0, 6.2, (255, 228, 74, alpha), (176, 108, 16, alpha)),
+            (w * 0.23, 25.0 - p * 12.0, 4.8, (118, 228, 255, alpha), (28, 102, 162, alpha)),
         )
-        for sx, sy, col in stars:
-            draw.rectangle((sx, sy - 4, sx + 1, sy + 5), fill=col)
-            draw.rectangle((sx - 4, sy, sx + 5, sy + 1), fill=col)
+        for sx, sy, sr, col, out in stars:
+            _draw_cartoon_star(
+                draw,
+                sx,
+                sy,
+                sr,
+                sr * 0.34,
+                4,
+                p * 1.2,
+                col,
+                out,
+                1.0,
+                S,
+                highlight=(255, 255, 245, alpha),
+            )
 
     elif emote == "note":
-        # Crisp pixel musical eighth-note drifting upward
-        nx = int(w * 0.72 + math.sin(p * math.tau) * 4)
-        ny = int(22 - p * 14)
-        col = (95, 210, 255, alpha)
-        draw.rectangle((nx, ny + 6, nx + 4, ny + 9), fill=col)     # note head
-        draw.rectangle((nx + 3, ny - 2, nx + 4, ny + 8), fill=col) # stem
-        draw.rectangle((nx + 4, ny - 2, nx + 9, ny), fill=col)     # flag
+        nx = w * 0.72 + math.sin(p * math.tau) * 4.0
+        ny = 20.0 - p * 13.0
+        _draw_cartoon_note(
+            draw,
+            nx,
+            ny,
+            1.15,
+            (92, 212, 255, alpha),
+            (24, 78, 138, alpha),
+            S,
+            beamed=False,
+        )
 
     elif emote == "zzz":
-        # Tiny pixel 'z' drifting up and right
-        zx = int(w * 0.68 + p * 8)
-        zy = int(26 - p * 18)
-        col = (180, 220, 255, alpha)
-        draw.rectangle((zx, zy, zx + 7, zy + 1), fill=col)
-        draw.rectangle((zx + 4, zy + 2, zx + 5, zy + 3), fill=col)
-        draw.rectangle((zx + 2, zy + 4, zx + 3, zy + 5), fill=col)
-        draw.rectangle((zx, zy + 6, zx + 7, zy + 7), fill=col)
+        zx = w * 0.67 + p * 9.0
+        zy = 25.0 - p * 16.0
+        _draw_cartoon_z(
+            draw,
+            zx,
+            zy,
+            8.5,
+            (176, 226, 255, alpha),
+            (36, 72, 132, alpha),
+            S,
+        )
 
     elif emote == "dust":
-        # Small pixel dust puff behind running feet
-        dx = int(w * (0.20 if facing_right else 0.74) + (-p * 8 if facing_right else p * 8))
-        dy = int(h * 0.80 - p * 5)
-        r = max(1, int(4 - p * 2))
-        col = (225, 225, 225, int(alpha * 0.75))
-        draw.ellipse((dx - r, dy - r, dx + r, dy + r), fill=col)
+        dx = w * (0.22 if facing_right else 0.76) + (-p * 9.0 if facing_right else p * 9.0)
+        dy = h * 0.81 - p * 5.5
+        r = max(1.8, 5.2 - p * 2.5)
+        col = (242, 238, 232, int(alpha * 0.78))
+        out = (165, 156, 146, int(alpha * 0.62))
+        for ox, oy, mul in ((-r * 0.6, r * 0.15, 0.72), (r * 0.55, r * 0.2, 0.68), (0.0, -r * 0.12, 0.95)):
+            rr = r * mul
+            draw.ellipse(
+                ((dx + ox - rr) * S, (dy + oy - rr) * S, (dx + ox + rr) * S, (dy + oy + rr) * S),
+                fill=col,
+                outline=out,
+                width=max(1, int(0.8 * S)),
+            )
 
     elif emote == "dizzy":
-        # Three crisp pixel stars orbiting smoothly in an ellipse above the fallen pet
         cx = w * 0.5
         cy = h * 0.24
-        colors = (
-            (255, 226, 68, 245),
-            (255, 250, 190, 235),
-            (130, 228, 255, 235),
+        # Soft cartoon swirl ellipse path
+        draw.ellipse(
+            ((cx - 21.0) * S, (cy - 6.5) * S, (cx + 21.0) * S, (cy + 6.5) * S),
+            outline=(255, 245, 195, 115),
+            width=max(2, int(1.3 * S)),
         )
-        for idx, col in enumerate(colors):
+        star_specs = (
+            ((255, 228, 66, 255), (172, 98, 12, 255), 5.6),
+            ((128, 228, 255, 255), (28, 96, 158, 255), 5.0),
+            ((255, 154, 212, 255), (156, 38, 102, 255), 4.8),
+        )
+        for idx, (col, out, sr) in enumerate(star_specs):
             angle = p * math.tau + idx * (math.tau / 3.0)
-            sx = int(round(cx + math.cos(angle) * 18.0))
-            sy = int(round(cy + math.sin(angle) * 5.5))
-            draw.rectangle((sx, sy - 3, sx + 1, sy + 4), fill=col)
-            draw.rectangle((sx - 3, sy, sx + 4, sy + 1), fill=col)
+            sx = cx + math.cos(angle) * 20.0
+            sy = cy + math.sin(angle) * 6.2
+            depth_mul = 0.82 + 0.28 * ((math.sin(angle) + 1.0) * 0.5)
+            _draw_cartoon_star(
+                draw,
+                sx,
+                sy,
+                sr * depth_mul,
+                sr * 0.46 * depth_mul,
+                5,
+                angle * 0.7,
+                col,
+                out,
+                1.0,
+                S,
+                highlight=(255, 255, 240, 235),
+            )
 
     elif emote == "lightning":
-        # Crackling golden lightning bolts & electric sparks around Pikachu
+        # Smooth glowing anime lightning bolts, branching arcs & cartoon electric sparks
         flicker = int(p * 18) % 2
-        bolt_yellow = (255, 232, 48, 245)
-        bolt_white = (255, 255, 230, 255)
-        bolt_orange = (255, 175, 20, 220)
-        # Left bolt, right bolt, and top-arc bolt
+        glow_col = (255, 188, 24, 95)
+        edge_col = (255, 148, 16, 235)
+        body_col = (255, 236, 62, 255)
+        core_col = (255, 255, 240, 255)
         bolts = (
-            [(22, 22), (32, 38), (24, 52), (36, 68), (26, 86)] if flicker == 0
-            else [(28, 18), (18, 36), (30, 50), (20, 70), (32, 86)],
-            [(104, 20), (94, 38), (104, 52), (90, 68), (100, 86)] if flicker == 0
-            else [(98, 22), (108, 40), (94, 54), (106, 72), (94, 88)],
-            [(46, 12), (58, 22), (52, 30), (68, 24), (78, 12)] if flicker == 0
-            else [(42, 16), (54, 10), (62, 24), (72, 14), (84, 20)],
+            [(20, 18), (33, 35), (22, 49), (37, 66), (25, 86)] if flicker == 0
+            else [(27, 16), (16, 34), (31, 49), (19, 68), (33, 86)],
+            [(108, 18), (94, 36), (105, 50), (89, 67), (102, 86)] if flicker == 0
+            else [(100, 18), (112, 37), (95, 52), (107, 70), (93, 88)],
+            [(42, 14), (56, 24), (51, 31), (68, 22), (82, 12)] if flicker == 0
+            else [(40, 18), (54, 10), (63, 25), (74, 13), (86, 20)],
+        )
+        # Soft pulsing electric aura around Pikachu
+        aura_r = 34.0 + math.sin(p * math.tau * 4.0) * 4.0
+        draw.ellipse(
+            ((w * 0.5 - aura_r) * S, (h * 0.52 - aura_r * 0.85) * S, (w * 0.5 + aura_r) * S, (h * 0.52 + aura_r * 0.85) * S),
+            outline=(255, 230, 82, 105),
+            width=max(2, int(3.0 * S)),
         )
         for pts in bolts:
-            draw.line(pts, fill=bolt_orange, width=5)
-            draw.line(pts, fill=bolt_yellow, width=3)
-            draw.line(pts, fill=bolt_white, width=1)
-        # Electric sparks popping outward
+            # Draw sharp tapered cartoon lightning bolts (pointed tips instead of blunt line ends)
+            _draw_tapered_ribbon(draw, pts, 5.2, glow_col, S)
+            _draw_tapered_ribbon(draw, pts, 3.0, edge_col, S)
+            _draw_tapered_ribbon(draw, pts, 1.9, body_col, S)
+            _draw_tapered_ribbon(draw, pts, 0.85, core_col, S)
+            # Mini side branch spark off mid-vertex
+            mx, my = pts[2]
+            bx = mx + (10 if mx < w * 0.5 else -10)
+            by = my - 8
+            branch = [(mx, my), ((mx + bx) * 0.5 + 2.0, (my + by) * 0.5 - 2.0), (bx, by)]
+            _draw_tapered_ribbon(draw, branch, 1.7, edge_col, S)
+            _draw_tapered_ribbon(draw, branch, 0.85, core_col, S)
+        # Crisp 4-point cartoon electric stars popping outward
         for idx in range(5):
             ang = p * math.tau * 2.0 + idx * (math.tau / 5.0)
-            rad = 30.0 + (idx % 2) * 14.0
-            sx = int(round(w * 0.5 + math.cos(ang) * rad))
-            sy = int(round(h * 0.48 + math.sin(ang) * rad * 0.75))
-            draw.rectangle((sx - 2, sy - 2, sx + 2, sy + 2), fill=bolt_white)
-            draw.rectangle((sx - 4, sy, sx + 4, sy), fill=bolt_yellow)
+            rad = 31.0 + (idx % 2) * 14.0
+            sx = w * 0.5 + math.cos(ang) * rad
+            sy = h * 0.47 + math.sin(ang) * rad * 0.74
+            _draw_cartoon_star(
+                draw,
+                sx,
+                sy,
+                4.8,
+                1.6,
+                4,
+                ang,
+                body_col,
+                edge_col,
+                0.85,
+                S,
+                highlight=core_col,
+            )
 
     elif emote == "fireball":
-        # Blazing pixel fireballs spit forward from Charmander
-        if p >= 0.20:
-            fp = (p - 0.20) / 0.80
-            direction = 1 if facing_right else -1
-            mouth_x = w * (0.62 if facing_right else 0.38)
-            mouth_y = h * 0.52
-            for idx, delay in enumerate((0.0, 0.32)):
+        # Dynamic cel-shaded anime fireballs with wavy teardrop flame tongues & embers
+        if p >= 0.16:
+            fp = (p - 0.16) / 0.84
+            direction = 1.0 if facing_right else -1.0
+            mouth_x = w * (0.66 if facing_right else 0.34)
+            mouth_y = h * 0.55
+            for idx, delay in enumerate((0.0, 0.30)):
                 lp = (fp - delay) / (1.0 - delay)
                 if lp <= 0.0 or lp > 1.0:
                     continue
-                fx = int(round(mouth_x + direction * lp * 44.0))
-                fy = int(round(mouth_y - math.sin(lp * math.pi) * 10.0 + idx * 4 - 2))
-                # Outer crimson flame tail
-                tx = fx - direction * 8
-                draw.ellipse((tx - 6, fy - 5, tx + 6, fy + 5), fill=(224, 40, 28, 235))
-                # Mid orange fireball
-                draw.ellipse((fx - 8, fy - 7, fx + 8, fy + 7), fill=(255, 122, 24, 245))
-                # Bright yellow hot core
-                draw.ellipse((fx - 4, fy - 4, fx + 4, fy + 4), fill=(255, 242, 92, 255))
-                # Trailing embers
-                for e in range(2):
-                    ex = tx - direction * (5 + e * 5)
-                    ey = fy + (3 if (e + idx) % 2 == 0 else -4)
-                    draw.rectangle((ex - 1, ey - 1, ex + 1, ey + 1), fill=(255, 200, 50, 230))
+                fx = mouth_x + direction * lp * 44.0
+                fy = mouth_y - math.sin(lp * math.pi) * 11.0 + (idx * 5.0 - 2.5)
+                flick = math.sin(p * 32.0 + idx * 2.1) * 2.2
+                # Soft warm glow halo
+                draw.ellipse(
+                    ((fx - 13.5) * S, (fy - 11.0) * S, (fx + 13.5) * S, (fy + 11.0) * S),
+                    fill=(255, 118, 28, 70),
+                )
+                # Flowing outer crimson flame teardrop with animated tail tongues
+                outer_pts = [
+                    (fx + direction * 10.5, fy),
+                    (fx + direction * 6.5, fy - 7.8),
+                    (fx - direction * 2.0, fy - 8.2),
+                    (fx - direction * 13.5, fy - 4.2 + flick),
+                    (fx - direction * 9.5, fy - 0.8),
+                    (fx - direction * 17.5, fy + flick * 0.8),
+                    (fx - direction * 9.8, fy + 2.6),
+                    (fx - direction * 13.0, fy + 6.4 - flick * 0.7),
+                    (fx - direction * 2.0, fy + 8.0),
+                    (fx + direction * 6.5, fy + 7.4),
+                ]
+                s_outer = [(x * S, y * S) for x, y in outer_pts]
+                draw.polygon(s_outer, fill=(236, 46, 26, 250))
+                draw.line(s_outer + [s_outer[0]], fill=(138, 18, 14, 245), width=max(2, int(1.4 * S)), joint="curve")
+                # Vibrant tangerine mid-flame
+                mid_pts = [
+                    (fx + direction * 8.2, fy),
+                    (fx + direction * 4.2, fy - 5.4),
+                    (fx - direction * 3.0, fy - 5.2),
+                    (fx - direction * 11.0, fy - 1.5 + flick * 0.6),
+                    (fx - direction * 3.2, fy + 5.2),
+                    (fx + direction * 4.2, fy + 5.4),
+                ]
+                draw.polygon([(x * S, y * S) for x, y in mid_pts], fill=(255, 146, 24, 255))
+                # Bright yellow-white hot core
+                draw.ellipse(
+                    ((fx - 4.6) * S, (fy - 4.4) * S, (fx + 4.6) * S, (fy + 4.4) * S),
+                    fill=(255, 244, 110, 255),
+                )
+                draw.ellipse(
+                    ((fx + direction * 1.0 - 2.2) * S, (fy - 2.0) * S, (fx + direction * 1.0 + 2.2) * S, (fy + 2.0) * S),
+                    fill=(255, 255, 235, 255),
+                )
+                # Glowing trailing sparks & tiny curls
+                for e in range(3):
+                    ex = fx - direction * (14.5 + e * 5.0)
+                    ey = fy + math.sin(p * 24.0 + e * 1.9 + idx) * 5.0
+                    er = 2.1 - e * 0.35
+                    draw.ellipse(
+                        ((ex - er) * S, (ey - er) * S, (ex + er) * S, (ey + er) * S),
+                        fill=(255, 214, 72, 235),
+                        outline=(198, 56, 18, 220),
+                        width=max(1, int(0.7 * S)),
+                    )
 
     elif emote == "scratch":
-        # Triple bold diagonal gleaming claw-slash arcs in front of Meowth
+        # Three sweeping curved razor-sharp anime claw slashes with gleaming tips
         cycle = (p * 2.5) % 1.0
-        direction = 1 if facing_right else -1
-        base_x = int(w * (0.72 if facing_right else 0.28))
-        base_y = int(h * 0.56)
-        span = int(12 + 24 * min(1.0, cycle * 1.6))
-        fade = int(255 * (1.0 if cycle < 0.78 else max(0.0, (1.0 - cycle) / 0.22)))
-        if fade > 10:
-            for offset in (-11, 0, 11):
-                x0 = base_x - direction * 8 + offset
-                y0 = base_y - 18 + abs(offset) // 2
-                x1 = x0 + direction * span
-                y1 = y0 + span
-                draw.line([(x0, y0), (x1, y1)], fill=(255, 88, 108, int(fade * 0.85)), width=5)
-                draw.line([(x0, y0), (x1, y1)], fill=(255, 255, 240, fade), width=2)
+        direction = 1.0 if facing_right else -1.0
+        base_x = w * (0.72 if facing_right else 0.28)
+        base_y = h * 0.56
+        span = 16.0 + 26.0 * min(1.0, cycle * 1.6)
+        fade = 1.0 if cycle < 0.78 else max(0.0, (1.0 - cycle) / 0.22)
+        a_int = int(255 * fade)
+        if a_int > 12:
+            for idx, offset in enumerate((-11.5, 0.0, 11.5)):
+                x0 = base_x - direction * 9.0 + offset
+                y0 = base_y - 21.0 + abs(offset) * 0.45
+                spine = []
+                for step in range(13):
+                    u = step / 12.0
+                    # Sweeping curved claw arc
+                    bow = math.sin(u * math.pi) * (6.5 * direction)
+                    sx = x0 + direction * span * u + bow
+                    sy = y0 + span * u - abs(bow) * 0.25
+                    spine.append((sx, sy))
+                _draw_tapered_ribbon(draw, spine, 4.2, (255, 58, 96, int(a_int * 0.72)), S)
+                _draw_tapered_ribbon(draw, spine, 2.7, (255, 134, 162, int(a_int * 0.92)), S)
+                _draw_tapered_ribbon(draw, spine, 1.45, (255, 255, 248, a_int), S)
+                if idx == 1 and cycle > 0.20:
+                    tip_x, tip_y = spine[-2]
+                    _draw_cartoon_star(
+                        draw,
+                        tip_x,
+                        tip_y,
+                        5.2,
+                        1.4,
+                        4,
+                        0.4,
+                        (255, 255, 245, a_int),
+                        (255, 78, 118, a_int),
+                        0.8,
+                        S,
+                    )
 
     elif emote == "snore":
-        # Pulsing translucent sky-blue snore bubble + floating pixel zZ for Snorlax
+        # Glossy translucent cel-shaded sleep bubble + twin bold cartoon Z letters
         bubble_phase = (math.sin(p * math.tau * 2.0) + 1.0) * 0.5
-        r = int(round(5 + bubble_phase * 7))
-        bx = int(w * (0.64 if facing_right else 0.36))
-        by = int(h * 0.42)
-        draw.ellipse((bx - r, by - r, bx + r, by + r), fill=(150, 220, 255, 155), outline=(225, 248, 255, 235), width=2)
-        # Bubble shine glint
-        gx, gy = bx - max(1, r // 3), by - max(1, r // 3)
-        draw.rectangle((gx - 1, gy - 1, gx + 1, gy + 1), fill=(255, 255, 255, 240))
-        # Floating Z letter drifting up
-        zp = (p * 2.0) % 1.0
-        z_alpha = int(255 * (1.0 - zp))
-        zx = int(w * 0.68 + zp * 10)
-        zy = int(28 - zp * 20)
-        zcol = (180, 225, 255, z_alpha)
-        draw.rectangle((zx, zy, zx + 7, zy + 1), fill=zcol)
-        draw.rectangle((zx + 4, zy + 2, zx + 5, zy + 3), fill=zcol)
-        draw.rectangle((zx + 2, zy + 4, zx + 3, zy + 5), fill=zcol)
-        draw.rectangle((zx, zy + 6, zx + 7, zy + 7), fill=zcol)
+        r = 6.2 + bubble_phase * 7.8
+        bx = w * (0.65 if facing_right else 0.35)
+        by = h * 0.42
+        # Translucent sky-blue bubble with cel-shaded bottom crescent
+        draw.ellipse(
+            ((bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S),
+            fill=(152, 224, 255, 145),
+        )
+        draw.chord(
+            ((bx - r + 0.8) * S, (by - r + 0.8) * S, (bx + r - 0.8) * S, (by + r - 0.8) * S),
+            start=22,
+            end=158,
+            fill=(102, 186, 248, 120),
+        )
+        # Crisp glossy bubble outline
+        draw.ellipse(
+            ((bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S),
+            outline=(58, 136, 208, 230),
+            width=max(2, int(1.5 * S)),
+        )
+        # Curved glossy white highlight arc + tiny dot
+        draw.arc(
+            ((bx - r * 0.72) * S, (by - r * 0.72) * S, (bx + r * 0.72) * S, (by + r * 0.72) * S),
+            start=200,
+            end=265,
+            fill=(255, 255, 255, 238),
+            width=max(2, int(1.8 * S)),
+        )
+        dot_x, dot_y = bx - r * 0.42, by + r * 0.12
+        draw.ellipse(
+            ((dot_x - 1.1) * S, (dot_y - 1.1) * S, (dot_x + 1.1) * S, (dot_y + 1.1) * S),
+            fill=(255, 255, 255, 215),
+        )
+        # Two staggered floating bold cartoon 'Z' letters
+        for idx, phase_off in enumerate((0.0, 0.5)):
+            zp = (p * 1.8 + phase_off) % 1.0
+            za = int(255 * math.sin(zp * math.pi))
+            if za > 12:
+                zx = w * (0.64 + idx * 0.08) + zp * 11.0
+                zy = 30.0 - zp * 21.0
+                zsize = 6.2 + zp * 3.2
+                _draw_cartoon_z(draw, zx, zy, zsize, (192, 236, 255, za), (34, 76, 146, za), S)
 
     elif emote == "watergun":
-        # Pressurized cyan/blue pixel water jet & splash droplets from Squirtle
-        if p >= 0.18:
-            wp = (p - 0.18) / 0.82
-            direction = 1 if facing_right else -1
-            mx = int(w * (0.62 if facing_right else 0.38))
-            my = int(h * 0.52)
-            jet_len = int(min(48.0, wp * 68.0))
+        # Pressurized cartoon water stream with foam streaks, splash crown & glossy teardrops
+        if p >= 0.16:
+            wp = (p - 0.16) / 0.84
+            direction = 1.0 if facing_right else -1.0
+            mx = w * (0.60 if facing_right else 0.40)
+            my = h * 0.52
+            jet_len = min(49.0, wp * 72.0)
             pts = []
-            for step in range(0, jet_len + 1, 6):
-                wx = mx + direction * step
-                wy = my + int(round(math.sin(step * 0.25 - p * 18.0) * 2.5))
+            steps = max(2, int(jet_len / 3.0))
+            for i in range(steps + 1):
+                u = i / max(1, steps)
+                dist = u * jet_len
+                wx = mx + direction * dist
+                wy = my + math.sin(dist * 0.24 - p * 20.0) * (1.8 + u * 2.2)
                 pts.append((wx, wy))
             if len(pts) >= 2:
-                draw.line(pts, fill=(32, 152, 255, 235), width=7)
-                draw.line(pts, fill=(120, 228, 255, 245), width=4)
-                draw.line(pts, fill=(240, 252, 255, 255), width=2)
+                spts = [(x * S, y * S) for x, y in pts]
+                # Deep cobalt cartoon outline + turquoise water body + sky highlight + foamy white core
+                draw.line(spts, fill=(18, 92, 186, 240), width=max(4, int(10.5 * S)), joint="curve")
+                draw.line(spts, fill=(36, 168, 255, 250), width=max(3, int(7.6 * S)), joint="curve")
+                draw.line(spts, fill=(138, 232, 255, 250), width=max(2, int(4.4 * S)), joint="curve")
+                draw.line(spts, fill=(242, 252, 255, 255), width=max(1, int(1.9 * S)), joint="curve")
+                # Frothy nozzle collar & splash burst at stream tip
                 tx, ty = pts[-1]
-                for idx, (ox, oy) in enumerate(((-4, -9), (4, -7), (6, 2), (-3, 8), (2, 10))):
-                    dx_s = tx + direction * (ox + int((p * 12) % 5))
-                    dy_s = ty + oy
-                    draw.ellipse((dx_s - 2, dy_s - 2, dx_s + 2, dy_s + 2), fill=(160, 238, 255, 235))
+                for cx_f, cy_f, fr in ((mx, my, 4.5), (tx, ty, 6.2)):
+                    draw.ellipse(
+                        ((cx_f - fr) * S, (cy_f - fr) * S, (cx_f + fr) * S, (cy_f + fr) * S),
+                        fill=(186, 242, 255, 235),
+                        outline=(24, 112, 206, 235),
+                        width=max(1, int(1.2 * S)),
+                    )
+                # Pointed glossy cartoon splash droplets spraying from tip
+                for idx, (ang_deg, dist_mul) in enumerate(((-62, 1.0), (-25, 1.15), (18, 1.1), (58, 0.95), (-95, 0.85))):
+                    ang = math.radians(ang_deg if facing_right else (180 - ang_deg))
+                    d_off = 6.5 + ((p * 18.0 + idx * 2.7) % 8.5) * dist_mul
+                    dx_s = tx + math.cos(ang) * d_off
+                    dy_s = ty + math.sin(ang) * d_off
+                    _draw_cartoon_teardrop(
+                        draw,
+                        dx_s,
+                        dy_s,
+                        2.6,
+                        3.8,
+                        ang + math.pi * 0.5,
+                        (142, 234, 255, 245),
+                        (24, 108, 198, 235),
+                        S,
+                    )
 
     elif emote == "psyduck_cry":
-        # Concentric psychic headache ripples + streaming blue teardrops around Psyduck
-        cx = int(w * 0.5)
-        cy = int(h * 0.34)
-        for ring in range(2):
-            rp = (p * 2.2 + ring * 0.5) % 1.0
-            rad = int(10 + rp * 26)
-            r_alpha = int(225 * (1.0 - rp))
-            col = (212, 88, 255, r_alpha) if ring == 0 else (255, 118, 214, r_alpha)
-            draw.ellipse((cx - rad, cy - rad // 2, cx + rad, cy + rad // 2), outline=col, width=2)
-        # Streaming cartoon pixel teardrops spraying from both sides of face
-        for side in (-1, 1):
+        # Glowing violet/magenta cartoon psychic waves + plump glossy anime teardrops
+        cx = w * 0.5
+        cy = h * 0.34
+        for ring in range(3):
+            rp = (p * 2.1 + ring / 3.0) % 1.0
+            rx = 10.0 + rp * 28.0
+            ry = 5.5 + rp * 14.5
+            r_alpha = int(240 * (1.0 - rp))
+            if r_alpha > 10:
+                glow = (206, 78, 255, int(r_alpha * 0.45)) if ring % 2 == 0 else (255, 104, 208, int(r_alpha * 0.45))
+                core = (224, 118, 255, r_alpha) if ring % 2 == 0 else (255, 148, 224, r_alpha)
+                box = ((cx - rx) * S, (cy - ry) * S, (cx + rx) * S, (cy + ry) * S)
+                draw.ellipse(box, outline=glow, width=max(3, int(4.2 * S)))
+                draw.ellipse(box, outline=core, width=max(2, int(1.9 * S)))
+        # Streaming cartoon teardrop fountains spraying symmetrically from both sides
+        for side in (-1.0, 1.0):
             for idx in range(3):
-                tp = (p * 3.0 + idx * 0.33) % 1.0
-                tx = int(cx + side * (12 + tp * 20))
-                ty = int(h * 0.44 - math.sin(tp * math.pi) * 10 + tp * 14)
-                draw.ellipse((tx - 3, ty - 2, tx + 3, ty + 3), fill=(95, 205, 255, 245))
-                draw.rectangle((tx - 1, ty - 1, tx, ty), fill=(240, 252, 255, 255))
+                tp = (p * 2.8 + idx * 0.33) % 1.0
+                tx = cx + side * (12.0 + tp * 22.0)
+                ty = h * 0.44 - math.sin(tp * math.pi) * 11.5 + tp * 14.0
+                # Orient teardrop along its ballistic arc
+                arc_ang = side * (0.55 + tp * 0.85)
+                _draw_cartoon_teardrop(
+                    draw,
+                    tx,
+                    ty,
+                    3.2,
+                    4.4,
+                    arc_ang,
+                    (104, 212, 255, 248),
+                    (28, 106, 186, 240),
+                    S,
+                )
 
     elif emote == "razor_leaf":
-        # Spinning emerald-green razor leaves flying forward from Bulbasaur
-        direction = 1 if facing_right else -1
-        ox = w * (0.58 if facing_right else 0.42)
+        # Spinning cartoon cel-shaded emerald leaves with crisp midribs & wind trails
+        direction = 1.0 if facing_right else -1.0
+        ox = w * (0.56 if facing_right else 0.44)
         oy = h * 0.48
         for idx in range(3):
-            lp = (p * 1.4 - idx * 0.18)
+            lp = p * 1.45 - idx * 0.17
             if lp <= 0.0 or lp > 1.0:
                 continue
-            lx = int(round(ox + direction * lp * 46.0))
-            ly = int(round(oy + (idx - 1) * 12 + math.sin(lp * math.tau * 2.0) * 4.0))
-            draw.polygon(
-                [(lx - 6, ly), (lx, ly - 4), (lx + 7, ly), (lx, ly + 4)],
-                fill=(48, 212, 72, 245),
-                outline=(20, 120, 38, 255),
-            )
-            draw.line([(lx - 3, ly), (lx + 4, ly)], fill=(175, 255, 145, 255), width=1)
+            lx = ox + direction * lp * 46.0
+            ly = oy + (idx - 1) * 12.5 + math.sin(lp * math.tau * 2.0) * 4.5
+            # Sweeping wind-slash motion trail behind the leaf
+            trail = [
+                (lx - direction * 15.0, ly + 2.0),
+                (lx - direction * 8.0, ly - 0.8),
+                (lx - direction * 2.0, ly),
+            ]
+            _draw_tapered_ribbon(draw, trail, 2.2, (148, 252, 146, 165), S)
+            # Smooth almond-shaped rotating cartoon leaf
+            spin = lp * math.tau * 2.2 + idx * 1.1
+            cs, ss = math.cos(spin), math.sin(spin)
+            upper = []
+            lower = []
+            for k in range(11):
+                u = (k / 10.0) * 2.0 - 1.0  # -1..1
+                x_loc = u * 8.2
+                y_bow = (1.0 - u * u) * 4.4
+                upper.append(((lx + x_loc * cs - (-y_bow) * ss) * S, (ly + x_loc * ss + (-y_bow) * cs) * S))
+                lower.append(((lx + x_loc * cs - y_bow * ss) * S, (ly + x_loc * ss + y_bow * cs) * S))
+            leaf_poly = upper + list(reversed(lower))
+            draw.polygon(leaf_poly, fill=(44, 196, 68, 255))
+            # Lighter mint cel-shaded upper half
+            mid_line = [upper[0], upper[-1]]
+            draw.polygon(upper + [upper[-1], upper[0]], fill=(104, 236, 98, 255))
+            # Crisp central vein
+            draw.line(mid_line, fill=(214, 255, 190, 245), width=max(1, int(1.1 * S)))
+            # Dark forest ink outline
+            draw.line(leaf_poly + [leaf_poly[0]], fill=(18, 92, 32, 255), width=max(2, int(1.3 * S)), joint="curve")
 
     elif emote == "sing":
-        # Floating colorful musical notes & soft sound arcs from Jigglypuff
-        colors = ((255, 118, 196, 245), (105, 220, 255, 245), (255, 224, 88, 245))
-        for idx, col in enumerate(colors):
-            np = (p * 1.6 + idx * 0.33) % 1.0
-            nx = int(w * (0.28 + idx * 0.24) + math.sin(np * math.tau) * 5)
-            ny = int(34 - np * 24)
-            draw.rectangle((nx, ny + 6, nx + 4, ny + 9), fill=col)
-            draw.rectangle((nx + 3, ny - 2, nx + 4, ny + 8), fill=col)
-            draw.rectangle((nx + 4, ny - 2, nx + 9, ny), fill=col)
+        # Floating pastel cartoon musical notes + soft curving sound wave arcs
+        for w_idx in range(2):
+            wp = (p * 1.8 + w_idx * 0.5) % 1.0
+            wa = int(170 * (1.0 - wp))
+            if wa > 10:
+                rad = 16.0 + wp * 26.0
+                draw.arc(
+                    ((w * 0.5 - rad) * S, (h * 0.44 - rad * 0.7) * S, (w * 0.5 + rad) * S, (h * 0.44 + rad * 0.7) * S),
+                    start=205,
+                    end=335,
+                    fill=(255, 166, 224, wa),
+                    width=max(2, int(1.8 * S)),
+                )
+        note_specs = (
+            ((255, 114, 192, 250), (146, 28, 94, 245), False),
+            ((98, 214, 255, 250), (24, 86, 152, 245), True),
+            ((255, 224, 78, 250), (168, 106, 16, 245), False),
+        )
+        for idx, (col, out, beamed) in enumerate(note_specs):
+            np = (p * 1.5 + idx * 0.33) % 1.0
+            na = int(255 * math.sin(min(1.0, np) * math.pi))
+            if na > 15:
+                nx = w * (0.24 + idx * 0.23) + math.sin(np * math.tau) * 5.0
+                ny = 32.0 - np * 22.0
+                _draw_cartoon_note(
+                    draw,
+                    nx,
+                    ny,
+                    1.0,
+                    _scale_rgba(col, na / 255.0),
+                    _scale_rgba(out, na / 255.0),
+                    S,
+                    beamed=beamed,
+                )
 
     elif emote in ("brick_mushroom", "brick_1up"):
-        # Classic Super Mario ? Question Block bumped from below -> Mushroom pops out!
-        hit_t = 0.35
-        was_hit = p >= hit_t
-        bump_y = 0
-        if hit_t <= p <= 0.56:
-            bp = (p - hit_t) / (0.56 - hit_t)
-            bump_y = -int(round(math.sin(bp * math.pi) * 7.0))
+        _draw_cartoon_brick_mushroom(overlay, draw, w, h, p, emote == "brick_1up", S)
 
-        # Block dimensions (22x22) centered above Mario/Luigi's raised fist
-        bw = 22
-        bx = w // 2 - bw // 2
-        by = 20 + bump_y
+    else:
+        return
 
-        # Draw Mushroom emerging from top of the block AFTER hit_t
-        if p >= 0.42:
-            mp = min(1.0, (p - 0.42) / 0.36)
-            hop_out = math.sin(min(1.0, max(0.0, (p - 0.78) / 0.22)) * math.pi) * 3.0 if p > 0.78 else 0.0
-            mx = w // 2
-            # Rises smoothly from inside block top (by) to sitting cleanly on top (by - 16)
-            my = max(1, int(round(by + 2 - mp * 17.0 - hop_out)))
-            cap_col = (232, 36, 36, 255) if emote == "brick_mushroom" else (38, 198, 56, 255)
-            outline = (24, 18, 18, 255)
-            stem_col = (255, 224, 178, 255)
-            spot_col = (255, 255, 255, 255)
-
-            # Mushroom stem (only pixels above block top so it emerges cleanly out of the brick!)
-            stem_bottom = min(by, my + 16)
-            if stem_bottom > my + 9:
-                draw.rectangle((mx - 5, my + 9, mx + 5, stem_bottom), fill=stem_col, outline=outline)
-                if stem_bottom >= my + 13:
-                    # Cute vertical pixel eyes on stem
-                    draw.rectangle((mx - 2, my + 11, mx - 2, my + 13), fill=outline)
-                    draw.rectangle((mx + 2, my + 11, mx + 2, my + 13), fill=outline)
-            # Mushroom dome cap
-            cap_bottom = min(by, my + 10)
-            if cap_bottom > my:
-                draw.ellipse((mx - 9, my, mx + 9, my + 11), fill=cap_col, outline=outline)
-                # Classic white spots on mushroom cap
-                draw.ellipse((mx - 3, my + 2, mx + 3, my + 7), fill=spot_col)
-                draw.ellipse((mx - 8, my + 4, mx - 5, my + 8), fill=spot_col)
-                draw.ellipse((mx + 5, my + 4, mx + 8, my + 8), fill=spot_col)
-
-        # Draw the ? Block (golden before hit, bronze empty block after hit)
-        outline = (28, 20, 14, 255)
-        if not was_hit:
-            fill_col = (248, 184, 36, 255)
-            hi_col = (255, 228, 118, 255)
-            sh_col = (196, 118, 18, 255)
-        else:
-            fill_col = (176, 112, 56, 255)
-            hi_col = (212, 152, 92, 255)
-            sh_col = (122, 72, 32, 255)
-
-        draw.rectangle((bx, by, bx + bw - 1, by + bw - 1), fill=fill_col, outline=outline)
-        # Pixel bevel highlight & shadow
-        draw.line([(bx + 1, by + 1), (bx + bw - 2, by + 1)], fill=hi_col, width=1)
-        draw.line([(bx + 1, by + 1), (bx + 1, by + bw - 2)], fill=hi_col, width=1)
-        draw.line([(bx + 2, by + bw - 2), (bx + bw - 2, by + bw - 2)], fill=sh_col, width=1)
-        draw.line([(bx + bw - 2, by + 2), (bx + bw - 2, by + bw - 2)], fill=sh_col, width=1)
-        # Corner rivets
-        for rx, ry in ((bx + 3, by + 3), (bx + bw - 4, by + 3), (bx + 3, by + bw - 4), (bx + bw - 4, by + bw - 4)):
-            draw.point((rx, ry), fill=outline)
-        if not was_hit:
-            # Crisp white pixel '?' mark with shadow
-            qx, qy = bx + 7, by + 5
-            for dx_q, dy_q, col in ((1, 1, outline), (0, 0, (255, 255, 255, 255))):
-                draw.rectangle((qx + dx_q + 1, qy + dy_q, qx + dx_q + 6, qy + dy_q + 1), fill=col)
-                draw.rectangle((qx + dx_q, qy + dy_q + 1, qx + dx_q + 1, qy + dy_q + 3), fill=col)
-                draw.rectangle((qx + dx_q + 5, qy + dy_q + 1, qx + dx_q + 7, qy + dy_q + 4), fill=col)
-                draw.rectangle((qx + dx_q + 3, qy + dy_q + 4, qx + dx_q + 5, qy + dy_q + 6), fill=col)
-                draw.rectangle((qx + dx_q + 3, qy + dy_q + 7, qx + dx_q + 4, qy + dy_q + 9), fill=col)
-                draw.rectangle((qx + dx_q + 3, qy + dy_q + 11, qx + dx_q + 4, qy + dy_q + 12), fill=col)
-        elif hit_t <= p <= 0.56:
-            # Golden impact sparkles around the bumped block
-            for sx, sy in ((bx - 6, by + 10), (bx + bw + 4, by + 8), (bx + bw // 2, by - 6)):
-                draw.rectangle((sx, sy - 3, sx + 1, sy + 4), fill=(255, 240, 120, 255))
-                draw.rectangle((sx - 3, sy, sx + 4, sy + 1), fill=(255, 240, 120, 255))
+    downsampled = overlay.resize((out_w, out_h), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(downsampled)

@@ -1,0 +1,3 @@
+# Native Windows dependencies for PokeDeskBuddy
+# Uses built-in Win32 layered windows via Python ctypes (no GUI toolkit bloat).
+Pillow>=10.0.0
