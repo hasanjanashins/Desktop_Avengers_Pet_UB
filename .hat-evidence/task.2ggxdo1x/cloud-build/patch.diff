@@ -1,0 +1,106 @@
+--- a/main.py
++++ b/main.py
+@@ -741,6 +741,7 @@
+         action="store_true",
+         help="output the --list-pets catalog or --check-assets report as JSON",
+     )
++    parser.add_argument("--config", metavar="PATH", default=None, help="path to the pet configuration file")
+     args = parser.parse_args()
+     if args.count and args.json:
+         parser.error("--count cannot be combined with --json")
+@@ -762,14 +763,16 @@
+     return args
+ 
+ 
+-def launch_all(interactive=False):
++def launch_all(interactive=False, *, config_path=None):
+     command = [sys.executable, os.path.abspath(__file__)]
+     extra_flags = ["--interactive"] if interactive else []
++    if config_path is not None:
++        extra_flags.extend(["--config", config_path])
+     for pokemon_name in POKEMON:
+         subprocess.Popen(command + [pokemon_name] + extra_flags)
+ 
+ 
+-if __name__ == "__main__":
++def main():
+     args = parse_args()
+     if args.list_pets:
+         if args.count:
+@@ -781,33 +784,53 @@
+         else:
+             for pokemon_name in sorted(POKEMON):
+                 print(pokemon_name)
+-        sys.exit(0)
++        return 0
+     if args.check_assets:
+-        sys.exit(check_assets(json_output=args.json))
++        return check_assets(json_output=args.json)
+     if args.stop:
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)
+         label = target or "all"
+         print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
+-    elif args.all:
+-        launch_all(interactive=args.interactive)
++        return 0
++
++    if sys.platform != "darwin" and not sys.platform.startswith("linux"):
++        print(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)", file=sys.stderr)
++        return 1
++
++    from pet_config import default_config_path, load_config
++
++    path = os.path.abspath(args.config) if args.config is not None else default_config_path()
++    try:
++        config = load_config(path)
++    except (OSError, ValueError, RecursionError) as exc:
++        print(f"Could not load pet configuration {path}: {exc}", file=sys.stderr)
++        return 1
++
++    if args.all:
++        launch_all(interactive=args.interactive, config_path=path)
++        return 0
++
++    register_pid_file(args.resolved_pokemon)
++    if sys.platform == "darwin":
++        from mac_overlay import run_mac_pet_window
++
++        run_mac_pet_window(
++            args.resolved_pokemon,
++            interactive=args.interactive,
++            assets_dir=os.path.join(get_project_dir(), "assets"),
++            pokemon_map=POKEMON,
++            canvas_size=CANVAS_SIZE,
++            base_sprite_size=BASE_SPRITE_SIZE,
++            pokeball_size=POKEBALL_SIZE,
++            load_pil_frames=load_pil_frames,
++            composite_pose_image=composite_pose_image,
++            config=config,
++        )
+     else:
+-        register_pid_file(args.resolved_pokemon)
+-        if sys.platform == "darwin":
+-            from mac_overlay import run_mac_pet_window
+-
+-            run_mac_pet_window(
+-                args.resolved_pokemon,
+-                interactive=args.interactive,
+-                assets_dir=os.path.join(get_project_dir(), "assets"),
+-                pokemon_map=POKEMON,
+-                canvas_size=CANVAS_SIZE,
+-                base_sprite_size=BASE_SPRITE_SIZE,
+-                pokeball_size=POKEBALL_SIZE,
+-                load_pil_frames=load_pil_frames,
+-                composite_pose_image=composite_pose_image,
+-            )
+-        elif sys.platform.startswith("linux"):
+-            run_pet_window(args.resolved_pokemon, interactive=args.interactive)
+-        else:
+-            sys.exit(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)")
++        run_pet_window(args.resolved_pokemon, interactive=args.interactive, config=config)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

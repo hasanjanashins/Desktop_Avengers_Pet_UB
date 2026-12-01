@@ -1,0 +1,33 @@
+{
+  "target": "main.py",
+  "signature": "def check_assets(*, json_output=False):",
+  "requirement": "Make only 3 edits in main.py. To conserve context, do NOT read the whole file or search the repo. If reading, use short ranges at lines 77–114 (check_assets), 711–718 (JSON help and guard), and 751–752 (__main__ asset dispatch); then edit. 1. Add keyword-only json_output=False to check_assets. Keep all existing sprite enumeration, image checks, Pillow import, exception clauses and file order. Collect one {\"asset\": filename, \"error\": str(exc)} per caught asset failure; keep each original stderr diagnostic immediately for plain mode only. JSON mode prints a single json.dumps object to stdout, newline, no stderr: total=len(sprites), invalid=len(errors), valid=total-invalid, errors sorted by \"asset\". Use a local stdlib json import. Plain mode still prints the exact original success message only if all sprites pass. Both modes return 0 when all valid, else 1. 2. In parse_args(), update --json help to mention both modes; change its guard to reject only when neither args.list_pets nor args.check_assets and keep diagnostic \"--json requires --list-pets or --check-assets\" (original substring is tested). Leave existing action conflict checks and pet listing outputs exactly as they are. 3. In __main__, pass json_output=args.json to check_assets(). Preserve all other code. Use one compact patch with minimal matching hunks; do not echo full functions or add commentary. The previous worker exhausted its time budget during generation before any edit completed. Use small changes to the existing lines rather than replacing any complete function.",
+  "acceptance": "24 fixed tests pass: the existing 20 plus four asset JSON acceptance tests covering valid and invalid/missing assets, error count and filename ordering, unchanged PID state, unrelated cwd, both flag orders, no desktop imports or spawning, and existing action conflicts. HAT runs /usr/bin/python3 -B -m unittest discover -s tests -v. No change to suite, assets, render functions, environment, or plain/JSON pet listings. Do not edit other files or test fixtures.",
+  "actual_diff": "--- a/main.py\n+++ b/main.py\n@@ -74,7 +74,7 @@\n     return os.path.dirname(os.path.abspath(__file__))\n \n \n-def check_assets():\n+def check_assets(*, json_output=False):\n     \"\"\"Validate the bundled sprites without starting a desktop pet.\"\"\"\n     from PIL import Image, ImageSequence\n \n@@ -83,7 +83,7 @@\n     sprites.append((POKEBALL_FILE, \"PNG\"))\n     # Pillow may decode an image without checking its complete end marker.\n     trailers = {\"GIF\": b\";\", \"PNG\": b\"\\x00\\x00\\x00\\x00IEND\\xaeB`\\x82\"}\n-    invalid = False\n+    errors = []\n     for filename, image_format in sprites:\n         path = os.path.join(assets_dir, filename)\n         try:\n@@ -105,13 +105,24 @@\n             OSError, SyntaxError, ValueError, EOFError, IndexError, struct.error,\n             Image.DecompressionBombError,\n         ) as exc:\n-            invalid = True\n-            print(f\"{filename}: {exc}\", file=sys.stderr)\n-\n-    if invalid:\n-        return 1\n-    print(f\"All {len(sprites)} bundled assets are valid.\")\n-    return 0\n+            errors.append({\"asset\": filename, \"error\": str(exc)})\n+            if not json_output:\n+                print(f\"{filename}: {exc}\", file=sys.stderr)\n+\n+    if json_output:\n+        import json\n+\n+        total = len(sprites)\n+        invalid = len(errors)\n+        print(json.dumps({\n+            \"total\": total,\n+            \"invalid\": invalid,\n+            \"valid\": total - invalid,\n+            \"errors\": sorted(errors, key=lambda error: error[\"asset\"]),\n+        }))\n+    elif not errors:\n+        print(f\"All {len(sprites)} bundled assets are valid.\")\n+    return 1 if errors else 0\n \n \n def get_pid_dir():\n@@ -711,11 +722,11 @@\n     parser.add_argument(\n         \"--json\",\n         action=\"store_true\",\n-        help=\"output the --list-pets catalog as a JSON array\",\n+        help=\"output the --list-pets catalog or --check-assets report as JSON\",\n     )\n     args = parser.parse_args()\n-    if args.json and not args.list_pets:\n-        parser.error(\"--json requires --list-pets\")\n+    if args.json and not (args.list_pets or args.check_assets):\n+        parser.error(\"--json requires --list-pets or --check-assets\")\n     if args.list_pets and (\n         args.pokemon or args.all or args.interactive or args.stop or args.check_assets\n     ):\n@@ -749,7 +760,7 @@\n                 print(pokemon_name)\n         sys.exit(0)\n     if args.check_assets:\n-        sys.exit(check_assets())\n+        sys.exit(check_assets(json_output=args.json))\n     if args.stop:\n         target = None if args.all else (args.pokemon or args.command_pokemon)\n         count = stop_running_pets(target)\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 24
+  }
+}

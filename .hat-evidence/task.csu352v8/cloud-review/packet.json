@@ -1,0 +1,33 @@
+{
+  "target": "pet_config.py",
+  "signature": "def load_config(path: str | os.PathLike[str]) -> PetConfig:",
+  "requirement": "Implement load_config for an explicit str or PathLike path. Open in text mode with encoding=\"utf-8\"; catch FileNotFoundError only while opening and return default_config(). Use a context manager to close the stream. json.load with a small local object_pairs_hook that raises ValueError for duplicate keys; then return validate_config(decoded). JSONDecodeError and UnicodeDecodeError are already ValueError subclasses; let these and other I/O errors propagate. json, default_config and validate_config already exist. Make one edit using the inline exact excerpt, then end with a short final response. Do not reread or run tools after a successful edit; the runner verifies it.",
+  "acceptance": "8 fixed loading tests plus all 39 earlier tests pass. No file or directory creation and no defaulting on malformed JSON, decoding failure, invalid shape/values, duplicate keys, or non-missing I/O errors.",
+  "actual_diff": "--- a/pet_config.py\n+++ b/pet_config.py\n@@ -70,7 +70,22 @@\n # BEGIN task B: loading\n def load_config(path: str | os.PathLike[str]) -> PetConfig:\n     \"\"\"Load and validate UTF-8 JSON, returning defaults only if the file is missing.\"\"\"\n-    raise NotImplementedError\n+    def _obj_hook(pairs):\n+        seen = set()\n+        result = {}\n+        for k, v in pairs:\n+            if k in seen:\n+                raise ValueError(f\"Duplicate key: {k}\")\n+            seen.add(k)\n+            result[k] = v\n+        return result\n+    \n+    try:\n+        with open(path, encoding=\"utf-8\") as stream:\n+            decoded = json.load(stream, object_pairs_hook=_obj_hook)\n+            return validate_config(decoded)\n+    except FileNotFoundError:\n+        return default_config()\n # END task B: loading\n \n \n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "pet_config.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 47
+  }
+}

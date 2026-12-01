@@ -1,0 +1,132 @@
+{
+  "load_seconds": [
+    4.8
+  ],
+  "request_context_and_timing": [
+    {
+      "task": 0,
+      "context_capacity_tokens": 16384,
+      "prompt_tokens": 4193,
+      "prompt_eval": {
+        "seconds": 12.36387,
+        "tokens": 4193
+      },
+      "generation": {
+        "seconds": 8.41779,
+        "tokens": 99
+      },
+      "last_generation_progress": [],
+      "canceled": false
+    },
+    {
+      "task": 108,
+      "context_capacity_tokens": 16384,
+      "prompt_tokens": 5001,
+      "prompt_eval": null,
+      "generation": null,
+      "last_generation_progress": [
+        800
+      ],
+      "canceled": true
+    }
+  ],
+  "http_status_codes": [
+    200,
+    200
+  ],
+  "gpu_layer_splits": [
+    "36/41"
+  ],
+  "attempts": [
+    {
+      "worker": "local-1",
+      "first_tool_seconds": 26.526,
+      "completed_tools": [
+        "read",
+        "read",
+        "read"
+      ],
+      "first_completed_edit": null,
+      "patch_chars": 0,
+      "local_requests": [
+        {
+          "request": {
+            "event": "request",
+            "model": "devstral-small-2:24b",
+            "tools": 19,
+            "max_tokens": null,
+            "bytes": 18851
+          },
+          "headers": [
+            {
+              "event": "headers",
+              "status": 200,
+              "seconds": 17.384
+            }
+          ],
+          "finish": [
+            {
+              "event": "finish",
+              "reason": "tool_calls"
+            }
+          ],
+          "usage": [
+            {
+              "event": "usage",
+              "prompt_tokens": 4193,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 99,
+              "total_tokens": 4292
+            }
+          ]
+        },
+        {
+          "request": {
+            "event": "request",
+            "model": "devstral-small-2:24b",
+            "tools": 19,
+            "max_tokens": null,
+            "bytes": 22165
+          },
+          "headers": [
+            {
+              "event": "headers",
+              "status": 200,
+              "seconds": 2.69
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "worker": "cloud-build",
+      "first_tool_seconds": 3.939,
+      "completed_tools": [
+        "read",
+        "read",
+        "read",
+        "patch",
+        "read",
+        "read",
+        "read",
+        "read"
+      ],
+      "first_completed_edit": {
+        "tool": "patch",
+        "timestamp_ms": 1796063256942,
+        "seconds_from_worker_start_approx": 12.516
+      },
+      "patch_chars": 2630,
+      "local_requests": []
+    }
+  ],
+  "first_source_edit": {
+    "worker": "cloud-build",
+    "tool": "patch",
+    "timestamp_ms": 1796063256942,
+    "seconds_from_worker_start_approx": 12.516
+  },
+  "guard_seconds": 142.014
+}

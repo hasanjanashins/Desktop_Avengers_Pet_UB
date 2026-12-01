@@ -1,0 +1,6 @@
+NAME                    ID              SIZE      MODIFIED     
+gpt-oss:20b             f38aa0c53da5    13 GB     35 hours ago    
+devstral-small-2:24b    24277f07f62d    15 GB     36 hours ago    
+gemma4:12b              6114515d63c1    8.0 GB    36 hours ago    
+qwen3:14b               bdbd181c33f2    9.3 GB    44 hours ago    
+qwen3.5:9b              56671c2ab938    6.6 GB    44 hours ago    

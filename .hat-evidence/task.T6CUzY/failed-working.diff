@@ -1,0 +1,113 @@
+diff --git a/main.py b/main.py
+index be4a144..2cb10b4 100755
+--- a/main.py
++++ b/main.py
+@@ -632,6 +632,10 @@ def parse_args():
+     parser = argparse.ArgumentParser(description="Launch a Pokemon desktop buddy.")
+     command_pokemon = COMMAND_POKEMON.get(os.path.basename(sys.argv[0]))
+     parser.add_argument(
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
+         "pokemon",
+         nargs="?",
+         default=None,
+@@ -639,20 +643,41 @@ def parse_args():
+         help="Pokemon to launch (default: inferred from the command, or pikachu)",
+     )
+     parser.add_argument(
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
+         "--all",
+         action="store_true",
+         help="launch one widget for every available Pokemon",
+     )
+     parser.add_argument(
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
+         "--interactive",
+         action="store_true",
+         help="enable mouse dragging, hover-pause, double-click Poke Ball toggle, and close button (disables click-through)",
+     )
+     parser.add_argument(
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
+         "--stop",
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+     )
++parser.add_argument(
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
++"--check-assets",
++action="store_true",
++help="Validate all image assets and exit. Conflicts with other flags.",
++)
+     args = parser.parse_args()
+     args.command_pokemon = command_pokemon
+     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+@@ -668,7 +693,54 @@ def launch_all(interactive=False):
+ 
+ if __name__ == "__main__":
+     args = parse_args()
+-    if args.stop:
++    if args.check_assets:
++# Validate all image assets and exit. Conflicts with other flags.
++# Ensure no other actions requested.
++if args.all or args.stop or args.interactive or args.pokemon or args.command_pokemon:
++    print("--check-assets conflicts with other options. Exiting.")
++    sys.exit(1)
++# Perform asset validation: check all image files exist and can be opened.
++assets_dir = os.path.join(get_project_dir(), "assets")
++missing = []
++for name, (front, back) in POKEMON.items():
++    for fn in (front, back):
++        path = os.path.join(assets_dir, fn)
++        if not os.path.isfile(path):
++            missing.append(path)
++if missing:
++    print("Missing asset files:")
++    for m in missing:
++        print(" ", m)
++    sys.exit(1)
++else:
++    print("All asset files validated.")
++    sys.exit(0)
++# Validate all image assets and exit. Conflicts with other flags.
++# Ensure no other actions requested.
++if args.all or args.stop or args.interactive or args.pokemon or args.command_pokemon:
++    print("--check-assets conflicts with other options. Exiting.")
++    sys.exit(1)
++# Perform asset validation: check all image files exist and can be opened.
++assets_dir = os.path.join(get_project_dir(), "assets")
++missing = []
++for name, (front, back) in POKEMON.items():
++    for fn in (front, back):
++        path = os.path.join(assets_dir, fn)
++        if not os.path.isfile(path):
++            missing.append(path)
++if missing:
++    print("Missing asset files:")
++    for m in missing:
++        print(" ", m)
++    sys.exit(1)
++else:
++    print("All asset files validated.")
++    sys.exit(0)
++     if args.stop:
++         target = None if args.all else (args.pokemon or args.command_pokemon)
++         count = stop_running_pets(target)
++         label = target or "all"
++         print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)
+         label = target or "all"

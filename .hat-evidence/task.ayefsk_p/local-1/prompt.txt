@@ -1,0 +1,69 @@
+Edit only pet_animations.py between checkpoint lines 416–556, preserving both anchors:
+START: class BehaviorDirector:
+END: def draw_pixel_emote(
+Required signature or interface: def __init__(self, pokemon_name: str, ctx: MotionContext, *, config=None):
+Behavior: BehaviorDirector(pokemon_name, ctx, *, config=None) takes validated config. In __init__, when config is None import default_config locally from pet_config and call it. Store self.movement_speed, self.roaming_enabled, self.reduced_motion, self.interaction_enabled before the existing first pick_next_behavior(). In _configure_behavior, just after `ctx.extra = {}`, add movement_speed to ctx.extra only when multiplier differs from 1.0 (the shared bounce consumes it). Do not rewrite the random behavior implementations. In pick_next_behavior, if reduced motion, set ctx.behavior="still", ctx.dx and ctx.dy to 0.0 and return before any random scheduling. Otherwise if not roaming_enabled start with pool=PLAYFUL_BEHAVIORS, not alternating into movement even after consecutive plays; use existing pool logic for roaming-enabled. Keep anti-repeat weighting. Add early false to trigger_hover_play if reduced motion or not interaction_enabled. At start of step, if reduced_motion, return a front Pose with current facing/compute_depth_scale, frame_speed=0.0, and normal transform/emote defaults. Do not move or advance ctx. Otherwise keep step unchanged. Defaults preserve exact random sequences. The type aliases/engine constants already exist.
+Exact source excerpt:
+    def __init__(self, pokemon_name: str, ctx: MotionContext):
+        self.pokemon_name = pokemon_name
+        self.ctx = ctx
+        self.weights = PERSONALITY_WEIGHTS.get(
+            pokemon_name, PERSONALITY_WEIGHTS["pikachu"]
+        )
+        self.last_behavior: Optional[str] = None
+        self.consecutive_category: int = 0
+        self.last_category: Optional[str] = None
+        self.hover_cooldown_ticks: int = 0
+        self.pick_next_behavior()
+
+    def _configure_behavior(self, behavior: str) -> None:
+        ctx = self.ctx
+        ctx.behavior = behavior
+        ctx.tick = 0
+        ctx.curve_rate = 0.0
+        ctx.emote_kind = None
+        ctx.extra = {}
+
+Exact source excerpt:
+    def pick_next_behavior(self) -> None:
+        # Keep transitions unpredictable: disallow repeating the exact same behavior,
+        # and avoid more than 2 consecutive moves or 2 consecutive stationary plays.
+        if self.consecutive_category >= 2:
+            pool = (
+                PLAYFUL_BEHAVIORS
+                if self.last_category == "move"
+                else MOVEMENT_BEHAVIORS
+            )
+        else:
+            pool = MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS
+
+        candidates = [b for b in pool if b != self.last_behavior]
+        weights = [self.weights.get(b, 1.0) for b in candidates]
+        chosen = random.choices(candidates, weights=weights, k=1)[0]
+        self._configure_behavior(chosen)
+
+    def trigger_hover_play(self) -> bool:
+        """Immediately trigger a playful hover reaction (respecting cooldown)."""
+        if self.hover_cooldown_ticks > 0:
+            return False
+        if self.ctx.behavior in HOVER_REACTIONS:
+            return False
+        candidates = [b for b in HOVER_REACTIONS if b != self.last_behavior]
+        chosen = random.choice(candidates or list(HOVER_REACTIONS))
+        self._configure_behavior(chosen)
+        self.hover_cooldown_ticks = 75  # ~3.75s cooldown before re-triggering
+        return True
+
+    def step(self) -> Pose:
+        if self.hover_cooldown_ticks > 0:
+            self.hover_cooldown_ticks -= 1
+        handler = ANIMATION_HANDLERS.get(self.ctx.behavior, animate_walk)
+        pose, finished = handler(self.ctx)
+        if finished:
+            self.pick_next_behavior()
+        return pose
+
+Use the edit tool on exactly pet_animations.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.
+Acceptance criteria: 6 new director tests plus 64 earlier pass. Default behavior/cadence unchanged; roam off filters all autonomous travel, reduced freezes autonomous motion and GIF and blocks hover; interaction disabled blocks hover.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+Read pet_animations.py starting at line 416 (one-based), at most 141 lines total. Prefer small windows around relevant code; do not repeatedly read the full file.

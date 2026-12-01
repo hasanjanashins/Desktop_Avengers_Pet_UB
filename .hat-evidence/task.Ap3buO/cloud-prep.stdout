@@ -1,0 +1,6 @@
+Created only `pet_config.py` and the three approved test files under `tests/_staged_dr05/`.
+
+- **Architecture:** `PetConfig` and four `NotImplementedError` stubs, with the exact A/B/C boundary comments. Paths are caller-supplied; there’s no desktop integration.
+- **Acceptance:** Staged 26 unittest methods: 10 for defaults and validation, 8 for loading, and 8 for atomic saving and failure cleanup. The staged directory has no `__init__.py`, so default discovery excludes it.
+
+No existing files were edited and no commands were run. The tests were not executed.

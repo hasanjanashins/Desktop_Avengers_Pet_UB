@@ -1,0 +1,68 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 24.973,
+  "timeout_reason": null,
+  "first_tool_seconds": 3.005,
+  "first_source_edit_seconds": null,
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 4496,
+      "output": 26,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    {
+      "input": 1447,
+      "output": 26,
+      "reasoning": 0,
+      "cache": {
+        "read": 4352,
+        "write": 0
+      }
+    },
+    {
+      "input": 6013,
+      "output": 43,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    {
+      "input": 574,
+      "output": 26,
+      "reasoning": 0,
+      "cache": {
+        "read": 5632,
+        "write": 0
+      }
+    },
+    {
+      "input": 902,
+      "output": 432,
+      "reasoning": 0,
+      "cache": {
+        "read": 5888,
+        "write": 0
+      }
+    },
+    {
+      "input": 586,
+      "output": 50,
+      "reasoning": 0,
+      "cache": {
+        "read": 6656,
+        "write": 0
+      }
+    }
+  ]
+}

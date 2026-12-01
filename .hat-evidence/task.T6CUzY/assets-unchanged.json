@@ -1,0 +1,1 @@
+{"schema-version": "1.0", "argv": ["git", "diff", "--exit-code", "a8963de", "--", "assets"], "cwd": null, "timeout": 60.0, "returncode": 0, "stdout": "", "stderr": "", "error": null, "duration_seconds": 0.0017741560000104073, "timed_out": false, "termination_returncode": null, "test_count": null}

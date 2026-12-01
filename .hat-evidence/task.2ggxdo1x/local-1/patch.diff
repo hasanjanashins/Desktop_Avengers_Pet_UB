@@ -1,0 +1,23 @@
+--- a/main.py
++++ b/main.py
+@@ -50,14 +50,13 @@
+     "spawn-charmander": "charmander",
+     "spawn-psyduck": "psyduck",
+     "spawn-snorlax": "snorlax",
++    "spawn-pikachu": "pikachu",
++    "spawn-giglipuff": "jigglypuff",
++    "spawn-bulbasaur": "bulbasaur",
++    "spawn-charmander": "charmander",
++    "spawn-psyduck": "psyduck",
++    "spawn-snorlax": "snorlax",
+     "spawn-snoarlax": "snorlax",
+-    "spwan-pikachu": "pikachu",
+-    "spwan-giglipuff": "jigglypuff",
+-    "spwan-bulbasaur": "bulbasaur",
+-    "spwan-charmender": "charmander",
+-    "spwan-psyduck": "psyduck",
+-    "spwan-snorlax": "snorlax",
+-    "spwan-snoarlax": "snorlax",
+ }
+ 
+ CANVAS_SIZE = 128

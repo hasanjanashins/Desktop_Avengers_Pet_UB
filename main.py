@@ -23,29 +23,14 @@ import os
 import random
 import re
 import signal
+import struct
 import subprocess
 import sys
+from typing import TYPE_CHECKING
 
-# Force XWayland/X11 when DISPLAY is set (even if the session exports
-# GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
-# click-through, and passive cursor-hover reactions work reliably.
-if (
-    sys.platform.startswith("linux")
-    and os.environ.get("DISPLAY")
-    and not os.environ.get("POKEDESKBUDDY_ALLOW_WAYLAND")
-):
-    os.environ["GDK_BACKEND"] = "x11"
-
-from PIL import Image, ImageSequence
-
-from pet_animations import (
-    BehaviorDirector,
-    MotionContext,
-    Pose,
-    compute_depth_scale,
-    draw_pixel_emote,
-)
-from x11_overlay import PointerTracker, apply_overlay_hints, find_descendant_pids
+if TYPE_CHECKING:
+    from PIL import Image
+    from pet_animations import Pose
 
 POKEMON = {
     "pikachu": ("pikachu.gif", "pikachu_back.gif"),
@@ -54,7 +39,11 @@ POKEMON = {
     "jigglypuff": ("jigglypuff.gif", "jigglypuff_back.gif"),
     "psyduck": ("psyduck.gif", "psyduck_back.gif"),
     "snorlax": ("snorlax.gif", "snorlax_back.gif"),
+    "meowth": ("meowth.gif", "meowth_back.gif"),
+    "mew": ("mew.gif", "mew_back.gif"),
+    "squirtle": ("squirtle.gif", "squirtle_back.gif"),
 }
+POKEBALL_FILE = "poke-ball.png"
 
 # Keep these command names as requested, including their spelling.
 COMMAND_POKEMON = {
@@ -65,6 +54,9 @@ COMMAND_POKEMON = {
     "spawn-psyduck": "psyduck",
     "spawn-snorlax": "snorlax",
     "spawn-snoarlax": "snorlax",
+    "spawn-meowth": "meowth",
+    "spawn-mew": "mew",
+    "spawn-squirtle": "squirtle",
     "spwan-pikachu": "pikachu",
     "spwan-giglipuff": "jigglypuff",
     "spwan-bulbasaur": "bulbasaur",
@@ -72,6 +64,9 @@ COMMAND_POKEMON = {
     "spwan-psyduck": "psyduck",
     "spwan-snorlax": "snorlax",
     "spwan-snoarlax": "snorlax",
+    "spwan-meowth": "meowth",
+    "spwan-mew": "mew",
+    "spwan-squirtle": "squirtle",
 }
 
 CANVAS_SIZE = 128
@@ -86,6 +81,57 @@ def get_project_dir():
     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
         return sys._MEIPASS
     return os.path.dirname(os.path.abspath(__file__))
+
+
+def check_assets(*, json_output=False):
+    """Validate the bundled sprites without starting a desktop pet."""
+    from PIL import Image, ImageSequence
+
+    assets_dir = os.path.join(get_project_dir(), "assets")
+    sprites = [(filename, "GIF") for pair in POKEMON.values() for filename in pair]
+    sprites.append((POKEBALL_FILE, "PNG"))
+    # Pillow may decode an image without checking its complete end marker.
+    trailers = {"GIF": b";", "PNG": b"\x00\x00\x00\x00IEND\xaeB`\x82"}
+    errors = []
+    for filename, image_format in sprites:
+        path = os.path.join(assets_dir, filename)
+        try:
+            with open(path, "rb") as asset:
+                trailer = trailers[image_format]
+                asset.seek(-len(trailer), os.SEEK_END)
+                if asset.read(len(trailer)) != trailer:
+                    raise ValueError(f"missing or invalid {image_format} trailer")
+                asset.seek(0)
+                if image_format == "PNG":
+                    # Check chunk integrity before reopening to decode the pixels.
+                    with Image.open(asset, formats=["PNG"]) as image:
+                        image.verify()
+                    asset.seek(0)
+                with Image.open(asset, formats=[image_format]) as image:
+                    for frame in ImageSequence.Iterator(image):
+                        frame.load()
+        except (
+            OSError, SyntaxError, ValueError, EOFError, IndexError, struct.error,
+            Image.DecompressionBombError,
+        ) as exc:
+            errors.append({"asset": filename, "error": str(exc)})
+            if not json_output:
+                print(f"{filename}: {exc}", file=sys.stderr)
+
+    if json_output:
+        import json
+
+        total = len(sprites)
+        invalid = len(errors)
+        print(json.dumps({
+            "total": total,
+            "invalid": invalid,
+            "valid": total - invalid,
+            "errors": sorted(errors, key=lambda error: error["asset"]),
+        }))
+    elif not errors:
+        print(f"All {len(sprites)} bundled assets are valid.")
+    return 1 if errors else 0
 
 
 def get_pid_dir():
@@ -121,6 +167,8 @@ def cleanup_pid_file():
 
 def stop_running_pets(target_pokemon=None):
     """Stop running PokeDeskBuddy instances cleanly (all or one Pokemon)."""
+    from x11_overlay import find_descendant_pids
+
     pid_dir = get_pid_dir()
     stopped = 0
     if os.path.isdir(pid_dir):
@@ -175,6 +223,8 @@ def get_xrandr_desktop_size():
 
 def load_pil_frames(path):
     """Decode an animated GIF or static PNG into a list of (RGBA Image, duration_ms)."""
+    from PIL import Image, ImageSequence
+
     frames = []
     with Image.open(path) as im:
         for frame in ImageSequence.Iterator(im):
@@ -185,11 +235,14 @@ def load_pil_frames(path):
     return frames
 
 
-def composite_pose_image(frame_rgba, pose: Pose, target_base=BASE_SPRITE_SIZE):
+def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE):
     """Composite a sprite frame with 3D depth scaling, walk bounce, tilt & emotes.
 
     Gen V front sprites naturally face left; back sprites naturally face right.
     """
+    from PIL import Image
+    from pet_animations import draw_pixel_emote
+
     needs_flip = (pose.view == "front" and pose.facing_right) or (
         pose.view == "back" and not pose.facing_right
     )
@@ -227,7 +280,7 @@ def composite_pose_image(frame_rgba, pose: Pose, target_base=BASE_SPRITE_SIZE):
     return canvas
 
 
-def pil_to_pixbuf(canvas: Image.Image, GdkPixbuf, GLib):
+def pil_to_pixbuf(canvas: "Image.Image", GdkPixbuf, GLib):
     w, h = canvas.size
     return GdkPixbuf.Pixbuf.new_from_bytes(
         GLib.Bytes.new(canvas.tobytes("raw", "RGBA")),
@@ -251,8 +304,41 @@ def _apply_gdk_empty_input_region(gdk_win):
         return False
 
 
-def run_pet_window(pokemon_name, interactive=False):
+def _restore_gdk_full_input_region(gdk_win):
+    """Restore default GTK/GDK input bounds for Wayland motion-sensor dodge mode."""
+    try:
+        gdk_win.input_shape_combine_region(None, 0, 0)
+        return True
+    except Exception:
+        return False
+
+
+def run_pet_window(pokemon_name, interactive=False, *, config=None):
+    # Force XWayland/X11 when DISPLAY is set (even if the session exports
+    # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+    # click-through, and passive cursor-hover reactions work reliably.
+    if (
+        sys.platform.startswith("linux")
+        and os.environ.get("DISPLAY")
+        and not os.environ.get("POKEDESKBUDDY_ALLOW_WAYLAND")
+    ):
+        os.environ["GDK_BACKEND"] = "x11"
+
     import gi
+    from activity_monitor import UserActivityMonitor, compute_active_border_limits
+    from pet_animations import (
+        BehaviorDirector,
+        MotionContext,
+        Pose,
+        advance_sprite_frames,
+        compute_depth_scale,
+        pick_active_border_position,
+    )
+    from pet_config import default_config, get_config_value
+    from x11_overlay import PointerTracker, apply_overlay_hints
+
+    settings = default_config() if config is None else config
+    interactive = interactive and settings["interaction_enabled"]
 
     gi.require_version("Gtk", "3.0")
     gi.require_version("Gdk", "3.0")
@@ -266,7 +352,7 @@ def run_pet_window(pokemon_name, interactive=False):
     back_frames = (
         load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
     )
-    ball_frames = load_pil_frames(os.path.join(assets_dir, "poke-ball.png"))
+    ball_frames = load_pil_frames(os.path.join(assets_dir, POKEBALL_FILE))
 
     # Clear GTK theme background, borders, and drop shadows completely.
     css = b"""
@@ -321,32 +407,113 @@ def run_pet_window(pokemon_name, interactive=False):
     if visual is not None and screen.is_composited():
         window.set_visual(visual)
 
-    def get_workarea():
+    def get_workarea_and_metrics():
         display = Gdk.Display.get_default()
         if display is not None:
             monitor = display.get_primary_monitor() or display.get_monitor(0)
             if monitor is not None:
                 geo = monitor.get_workarea()
                 if geo.width > 0 and geo.height > 0:
-                    return geo.x, geo.y, geo.width, geo.height
-        return get_xrandr_desktop_size()
+                    full_geo = (
+                        monitor.get_geometry()
+                        if hasattr(monitor, "get_geometry")
+                        else geo
+                    )
+                    mon_w_px = getattr(full_geo, "width", geo.width)
+                    mon_h_px = getattr(full_geo, "height", geo.height)
+                    mon_w_mm = (
+                        monitor.get_width_mm()
+                        if hasattr(monitor, "get_width_mm")
+                        else None
+                    )
+                    mon_h_mm = (
+                        monitor.get_height_mm()
+                        if hasattr(monitor, "get_height_mm")
+                        else None
+                    )
+                    return (
+                        geo.x,
+                        geo.y,
+                        geo.width,
+                        geo.height,
+                        mon_w_px,
+                        mon_h_px,
+                        mon_w_mm,
+                        mon_h_mm,
+                    )
+        x, y, w, h = get_xrandr_desktop_size()
+        return x, y, w, h, w, h, None, None
 
-    area_x, area_y, area_w, area_h = get_workarea()
+    (
+        area_x,
+        area_y,
+        area_w,
+        area_h,
+        mon_w_px,
+        mon_h_px,
+        mon_w_mm,
+        mon_h_mm,
+    ) = get_workarea_and_metrics()
     min_x = float(area_x)
     min_y = float(area_y)
     max_x = float(max(area_x, area_x + area_w - CANVAS_SIZE))
     max_y = float(max(area_y, area_y + area_h - CANVAS_SIZE))
+    left_max_x, top_max_y = compute_active_border_limits(
+        min_x,
+        min_y,
+        max_x,
+        max_y,
+        CANVAS_SIZE,
+        band_cm=float(get_config_value(settings, "active_border_band_cm")),
+        monitor_width_px=mon_w_px,
+        monitor_height_px=mon_h_px,
+        monitor_width_mm=mon_w_mm,
+        monitor_height_mm=mon_h_mm,
+    )
+
+    activity_monitor = UserActivityMonitor(
+        idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+    )
+    initial_active = activity_monitor.is_user_active()
+    if initial_active:
+        start_x, start_y = pick_active_border_position(
+            min_x, min_y, max_x, max_y, left_max_x, top_max_y
+        )
+    else:
+        start_x = random.uniform(min_x, max_x)
+        start_y = random.uniform(min_y, max_y)
 
     ctx = MotionContext(
-        x=random.uniform(min_x, max_x),
-        y=random.uniform(min_y, max_y),
+        x=start_x,
+        y=start_y,
         min_x=min_x,
         min_y=min_y,
         max_x=max_x,
         max_y=max_y,
+        active_border_left_max_x=left_max_x,
+        active_border_top_max_y=top_max_y,
     )
-    director = BehaviorDirector(pokemon_name, ctx)
+    director = BehaviorDirector(pokemon_name, ctx, config=settings)
+    if initial_active:
+        director.set_user_active(True)
     pointer_tracker = PointerTracker()
+
+    is_wayland_session = bool(
+        sys.platform.startswith("linux")
+        and os.environ.get("DISPLAY")
+        and (
+            os.environ.get("WAYLAND_DISPLAY")
+            or os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland"
+        )
+    )
+    use_wayland_motion_sensor = (
+        is_wayland_session
+        and not interactive
+        and settings["interaction_enabled"]
+        and settings["roaming_enabled"]
+        and not settings["reduced_motion"]
+        and bool(get_config_value(settings, "pointer_avoid_enabled"))
+    )
 
     state = {
         "is_withdrawn": True,
@@ -357,6 +524,9 @@ def run_pet_window(pokemon_name, interactive=False):
         "paused_by_interactive": False,
         "cursor_was_inside": False,
         "hover_poll_counter": 0,
+        "activity_poll_counter": 0,
+        "user_active": initial_active,
+        "passthrough_override_ticks": 0,
         "closing": False,
         "loop_source": None,
         "pose": Pose(depth_scale=compute_depth_scale(ctx.y, min_y, max_y)),
@@ -402,6 +572,26 @@ def run_pet_window(pokemon_name, interactive=False):
         canvas = composite_pose_image(frame_rgba, pose, target_base=BASE_SPRITE_SIZE)
         image.set_from_pixbuf(pil_to_pixbuf(canvas, GdkPixbuf, GLib))
 
+    def _scale_x11_pointer(raw_px, raw_py):
+        """Map X11 root pointer coordinates into GDK logical coordinates on HiDPI screens."""
+        if hasattr(pointer_tracker, "get_screen_size"):
+            x11_size = pointer_tracker.get_screen_size()
+            if (
+                isinstance(x11_size, tuple)
+                and len(x11_size) == 2
+                and all(isinstance(v, (int, float)) and v > 0 for v in x11_size)
+            ):
+                gdk_w = screen.get_width() if hasattr(screen, "get_width") else None
+                gdk_h = screen.get_height() if hasattr(screen, "get_height") else None
+                if (
+                    isinstance(gdk_w, (int, float))
+                    and isinstance(gdk_h, (int, float))
+                    and gdk_w > 0
+                    and gdk_h > 0
+                ):
+                    return raw_px * (gdk_w / x11_size[0]), raw_py * (gdk_h / x11_size[1])
+        return float(raw_px), float(raw_py)
+
     def apply_window_passthrough():
         gdk_win = window.get_window()
         if gdk_win is None:
@@ -412,6 +602,17 @@ def run_pet_window(pokemon_name, interactive=False):
             except Exception:
                 pass
         if not interactive:
+            if use_wayland_motion_sensor and state["passthrough_override_ticks"] == 0:
+                _restore_gdk_full_input_region(gdk_win)
+                return apply_overlay_hints(
+                    window_title,
+                    click_through=False,
+                    restore_input_shape=True,
+                    no_focus=True,
+                    always_on_top=True,
+                    skip_taskbar=True,
+                    sticky=True,
+                )
             _apply_gdk_empty_input_region(gdk_win)
             return apply_overlay_hints(
                 window_title,
@@ -430,12 +631,20 @@ def run_pet_window(pokemon_name, interactive=False):
             sticky=True,
         )
 
+    def trigger_dodge_passthrough():
+        if not use_wayland_motion_sensor:
+            return
+        was_sensor = state["passthrough_override_ticks"] == 0
+        state["passthrough_override_ticks"] = 8  # ~400ms click-through while scurrying away
+        if was_sensor:
+            apply_window_passthrough()
+
     def check_passive_cursor_hover():
-        """Detect cursor hovering over the pet passively (without blocking clicks)."""
+        """Detect cursor approaching or hovering over the pet passively (without blocking clicks)."""
         pos = pointer_tracker.get_position()
         if pos is None:
             return
-        px, py = pos
+        px, py = _scale_x11_pointer(pos[0], pos[1])
         margin = 16
         inside = (
             ctx.x + margin <= px <= ctx.x + CANVAS_SIZE - margin
@@ -444,18 +653,34 @@ def run_pet_window(pokemon_name, interactive=False):
         if inside and not state["cursor_was_inside"]:
             director.trigger_hover_play()
         state["cursor_was_inside"] = inside
+        if director.evade_pointer(px, py, canvas_size=CANVAS_SIZE):
+            trigger_dodge_passthrough()
 
     def main_loop_tick():
         if state["closing"] or state["is_withdrawn"]:
             state["loop_source"] = None
             return False
 
-        # Passively check if cursor hovered over the pet every 150ms.
+        if use_wayland_motion_sensor and state["passthrough_override_ticks"] > 0:
+            state["passthrough_override_ticks"] -= 1
+            if state["passthrough_override_ticks"] == 0:
+                apply_window_passthrough()
+
+        # Passively check cursor proximity/hover every 100ms.
         state["hover_poll_counter"] += 1
-        if state["hover_poll_counter"] >= 3:
+        if state["hover_poll_counter"] >= 2:
             state["hover_poll_counter"] = 0
-            if not interactive:
+            if not interactive and settings["interaction_enabled"]:
                 check_passive_cursor_hover()
+
+        # Check keyboard/mouse idle state every 250ms (idle > 60s unlocks full screen).
+        state["activity_poll_counter"] += 1
+        if state["activity_poll_counter"] >= 5:
+            state["activity_poll_counter"] = 0
+            is_active = activity_monitor.is_user_active()
+            if is_active != state["user_active"]:
+                state["user_active"] = is_active
+                director.set_user_active(is_active)
 
         if state["paused_by_interactive"]:
             # While hovered in interactive mode, still play the hover animation in place!
@@ -472,12 +697,14 @@ def run_pet_window(pokemon_name, interactive=False):
 
         # Advance GIF frame proportional to current behavior's playback speed.
         frames = back_frames if pose.view == "back" else front_frames
-        _, duration_ms = frames[state["frame_idx"] % len(frames)]
-        state["frame_elapsed_ms"] += TICK_MS * pose.frame_speed
-        while state["frame_elapsed_ms"] >= duration_ms:
-            state["frame_elapsed_ms"] -= duration_ms
-            state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
-            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+        state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
+            frames,
+            state["frame_idx"],
+            state["frame_elapsed_ms"],
+            TICK_MS,
+            pose.frame_speed,
+            settings["animation_speed"],
+        )
 
         render_current_frame(pose)
         return True
@@ -595,6 +822,25 @@ def run_pet_window(pokemon_name, interactive=False):
         window.connect("enter-notify-event", on_enter)
         window.connect("leave-notify-event", on_leave)
         window.connect("button-press-event", on_button_press)
+    elif use_wayland_motion_sensor:
+        window.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
+
+        def on_pointer_motion(_w, event):
+            if state["closing"] or state["is_withdrawn"]:
+                return False
+            px, py = float(event.x_root), float(event.y_root)
+            if director.evade_pointer(px, py, canvas_size=CANVAS_SIZE):
+                trigger_dodge_passthrough()
+                prev_x, prev_y = round(ctx.x), round(ctx.y)
+                pose = director.step()
+                state["pose"] = pose
+                new_x, new_y = round(ctx.x), round(ctx.y)
+                if new_x != prev_x or new_y != prev_y:
+                    window.move(new_x, new_y)
+                render_current_frame(pose)
+            return False
+
+        window.connect("motion-notify-event", on_pointer_motion)
 
     window.connect("realize", lambda _w: apply_window_passthrough())
     window.connect("map-event", lambda _w, _e: (apply_window_passthrough(), False)[1])
@@ -626,6 +872,7 @@ def run_pet_window(pokemon_name, interactive=False):
         Gtk.main()
     finally:
         pointer_tracker.close()
+        activity_monitor.close()
 
 
 def parse_args():
@@ -653,45 +900,117 @@ def parse_args():
         action="store_true",
         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
     )
+    parser.add_argument(
+        "--check-assets",
+        action="store_true",
+        help="validate the bundled GIF and PNG files and exit without launching a pet",
+    )
+    parser.add_argument(
+        "--list-pets",
+        action="store_true",
+        help="list available Pokemon names and exit",
+    )
+    parser.add_argument(
+        "--count",
+        action="store_true",
+        help="print the number of available pets with --list-pets",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="output the --list-pets catalog or --check-assets report as JSON",
+    )
+    parser.add_argument("--config", metavar="PATH", default=None, help="path to the pet configuration file")
+    parser.add_argument("--co", dest="count", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.count and args.json:
+        parser.error("--count cannot be combined with --json")
+    if args.count and not args.list_pets:
+        parser.error("--count requires --list-pets")
+    if args.json and not (args.list_pets or args.check_assets):
+        parser.error("--json requires --list-pets or --check-assets")
+    if args.list_pets and (
+        args.pokemon or args.all or args.interactive or args.stop or args.check_assets
+    ):
+        parser.error(
+            "--list-pets cannot be combined with a Pokemon name, --all, "
+            "--interactive, --stop, or --check-assets"
+        )
+    if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
+        parser.error("--check-assets cannot be combined with a Pokemon name, --all, --interactive, or --stop")
     args.command_pokemon = command_pokemon
     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
     return args
 
 
-def launch_all(interactive=False):
+def launch_all(interactive=False, *, config_path=None):
     command = [sys.executable, os.path.abspath(__file__)]
     extra_flags = ["--interactive"] if interactive else []
+    if config_path is not None:
+        extra_flags.extend(["--config", config_path])
     for pokemon_name in POKEMON:
         subprocess.Popen(command + [pokemon_name] + extra_flags)
 
 
-if __name__ == "__main__":
+def main():
     args = parse_args()
+    if args.list_pets:
+        if args.count:
+            print(len(POKEMON))
+        elif args.json:
+            import json
+
+            print(json.dumps(sorted(POKEMON)))
+        else:
+            for pokemon_name in sorted(POKEMON):
+                print(pokemon_name)
+        return 0
+    if args.check_assets:
+        return check_assets(json_output=args.json)
     if args.stop:
         target = None if args.all else (args.pokemon or args.command_pokemon)
         count = stop_running_pets(target)
         label = target or "all"
         print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
-    elif args.all:
-        launch_all(interactive=args.interactive)
-    else:
-        register_pid_file(args.resolved_pokemon)
-        if sys.platform == "darwin":
-            from mac_overlay import run_mac_pet_window
+        return 0
 
-            run_mac_pet_window(
-                args.resolved_pokemon,
-                interactive=args.interactive,
-                assets_dir=os.path.join(get_project_dir(), "assets"),
-                pokemon_map=POKEMON,
-                canvas_size=CANVAS_SIZE,
-                base_sprite_size=BASE_SPRITE_SIZE,
-                pokeball_size=POKEBALL_SIZE,
-                load_pil_frames=load_pil_frames,
-                composite_pose_image=composite_pose_image,
-            )
-        elif sys.platform.startswith("linux"):
-            run_pet_window(args.resolved_pokemon, interactive=args.interactive)
-        else:
-            sys.exit(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)")
+    if sys.platform != "darwin" and not sys.platform.startswith("linux"):
+        print(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)", file=sys.stderr)
+        return 1
+
+    from pet_config import default_config_path, load_config
+
+    path = os.path.abspath(args.config) if args.config is not None else default_config_path()
+    try:
+        config = load_config(path)
+    except (OSError, ValueError, RecursionError) as exc:
+        print(f"Could not load pet configuration {path}: {exc}", file=sys.stderr)
+        return 1
+
+    if args.all:
+        launch_all(interactive=args.interactive, config_path=path)
+        return 0
+
+    register_pid_file(args.resolved_pokemon)
+    if sys.platform == "darwin":
+        from mac_overlay import run_mac_pet_window
+
+        run_mac_pet_window(
+            args.resolved_pokemon,
+            interactive=args.interactive,
+            assets_dir=os.path.join(get_project_dir(), "assets"),
+            pokemon_map=POKEMON,
+            canvas_size=CANVAS_SIZE,
+            base_sprite_size=BASE_SPRITE_SIZE,
+            pokeball_size=POKEBALL_SIZE,
+            load_pil_frames=load_pil_frames,
+            composite_pose_image=composite_pose_image,
+            config=config,
+        )
+    else:
+        run_pet_window(args.resolved_pokemon, interactive=args.interactive, config=config)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

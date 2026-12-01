@@ -1,0 +1,94 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 54.164,
+  "timeout_reason": null,
+  "first_tool_seconds": 44.351,
+  "first_source_edit_seconds": 44.397,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 22552,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.576,
+      "first_data_seconds": 1.577,
+      "response_seconds": 43.763,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 5815,
+      "completion_tokens": 1512,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 29509,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.123,
+      "first_data_seconds": 0.124,
+      "response_seconds": 9.675,
+      "provider_error": null,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 7351,
+      "completion_tokens": 337,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 2,
+  "provider_requests": 2,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "stop"
+  ],
+  "provider_usage": {
+    "prompt_tokens": 13166,
+    "completion_tokens": 1849
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1743,
+      "output": 1512,
+      "reasoning": 0,
+      "cache": {
+        "read": 4072,
+        "write": 0
+      }
+    },
+    {
+      "input": 25,
+      "output": 337,
+      "reasoning": 0,
+      "cache": {
+        "read": 7326,
+        "write": 0
+      }
+    }
+  ]
+}

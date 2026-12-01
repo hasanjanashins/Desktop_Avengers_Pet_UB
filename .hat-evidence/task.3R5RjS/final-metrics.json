@@ -1,0 +1,131 @@
+{
+  "runs": [
+    {
+      "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.hgp95irj",
+      "accepted": false,
+      "seconds": 106.102,
+      "automatic_corrections": 0
+    },
+    {
+      "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.xhwmtiiz",
+      "accepted": true,
+      "seconds": 163.872,
+      "automatic_corrections": 0
+    }
+  ],
+  "local_attempts": [
+    {
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "seconds": 86.649,
+      "first_source_edit_seconds": 51.068,
+      "provider_usage": {
+        "prompt_tokens": 28180,
+        "completion_tokens": 2491
+      },
+      "gates": {
+        "ok": true,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 0,
+        "test_count": 29,
+        "failures": [],
+        "timeout_reason": null
+      },
+      "exit": 0
+    },
+    {
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "seconds": 119.187,
+      "first_source_edit_seconds": 53.516,
+      "provider_usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      "gates": {
+        "ok": true,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 0,
+        "test_count": 29,
+        "failures": [],
+        "timeout_reason": null
+      },
+      "exit": -9
+    }
+  ],
+  "local_worker_seconds": 205.836,
+  "review": [
+    {
+      "models": [
+        {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai",
+          "variant": "high"
+        }
+      ],
+      "verdict": [
+        "Blocking: `--count --json` without `--list-pets` reports `--count requires --list-pets` instead of the required `--count cannot be combined with --json`. Move the conflict check before the `--list-pets` requirement check."
+      ],
+      "seconds": 6.921,
+      "step_tokens": [
+        {
+          "input": 1042,
+          "output": 60,
+          "reasoning": 30,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai",
+          "variant": "high"
+        }
+      ],
+      "verdict": [
+        "ACCEPT"
+      ],
+      "seconds": 7.753,
+      "step_tokens": [
+        {
+          "input": 1189,
+          "output": 8,
+          "reasoning": 106,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ]
+    }
+  ],
+  "cloud_test_prep": [
+    {
+      "id": "ses_dcfa93f21ffeLE8QZcnpYSVRAV",
+      "agent": "build",
+      "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+      "time_created": 1796107321902,
+      "time_updated": 1796107388795,
+      "tokens_input": 8588,
+      "tokens_output": 1237,
+      "tokens_reasoning": 1457,
+      "tokens_cache_read": 15616,
+      "tokens_cache_write": 0,
+      "permission_events": 0
+    }
+  ],
+  "cloud_fallbacks": 1,
+  "interactive_permission_requests_observed": 0,
+  "measured_total_seconds": 492
+}

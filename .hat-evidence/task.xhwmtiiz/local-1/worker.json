@@ -1,0 +1,242 @@
+{
+  "exit": -9,
+  "halt": "timeout",
+  "seconds": 119.187,
+  "timeout_reason": "initial_attempt_budget",
+  "first_tool_seconds": 53.48,
+  "first_source_edit_seconds": 53.516,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21429,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.255,
+      "first_data_seconds": 1.256,
+      "response_seconds": 52.763,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 5536,
+      "completion_tokens": 1750,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 29544,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.596,
+      "first_data_seconds": 1.597,
+      "response_seconds": 19.852,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 7310,
+      "completion_tokens": 627,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 3,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 34313,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.734,
+      "first_data_seconds": 0.734,
+      "response_seconds": 12.465,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 8619,
+      "completion_tokens": 407,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 4,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 36056,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.127,
+      "first_data_seconds": 0.127,
+      "response_seconds": 3.269,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 9048,
+      "completion_tokens": 110,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 5,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 39364,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.907,
+      "first_data_seconds": 0.908,
+      "response_seconds": 11.426,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 10022,
+      "completion_tokens": 364,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 6,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 42529,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.553,
+      "first_data_seconds": 0.554,
+      "response_seconds": 4.251,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 10892,
+      "completion_tokens": 128,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 7,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 44343,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.49,
+      "first_data_seconds": 0.491,
+      "response_seconds": null,
+      "provider_error": "[Errno 32] Broken pipe",
+      "finish_reasons": [],
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 6,
+  "provider_requests": 7,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+  ],
+  "provider_usage": {
+    "prompt_tokens": null,
+    "completion_tokens": null
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1129,
+      "output": 1750,
+      "reasoning": 0,
+      "cache": {
+        "read": 4407,
+        "write": 0
+      }
+    },
+    {
+      "input": 1778,
+      "output": 627,
+      "reasoning": 0,
+      "cache": {
+        "read": 5532,
+        "write": 0
+      }
+    },
+    {
+      "input": 683,
+      "output": 407,
+      "reasoning": 0,
+      "cache": {
+        "read": 7936,
+        "write": 0
+      }
+    },
+    {
+      "input": 23,
+      "output": 110,
+      "reasoning": 0,
+      "cache": {
+        "read": 9025,
+        "write": 0
+      }
+    },
+    {
+      "input": 865,
+      "output": 364,
+      "reasoning": 0,
+      "cache": {
+        "read": 9157,
+        "write": 0
+      }
+    },
+    {
+      "input": 507,
+      "output": 128,
+      "reasoning": 0,
+      "cache": {
+        "read": 10385,
+        "write": 0
+      }
+    }
+  ]
+}

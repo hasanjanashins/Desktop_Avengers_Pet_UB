@@ -1,0 +1,5 @@
+Updated `README.md` to clarify that reinstall and uninstall preserve persistent JSON settings while still removing runtime logs, PID files, and generated artifacts. Malformed settings must be fixed or removed separately.
+
+Added exactly one subprocess regression test in `tests/test_dr06_count_compat.py` for `--list-pets --co`. It checks the exit code first, then exact output and that no config or state directories are created.
+
+No other files changed. No commands or tests were run; validation is left to the parent.

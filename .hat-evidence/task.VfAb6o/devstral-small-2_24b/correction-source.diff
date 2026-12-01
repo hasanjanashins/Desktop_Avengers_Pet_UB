@@ -1,0 +1,84 @@
+--- a8963de/main.py
++++ main.py
+@@ -628,6 +628,55 @@
+         pointer_tracker.close()
+ 
+ 
++def check_assets():
++    """Validate that all required image assets exist and are valid.
++    
++    Returns 0 if all assets are valid, 1 if any asset is invalid.
++    Prints the count of valid assets to stdout and error messages to stderr.
++    """
++    assets_dir = os.path.join(get_project_dir(), "assets")
++    if not os.path.isdir(assets_dir):
++        print(f"{assets_dir}:", file=sys.stderr)
++        return 1
++    
++    # Expected assets based on POKEMON map
++    expected_files = []
++    for pokemon_files in POKEMON.values():
++        expected_files.extend(pokemon_files)
++    expected_files.append("poke-ball.png")
++    
++    valid_count = 0
++    invalid_files = []
++    
++    for filename in expected_files:
++        filepath = os.path.join(assets_dir, filename)
++        if not os.path.isfile(filepath):
++            invalid_files.append(filename)
++            continue
++        
++        try:
++            with Image.open(filepath) as img:
++                img.load()
++                # Verify it's actually an image with valid dimensions
++                if img.size[0] <= 0 or img.size[1] <= 0:
++                    invalid_files.append(filename)
++                    continue
++                # Verify the file extension matches the actual format
++                actual_format = img.format
++                if actual_format and not filename.lower().endswith(f".{actual_format.lower()}"):
++                    invalid_files.append(filename)
++                    continue
++                valid_count += 1
++        except Exception as e:
++            invalid_files.append(filename)
++    
++    print(valid_count)
++    
++    for filename in invalid_files:
++        print(f"{filename}:", file=sys.stderr)
++    
++    return 0 if not invalid_files else 1
++
+ def parse_args():
+     parser = argparse.ArgumentParser(description="Launch a Pokemon desktop buddy.")
+     command_pokemon = COMMAND_POKEMON.get(os.path.basename(sys.argv[0]))
+@@ -653,6 +702,11 @@
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+     )
++    parser.add_argument(
++        "--check-assets",
++        action="store_true",
++        help="validate that all required image assets exist and are valid",
++    )
+     args = parser.parse_args()
+     args.command_pokemon = command_pokemon
+     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+@@ -668,7 +722,12 @@
+ 
+ if __name__ == "__main__":
+     args = parse_args()
+-    if args.stop:
++    if args.check_assets:
++        if any([args.pokemon, args.all, args.interactive, args.stop]):
++            print("--check-assets cannot be combined with other options", file=sys.stderr)
++            sys.exit(2)
++        sys.exit(check_assets())
++    elif args.stop:
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)
+         label = target or "all"

@@ -1,0 +1,41 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 24.574,
+  "timeout_reason": null,
+  "first_tool_seconds": 10.259,
+  "first_source_edit_seconds": null,
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 4013,
+      "output": 29,
+      "reasoning": 169,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    {
+      "input": 1287,
+      "output": 228,
+      "reasoning": 0,
+      "cache": {
+        "read": 3840,
+        "write": 0
+      }
+    },
+    {
+      "input": 512,
+      "output": 71,
+      "reasoning": 27,
+      "cache": {
+        "read": 4864,
+        "write": 0
+      }
+    }
+  ]
+}

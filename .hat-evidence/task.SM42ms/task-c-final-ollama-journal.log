@@ -1,0 +1,99 @@
+2026-11-30T18:30:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:00:50 | 200 |   2.69ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:00:51 | 200 |   2.17ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:00:51 | 200 |   1.06ms |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:00:51 | 200 |    2.6ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:00:51 | 200 | 591.589µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_strea: conv_id= (empty=1)
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 |  - checking sim = 0.955 (4048/4240) > 0.100
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.955 (> 0.100 thold), f_keep = 0.696
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv   find_better:  - looking for better prompt, base f_keep = 0.696, f_sim = 0.955
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler params:
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task 930 | processing task, is_child = 0
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 930 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 4240
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 930 | cached n_tokens = 4048, memory_seq_rm [4048, end)
+2026-11-30T18:30:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot init_sampler: id  0 | task 930 | init sampler, took 0.35 ms, tokens: text = 4240, total = 4240
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 | n_gen =    100, tg =  11.67 t/s, tg_3s =  11.79 t/s
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 | prompt eval time =     721.82 ms /   192 tokens (    3.76 ms per token,   266.00 tokens per second)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 |        eval time =    8566.51 ms /   101 tokens (   85.67 ms per token,    11.67 tokens per second)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 |       total time =    9288.33 ms /   293 tokens
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 |    graphs reused =          0
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 930 |   graph reallocs =         12    /     0        (same size) / (changed size)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot      release: id  0 | task 930 | stop processing: n_tokens = 4340, truncated = 0
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_slots: all slots are idle
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:01:01 | 200 |     9.3s |       127.0.0.1 | POST     "/v1/chat/completions"
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_strea: conv_id= (empty=1)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 |  - checking sim = 0.846 (4272/5050) > 0.100
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.846 (> 0.100 thold), f_keep = 0.984
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv   find_better:  - looking for better prompt, base f_keep = 0.984, f_sim = 0.846
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler params:
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task 1032 | processing task, is_child = 0
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 1032 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 5050
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 1032 | cached n_tokens = 4272, memory_seq_rm [4272, end)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 1032 | cached n_tokens = 4784, memory_seq_rm [4784, end)
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot init_sampler: id  0 | task 1032 | init sampler, took 0.42 ms, tokens: text = 5050, total = 5050
+2026-11-30T18:31:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 13, n_diff = 0
+2026-11-30T18:31:09+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 14, n_diff = 0
+2026-11-30T18:31:12+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    100, tg =  11.47 t/s, tg_3s =  11.58 t/s
+2026-11-30T18:31:15+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    135, tg =  11.47 t/s, tg_3s =  11.48 t/s
+2026-11-30T18:31:18+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    170, tg =  11.47 t/s, tg_3s =  11.47 t/s
+2026-11-30T18:31:20+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:01:20 | 200 |   3.51ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:31:21+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    205, tg =  11.46 t/s, tg_3s =  11.43 t/s
+2026-11-30T18:31:21+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:01:21 | 200 |    3.5ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:31:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    240, tg =  11.47 t/s, tg_3s =  11.51 t/s
+2026-11-30T18:31:27+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    275, tg =  11.48 t/s, tg_3s =  11.54 t/s
+2026-11-30T18:31:30+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    310, tg =  11.49 t/s, tg_3s =  11.59 t/s
+2026-11-30T18:31:32+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 15, n_diff = 0
+2026-11-30T18:31:33+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    345, tg =  11.49 t/s, tg_3s =  11.49 t/s
+2026-11-30T18:31:36+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    380, tg =  11.48 t/s, tg_3s =  11.41 t/s
+2026-11-30T18:31:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    415, tg =  11.47 t/s, tg_3s =  11.37 t/s
+2026-11-30T18:31:42+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    450, tg =  11.47 t/s, tg_3s =  11.47 t/s
+2026-11-30T18:31:46+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    485, tg =  11.47 t/s, tg_3s =  11.46 t/s
+2026-11-30T18:31:49+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    520, tg =  11.47 t/s, tg_3s =  11.39 t/s
+2026-11-30T18:31:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:01:50 | 200 |   4.03ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:31:51+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:01:51 | 200 |   3.34ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:31:52+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    555, tg =  11.46 t/s, tg_3s =  11.44 t/s
+2026-11-30T18:31:54+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 16, n_diff = 0
+2026-11-30T18:31:55+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    590, tg =  11.46 t/s, tg_3s =  11.45 t/s
+2026-11-30T18:31:58+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    625, tg =  11.46 t/s, tg_3s =  11.42 t/s
+2026-11-30T18:32:01+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    660, tg =  11.46 t/s, tg_3s =  11.41 t/s
+2026-11-30T18:32:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    695, tg =  11.45 t/s, tg_3s =  11.36 t/s
+2026-11-30T18:32:07+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    730, tg =  11.45 t/s, tg_3s =  11.46 t/s
+2026-11-30T18:32:10+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    765, tg =  11.45 t/s, tg_3s =  11.48 t/s
+2026-11-30T18:32:13+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    800, tg =  11.46 t/s, tg_3s =  11.50 t/s
+2026-11-30T18:32:16+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    835, tg =  11.46 t/s, tg_3s =  11.46 t/s
+2026-11-30T18:32:16+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 17, n_diff = 0
+2026-11-30T18:32:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    870, tg =  11.46 t/s, tg_3s =  11.45 t/s
+2026-11-30T18:32:20+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:20 | 200 |   3.59ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:32:21+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:21 | 200 |   4.36ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:32:22+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    905, tg =  11.46 t/s, tg_3s =  11.47 t/s
+2026-11-30T18:32:25+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    940, tg =  11.46 t/s, tg_3s =  11.57 t/s
+2026-11-30T18:32:28+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 1032 | n_gen =    975, tg =  11.46 t/s, tg_3s =  11.51 t/s
+2026-11-30T18:32:31+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:31 | 200 |    1m30s |       127.0.0.1 | POST     "/v1/chat/completions"
+2026-11-30T18:32:31+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          stop: cancel task, id_task = 1032
+2026-11-30T18:32:31+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot      release: id  0 | task 1032 | stop processing: n_tokens = 6055, truncated = 0
+2026-11-30T18:32:31+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_slots: all slots are idle
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 |   2.86ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 | 520.576µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 | 661.841µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 | 709.54µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 | 795.15µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:32:37+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:37 | 200 | 470.071µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:32:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:02:50 | 200 |      2ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 |   3.08ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 | 540.804µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 | 513.062µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 | 827.671µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 |   1.09ms |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:33:04+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:04 | 200 | 633.217µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:33:20+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:20 | 200 |   2.37ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:33:34+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/12/01 - 00:03:34 | 200 |   2.88ms |       127.0.0.1 | GET      "/api/tags"

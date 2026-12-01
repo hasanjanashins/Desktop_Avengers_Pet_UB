@@ -1,0 +1,199 @@
+{"time": "2026-11-30T15:26:24.640040+00:00", "id": 0, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:26:24.644017+00:00", "id": 0, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:26:24.645675+00:00", "id": 1, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:26:24.645738+00:00", "id": 1, "stage": "model_request", "model": "gpt-oss:20b", "route": "/api/show"}
+{"time": "2026-11-30T15:26:24.646840+00:00", "id": 1, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:26:25.375261+00:00", "id": 2, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:26:25.377598+00:00", "id": 2, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.002}
+{"time": "2026-11-30T15:26:25.381111+00:00", "id": 3, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:26:25.381147+00:00", "id": 3, "stage": "model_request", "model": "gpt-oss:20b", "route": "/api/show"}
+{"time": "2026-11-30T15:26:25.381763+00:00", "id": 3, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:26:25.493987+00:00", "id": 4, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:26:25.494210+00:00", "id": 4, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:26:32.263150+00:00", "id": 4, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 6.769}
+{"time": "2026-11-30T15:26:32.263415+00:00", "id": 4, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:26:33.169783+00:00", "id": 4, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:26:33.169896+00:00", "id": 4, "stage": "usage", "usage": {"prompt_tokens": 5069, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 45, "total_tokens": 5114}}
+{"time": "2026-11-30T15:26:33.194469+00:00", "id": 5, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:26:33.194731+00:00", "id": 5, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:26:39.669363+00:00", "id": 5, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 6.474}
+{"time": "2026-11-30T15:26:39.669596+00:00", "id": 5, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:26:55.383915+00:00", "id": 6, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:26:55.386706+00:00", "id": 6, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:27:16.490812+00:00", "id": 5, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:16.490931+00:00", "id": 5, "stage": "usage", "usage": {"prompt_tokens": 12259, "prompt_tokens_details": {"cached_tokens": 5098}, "completion_tokens": 1506, "total_tokens": 13765}}
+{"time": "2026-11-30T15:27:16.513181+00:00", "id": 7, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:16.513472+00:00", "id": 7, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:17.009711+00:00", "id": 7, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.496}
+{"time": "2026-11-30T15:27:17.009919+00:00", "id": 7, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:25.388827+00:00", "id": 8, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:27:25.391776+00:00", "id": 8, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:27:28.373529+00:00", "id": 7, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:28.373615+00:00", "id": 7, "stage": "usage", "usage": {"prompt_tokens": 13782, "prompt_tokens_details": {"cached_tokens": 13617}, "completion_tokens": 465, "total_tokens": 14247}}
+{"time": "2026-11-30T15:27:28.393541+00:00", "id": 9, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:28.394029+00:00", "id": 9, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:28.733850+00:00", "id": 9, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.34}
+{"time": "2026-11-30T15:27:28.734062+00:00", "id": 9, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:30.375322+00:00", "id": 9, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:30.375439+00:00", "id": 9, "stage": "usage", "usage": {"prompt_tokens": 14305, "prompt_tokens_details": {"cached_tokens": 14246}, "completion_tokens": 67, "total_tokens": 14372}}
+{"time": "2026-11-30T15:27:30.395810+00:00", "id": 10, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:30.396227+00:00", "id": 10, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:30.732227+00:00", "id": 10, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.336}
+{"time": "2026-11-30T15:27:30.732436+00:00", "id": 10, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:31.749098+00:00", "id": 10, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:31.749173+00:00", "id": 10, "stage": "usage", "usage": {"prompt_tokens": 14416, "prompt_tokens_details": {"cached_tokens": 14354}, "completion_tokens": 45, "total_tokens": 14461}}
+{"time": "2026-11-30T15:27:31.770172+00:00", "id": 11, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:31.770616+00:00", "id": 11, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:32.167193+00:00", "id": 11, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.396}
+{"time": "2026-11-30T15:27:32.167393+00:00", "id": 11, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:33.301603+00:00", "id": 11, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:33.301700+00:00", "id": 11, "stage": "usage", "usage": {"prompt_tokens": 14548, "prompt_tokens_details": {"cached_tokens": 14443}, "completion_tokens": 51, "total_tokens": 14599}}
+{"time": "2026-11-30T15:27:33.326286+00:00", "id": 12, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:33.326784+00:00", "id": 12, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:33.695985+00:00", "id": 12, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.369}
+{"time": "2026-11-30T15:27:33.696225+00:00", "id": 12, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:34.951455+00:00", "id": 12, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:34.951530+00:00", "id": 12, "stage": "usage", "usage": {"prompt_tokens": 14628, "prompt_tokens_details": {"cached_tokens": 14576}, "completion_tokens": 54, "total_tokens": 14682}}
+{"time": "2026-11-30T15:27:34.968300+00:00", "id": 13, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:34.968673+00:00", "id": 13, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:35.319699+00:00", "id": 13, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.351}
+{"time": "2026-11-30T15:27:35.319900+00:00", "id": 13, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:37.561948+00:00", "id": 13, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:37.562025+00:00", "id": 13, "stage": "usage", "usage": {"prompt_tokens": 14711, "prompt_tokens_details": {"cached_tokens": 14681}, "completion_tokens": 95, "total_tokens": 14806}}
+{"time": "2026-11-30T15:27:37.579620+00:00", "id": 14, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:37.579960+00:00", "id": 14, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:37.918434+00:00", "id": 14, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.338}
+{"time": "2026-11-30T15:27:37.918676+00:00", "id": 14, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:27:48.413667+00:00", "id": 14, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:27:48.413785+00:00", "id": 14, "stage": "usage", "usage": {"prompt_tokens": 14835, "prompt_tokens_details": {"cached_tokens": 14805}, "completion_tokens": 426, "total_tokens": 15261}}
+{"time": "2026-11-30T15:27:48.438196+00:00", "id": 15, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:48.438762+00:00", "id": 15, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:27:55.394311+00:00", "id": 16, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:27:55.401181+00:00", "id": 16, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:27:59.156274+00:00", "id": 15, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 10.717}
+{"time": "2026-11-30T15:27:59.156595+00:00", "id": 15, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:28:10.894982+00:00", "id": 15, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:28:10.895116+00:00", "id": 15, "stage": "usage", "usage": {"prompt_tokens": 14668, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 541, "total_tokens": 15209}}
+{"time": "2026-11-30T15:28:10.914333+00:00", "id": 17, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:10.914733+00:00", "id": 17, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:11.829186+00:00", "id": 17, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.914}
+{"time": "2026-11-30T15:28:11.829421+00:00", "id": 17, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:28:25.403937+00:00", "id": 18, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:28:25.408117+00:00", "id": 18, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:28:29.151355+00:00", "id": 17, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:28:29.151424+00:00", "id": 17, "stage": "usage", "usage": {"prompt_tokens": 15267, "prompt_tokens_details": {"cached_tokens": 14817}, "completion_tokens": 703, "total_tokens": 15970}}
+{"time": "2026-11-30T15:28:29.175352+00:00", "id": 19, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:29.176001+00:00", "id": 19, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:29.804555+00:00", "id": 19, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.628}
+{"time": "2026-11-30T15:28:29.804785+00:00", "id": 19, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:28:37.919593+00:00", "id": 19, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:28:37.919678+00:00", "id": 19, "stage": "usage", "usage": {"prompt_tokens": 15987, "prompt_tokens_details": {"cached_tokens": 15969}, "completion_tokens": 339, "total_tokens": 16326}}
+{"time": "2026-11-30T15:28:37.940198+00:00", "id": 20, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:37.940672+00:00", "id": 20, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:38.557589+00:00", "id": 20, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.617}
+{"time": "2026-11-30T15:28:38.557798+00:00", "id": 20, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:28:39.401470+00:00", "id": 20, "stage": "finish", "reason": "length"}
+{"time": "2026-11-30T15:28:39.401550+00:00", "id": 20, "stage": "usage", "usage": {"prompt_tokens": 16343, "prompt_tokens_details": {"cached_tokens": 16325}, "completion_tokens": 41, "total_tokens": 16384}}
+{"time": "2026-11-30T15:28:39.416745+00:00", "id": 21, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:39.417372+00:00", "id": 21, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:49.730143+00:00", "id": 21, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 10.313}
+{"time": "2026-11-30T15:28:49.730566+00:00", "id": 21, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:28:49.730730+00:00", "id": 21, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:28:49.730831+00:00", "id": 21, "stage": "usage", "usage": {"prompt_tokens": 13927, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 28, "total_tokens": 13955}}
+{"time": "2026-11-30T15:28:49.765026+00:00", "id": 22, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:49.771052+00:00", "id": 22, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:28:55.411174+00:00", "id": 23, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:28:55.417548+00:00", "id": 23, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:28:59.855566+00:00", "id": 22, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 10.084}
+{"time": "2026-11-30T15:28:59.855919+00:00", "id": 22, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:18.402246+00:00", "id": 22, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:18.402417+00:00", "id": 22, "stage": "usage", "usage": {"prompt_tokens": 13368, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 859, "total_tokens": 14227}}
+{"time": "2026-11-30T15:29:18.432320+00:00", "id": 24, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:18.432909+00:00", "id": 24, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:20.530384+00:00", "id": 24, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.097}
+{"time": "2026-11-30T15:29:20.530606+00:00", "id": 24, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:25.420216+00:00", "id": 25, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:29:25.423502+00:00", "id": 25, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:29:26.568524+00:00", "id": 24, "stage": "finish", "reason": "stop"}
+{"time": "2026-11-30T15:29:26.568609+00:00", "id": 24, "stage": "usage", "usage": {"prompt_tokens": 14243, "prompt_tokens_details": {"cached_tokens": 13363}, "completion_tokens": 268, "total_tokens": 14511}}
+{"time": "2026-11-30T15:29:27.890589+00:00", "id": 26, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:29:27.894250+00:00", "id": 26, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:29:27.898704+00:00", "id": 27, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:29:27.898751+00:00", "id": 27, "stage": "model_request", "model": "gpt-oss:20b", "route": "/api/show"}
+{"time": "2026-11-30T15:29:27.899517+00:00", "id": 27, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:29:28.010452+00:00", "id": 28, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:28.011250+00:00", "id": 28, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:29.755827+00:00", "id": 28, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 1.744}
+{"time": "2026-11-30T15:29:29.756062+00:00", "id": 28, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:31.175597+00:00", "id": 28, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:31.175692+00:00", "id": 28, "stage": "usage", "usage": {"prompt_tokens": 14675, "prompt_tokens_details": {"cached_tokens": 14244}, "completion_tokens": 64, "total_tokens": 14739}}
+{"time": "2026-11-30T15:29:31.201378+00:00", "id": 29, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:31.202001+00:00", "id": 29, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:42.413947+00:00", "id": 29, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 11.212}
+{"time": "2026-11-30T15:29:42.414259+00:00", "id": 29, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:47.066257+00:00", "id": 29, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:47.066364+00:00", "id": 29, "stage": "usage", "usage": {"prompt_tokens": 13550, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 218, "total_tokens": 13768}}
+{"time": "2026-11-30T15:29:47.094141+00:00", "id": 30, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:47.094851+00:00", "id": 30, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:49.350679+00:00", "id": 30, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.256}
+{"time": "2026-11-30T15:29:49.350910+00:00", "id": 30, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:53.081042+00:00", "id": 30, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:53.081134+00:00", "id": 30, "stage": "usage", "usage": {"prompt_tokens": 13785, "prompt_tokens_details": {"cached_tokens": 13729}, "completion_tokens": 156, "total_tokens": 13941}}
+{"time": "2026-11-30T15:29:53.102780+00:00", "id": 31, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:53.103524+00:00", "id": 31, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:55.441848+00:00", "id": 31, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.338}
+{"time": "2026-11-30T15:29:55.442081+00:00", "id": 31, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:56.392428+00:00", "id": 31, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:56.392504+00:00", "id": 31, "stage": "usage", "usage": {"prompt_tokens": 13999, "prompt_tokens_details": {"cached_tokens": 13940}, "completion_tokens": 46, "total_tokens": 14045}}
+{"time": "2026-11-30T15:29:56.412200+00:00", "id": 32, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:56.413182+00:00", "id": 32, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:57.902840+00:00", "id": 33, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:29:57.906533+00:00", "id": 33, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:29:58.866773+00:00", "id": 32, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.453}
+{"time": "2026-11-30T15:29:58.867005+00:00", "id": 32, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:29:59.893834+00:00", "id": 32, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:29:59.893936+00:00", "id": 32, "stage": "usage", "usage": {"prompt_tokens": 14089, "prompt_tokens_details": {"cached_tokens": 14028}, "completion_tokens": 48, "total_tokens": 14137}}
+{"time": "2026-11-30T15:29:59.914504+00:00", "id": 34, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:29:59.915143+00:00", "id": 34, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:02.361077+00:00", "id": 34, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.446}
+{"time": "2026-11-30T15:30:02.361326+00:00", "id": 34, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:03.653641+00:00", "id": 34, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:03.653747+00:00", "id": 34, "stage": "usage", "usage": {"prompt_tokens": 14166, "prompt_tokens_details": {"cached_tokens": 14136}, "completion_tokens": 58, "total_tokens": 14224}}
+{"time": "2026-11-30T15:30:03.671305+00:00", "id": 35, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:03.672169+00:00", "id": 35, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:06.234848+00:00", "id": 35, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.563}
+{"time": "2026-11-30T15:30:06.235092+00:00", "id": 35, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:07.424240+00:00", "id": 35, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:07.424302+00:00", "id": 35, "stage": "usage", "usage": {"prompt_tokens": 14268, "prompt_tokens_details": {"cached_tokens": 14223}, "completion_tokens": 53, "total_tokens": 14321}}
+{"time": "2026-11-30T15:30:07.442037+00:00", "id": 36, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:07.442708+00:00", "id": 36, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:10.064835+00:00", "id": 36, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.622}
+{"time": "2026-11-30T15:30:10.065018+00:00", "id": 36, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:11.674692+00:00", "id": 36, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:11.675149+00:00", "id": 36, "stage": "usage", "usage": {"prompt_tokens": 14350, "prompt_tokens_details": {"cached_tokens": 14320}, "completion_tokens": 71, "total_tokens": 14421}}
+{"time": "2026-11-30T15:30:11.693737+00:00", "id": 37, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:11.694415+00:00", "id": 37, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:14.471506+00:00", "id": 37, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.777}
+{"time": "2026-11-30T15:30:14.471689+00:00", "id": 37, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:16.141826+00:00", "id": 37, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:16.141903+00:00", "id": 37, "stage": "usage", "usage": {"prompt_tokens": 14450, "prompt_tokens_details": {"cached_tokens": 14420}, "completion_tokens": 74, "total_tokens": 14524}}
+{"time": "2026-11-30T15:30:16.160490+00:00", "id": 38, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:16.161479+00:00", "id": 38, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:27.909987+00:00", "id": 39, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:30:27.916089+00:00", "id": 39, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:30:28.388482+00:00", "id": 38, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 12.227}
+{"time": "2026-11-30T15:30:28.388814+00:00", "id": 38, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:33.775602+00:00", "id": 38, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:33.775720+00:00", "id": 38, "stage": "usage", "usage": {"prompt_tokens": 13152, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 253, "total_tokens": 13405}}
+{"time": "2026-11-30T15:30:33.796047+00:00", "id": 40, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:33.796917+00:00", "id": 40, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:37.505208+00:00", "id": 40, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.708}
+{"time": "2026-11-30T15:30:37.505458+00:00", "id": 40, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:43.777637+00:00", "id": 40, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:30:43.777717+00:00", "id": 40, "stage": "usage", "usage": {"prompt_tokens": 13462, "prompt_tokens_details": {"cached_tokens": 13312}, "completion_tokens": 263, "total_tokens": 13725}}
+{"time": "2026-11-30T15:30:43.797652+00:00", "id": 41, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:43.798649+00:00", "id": 41, "stage": "model_request", "model": "gpt-oss:20b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:47.438455+00:00", "id": 41, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.64}
+{"time": "2026-11-30T15:30:47.438699+00:00", "id": 41, "stage": "runtime_model", "model": "gpt-oss:20b"}
+{"time": "2026-11-30T15:30:51.817237+00:00", "id": 41, "stage": "finish", "reason": "stop"}
+{"time": "2026-11-30T15:30:51.817384+00:00", "id": 41, "stage": "usage", "usage": {"prompt_tokens": 13742, "prompt_tokens_details": {"cached_tokens": 13724}, "completion_tokens": 184, "total_tokens": 13926}}

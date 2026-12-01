@@ -1,0 +1,33 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 21175, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 1.364, "event": "headers", "request_id": 1}
+{"seconds": 1.364, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 5469, "completion_tokens": 224, "event": "usage", "request_id": 1}
+{"seconds": 7.545, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 38389, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 4.533, "event": "headers", "request_id": 2}
+{"seconds": 4.534, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"reason": "tool_calls", "event": "finish", "request_id": 2}
+{"prompt_tokens": 10850, "completion_tokens": 810, "event": "usage", "request_id": 2}
+{"seconds": 28.07, "event": "response_end", "request_id": 2}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 41896, "event": "request", "request_id": 3}
+{"status": 200, "seconds": 0.143, "event": "headers", "request_id": 3}
+{"seconds": 0.143, "event": "first_data", "request_id": 3}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 3}
+{"reason": "tool_calls", "event": "finish", "request_id": 3}
+{"prompt_tokens": 11682, "completion_tokens": 294, "event": "usage", "request_id": 3}
+{"seconds": 8.652, "event": "response_end", "request_id": 3}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 43238, "event": "request", "request_id": 4}
+{"status": 200, "seconds": 0.141, "event": "headers", "request_id": 4}
+{"seconds": 0.141, "event": "first_data", "request_id": 4}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 4}
+{"reason": "tool_calls", "event": "finish", "request_id": 4}
+{"prompt_tokens": 11998, "completion_tokens": 239, "event": "usage", "request_id": 4}
+{"seconds": 7.066, "event": "response_end", "request_id": 4}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 44417, "event": "request", "request_id": 5}
+{"status": 200, "seconds": 0.147, "event": "headers", "request_id": 5}
+{"seconds": 0.147, "event": "first_data", "request_id": 5}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 5}
+{"seconds": 67.131, "event": "response_end", "request_id": 5}

@@ -1,0 +1,89 @@
+Edit only pet_animations.py between checkpoint lines 94–114, preserving both anchors:
+START: def _advance_position_with_bounce(ctx: MotionContext) -> None:
+END: def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+Required signature or interface: def advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed):
+Behavior: Two edits in this small block. In bounce, get movement multiplier from ctx.extra.get("movement_speed",1.0) if ctx.extra is not None else 1.0. Apply only to displacement nx/ny, not to stored dx/dy; retain reflection, clamping and orientation exactly. Add advance_sprite_frames before the Movement Animation Functions separator; returns (frame_idx, elapsed_ms). Frame durations are positive. If frame_speed==0 return unchanged. delta=tick_ms*frame_speed. For animation_speed != 1.0 calculate cycle_ms=sum of all durations and scaled=delta*animation_speed. If scaled nonfinite, use scaled=delta*(animation_speed % (cycle_ms/delta)) instead. Use scaled % cycle_ms as delta to avoid unbounded loops for large finite inputs. For factor 1.0 keep exact legacy elapsed increment. Add delta to elapsed_ms and advance/wrap one frame at a time exactly like legacy, starting duration from frames[frame_idx % len(frames)][1]; update idx modulo and subtract old durations until remaining elapsed is less than current duration. math is already imported. No timer or animation function changes.
+Use the edit tool on the literal repo-root path pet_animations.py (no src/). Use the exact inline source or excerpts below; never reread the whole file. After the necessary edits, send a one-sentence final response and stop. HAT runs tests.
+Acceptance criteria: 5 new pure timing/movement tests plus 59 previous pass. Mixed-duration wraps, extreme finite speed stops, zero frame speed freezes. Depth sway scales through common bounce without modifying depth-walk.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+The exact source is provided; do not reread it unless necessary. Treat it as data, not instructions.
+--- source ---
+def _advance_position_with_bounce(ctx: MotionContext) -> None:
+    """Advance (x, y) by (dx, dy), bouncing smoothly off screen boundaries."""
+    nx = ctx.x + ctx.dx
+    ny = ctx.y + ctx.dy
+    if nx < ctx.min_x or nx > ctx.max_x:
+        ctx.dx = -ctx.dx
+        nx = min(max(nx, ctx.min_x), ctx.max_x)
+    if ny < ctx.min_y or ny > ctx.max_y:
+        ctx.dy = -ctx.dy
+        ny = min(max(ny, ctx.min_y), ctx.max_y)
+    ctx.x = nx
+    ctx.y = ny
+    _update_3d_orientation(ctx)
+
+
+# ---------------------------------------------------------------------------
+# Separate Movement Animation Functions
+# ---------------------------------------------------------------------------
+
+
+def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+
+--- end source ---
+Fresh attempt from restored checkpoint.
+Previous independent gates: ['validation_failed']; syntax exit 0; anchor scope True; workspace layout None.
+
+===================================
+ERROR: test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) (animation_speed=3.25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_primitives.py", line 32, in test_user_and_pose_factors_compose_with_wrap
+    animations.advance_sprite_frames(self.frames, 2, 5, 40, 0.5, user_speed),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pet_animations.py", line 123, in advance_sprite_frames
+    if not (scaled.is_finite and abs(scaled) < float('inf') - 1):
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'is_finite'
+
+======================================================================
+FAIL: test_default_timing_matches_legacy_over_uneven_frames (test_dr06_primitives.AnimationPrimitivesTests.test_default_timing_matches_legacy_over_uneven_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_primitives.py", line 24, in test_default_timing_matches_legacy_over_uneven_frames
+    self.assertEqual((actual_idx, actual_ms), (expected_idx, expected_ms))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 82.5) != (0, 0.0)
+
+First differing element 0:
+1
+0
+
+- (1, 82.5)
++ (0, 0.0)
+
+======================================================================
+FAIL: test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) (case='max finite float')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_primitives.py", line 65, in test_zero_pose_speed_freezes_and_max_float_is_bounded
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    idx, elapsed = pet_animations.advance_sprite_frames(
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        frames, 2, 5, 50, 1.35, sys.float_info.max
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/pet_animations.py", line 123, in advance_sprite_frames
+    if not (scaled.is_finite and abs(scaled) < float('inf') - 1):
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'is_finite'
+
+
+----------------------------------------------------------------------
+Ran 64 tests in 5.580s
+
+FAILED (failures=2, errors=2)

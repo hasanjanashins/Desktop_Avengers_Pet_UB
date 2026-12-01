@@ -1,0 +1,70 @@
+--- a/main.py
++++ b/main.py
+@@ -295,7 +295,7 @@
+         return False
+ 
+ 
+-def run_pet_window(pokemon_name, interactive=False):
++def run_pet_window(pokemon_name, interactive=False, *, config=None):
+     # Force XWayland/X11 when DISPLAY is set (even if the session exports
+     # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+     # click-through, and passive cursor-hover reactions work reliably.
+@@ -307,8 +307,18 @@
+         os.environ["GDK_BACKEND"] = "x11"
+ 
+     import gi
+-    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale
++    from pet_animations import (
++        BehaviorDirector,
++        MotionContext,
++        Pose,
++        advance_sprite_frames,
++        compute_depth_scale,
++    )
++    from pet_config import default_config
+     from x11_overlay import PointerTracker, apply_overlay_hints
++
++    settings = default_config() if config is None else config
++    interactive = interactive and settings["interaction_enabled"]
+ 
+     gi.require_version("Gtk", "3.0")
+     gi.require_version("Gdk", "3.0")
+@@ -401,7 +411,7 @@
+         max_x=max_x,
+         max_y=max_y,
+     )
+-    director = BehaviorDirector(pokemon_name, ctx)
++    director = BehaviorDirector(pokemon_name, ctx, config=settings)
+     pointer_tracker = PointerTracker()
+ 
+     state = {
+@@ -510,7 +520,7 @@
+         state["hover_poll_counter"] += 1
+         if state["hover_poll_counter"] >= 3:
+             state["hover_poll_counter"] = 0
+-            if not interactive:
++            if not interactive and settings["interaction_enabled"]:
+                 check_passive_cursor_hover()
+ 
+         if state["paused_by_interactive"]:
+@@ -528,12 +538,14 @@
+ 
+         # Advance GIF frame proportional to current behavior's playback speed.
+         frames = back_frames if pose.view == "back" else front_frames
+-        _, duration_ms = frames[state["frame_idx"] % len(frames)]
+-        state["frame_elapsed_ms"] += TICK_MS * pose.frame_speed
+-        while state["frame_elapsed_ms"] >= duration_ms:
+-            state["frame_elapsed_ms"] -= duration_ms
+-            state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+-            _, duration_ms = frames[state["frame_idx"] % len(frames)]
++        state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
++            frames,
++            state["frame_idx"],
++            state["frame_elapsed_ms"],
++            TICK_MS,
++            pose.frame_speed,
++            settings["animation_speed"],
++        )
+ 
+         render_current_frame(pose)
+         return True

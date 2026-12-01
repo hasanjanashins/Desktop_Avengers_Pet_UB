@@ -1,0 +1,109 @@
+{"time": "2026-11-30T15:30:53.368927+00:00", "id": 0, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:30:53.372162+00:00", "id": 0, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:30:53.374804+00:00", "id": 1, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:30:53.374865+00:00", "id": 1, "stage": "model_request", "model": "gemma4:12b", "route": "/api/show"}
+{"time": "2026-11-30T15:30:53.375823+00:00", "id": 1, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:30:54.086372+00:00", "id": 2, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:30:54.089916+00:00", "id": 2, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:30:54.093582+00:00", "id": 3, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:30:54.093629+00:00", "id": 3, "stage": "model_request", "model": "gemma4:12b", "route": "/api/show"}
+{"time": "2026-11-30T15:30:54.094591+00:00", "id": 3, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:30:54.205557+00:00", "id": 4, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:30:54.205856+00:00", "id": 4, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:31:07.226125+00:00", "id": 4, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 13.02}
+{"time": "2026-11-30T15:31:07.226387+00:00", "id": 4, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:31:18.118640+00:00", "id": 4, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:31:18.118857+00:00", "id": 4, "stage": "usage", "usage": {"prompt_tokens": 5473, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 460, "total_tokens": 5933}}
+{"time": "2026-11-30T15:31:18.155670+00:00", "id": 5, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:31:18.155960+00:00", "id": 5, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:31:24.097662+00:00", "id": 6, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:31:24.105900+00:00", "id": 6, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.008}
+{"time": "2026-11-30T15:31:34.533203+00:00", "id": 5, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 16.377}
+{"time": "2026-11-30T15:31:34.533493+00:00", "id": 5, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:31:43.185438+00:00", "id": 5, "stage": "finish", "reason": "length"}
+{"time": "2026-11-30T15:31:43.185599+00:00", "id": 5, "stage": "usage", "usage": {"prompt_tokens": 15988, "prompt_tokens_details": {"cached_tokens": 5917}, "completion_tokens": 396, "total_tokens": 16384}}
+{"time": "2026-11-30T15:31:43.213632+00:00", "id": 7, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:31:43.214159+00:00", "id": 7, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:31:54.109261+00:00", "id": 8, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:31:54.114452+00:00", "id": 8, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:31:59.656263+00:00", "id": 7, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 16.442}
+{"time": "2026-11-30T15:31:59.656589+00:00", "id": 7, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:32:18.078998+00:00", "id": 7, "stage": "finish", "reason": "length"}
+{"time": "2026-11-30T15:32:18.079159+00:00", "id": 7, "stage": "usage", "usage": {"prompt_tokens": 15581, "prompt_tokens_details": {"cached_tokens": 5468}, "completion_tokens": 802, "total_tokens": 16383}}
+{"time": "2026-11-30T15:32:18.108218+00:00", "id": 9, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:32:18.108782+00:00", "id": 9, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:32:18.536771+00:00", "id": 9, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.428}
+{"time": "2026-11-30T15:32:18.537044+00:00", "id": 9, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:32:24.117768+00:00", "id": 10, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:32:24.123578+00:00", "id": 10, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:32:33.777616+00:00", "id": 9, "stage": "finish", "reason": "length"}
+{"time": "2026-11-30T15:32:33.777782+00:00", "id": 9, "stage": "usage", "usage": {"prompt_tokens": 15623, "prompt_tokens_details": {"cached_tokens": 15576}, "completion_tokens": 760, "total_tokens": 16383}}
+{"time": "2026-11-30T15:32:37.658181+00:00", "id": 11, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:32:37.660908+00:00", "id": 11, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:32:37.663820+00:00", "id": 12, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:32:37.663847+00:00", "id": 12, "stage": "model_request", "model": "gemma4:12b", "route": "/api/show"}
+{"time": "2026-11-30T15:32:37.665107+00:00", "id": 12, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:32:37.778135+00:00", "id": 13, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:32:37.778501+00:00", "id": 13, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:32:47.969487+00:00", "id": 13, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 10.191}
+{"time": "2026-11-30T15:32:47.969777+00:00", "id": 13, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:32:53.701735+00:00", "id": 13, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:32:53.701932+00:00", "id": 13, "stage": "usage", "usage": {"prompt_tokens": 7358, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 271, "total_tokens": 7629}}
+{"time": "2026-11-30T15:32:53.739621+00:00", "id": 14, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:32:53.740012+00:00", "id": 14, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:07.685525+00:00", "id": 15, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:33:07.691222+00:00", "id": 15, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:33:16.264424+00:00", "id": 14, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 22.524}
+{"time": "2026-11-30T15:33:16.264637+00:00", "id": 14, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:30.461067+00:00", "id": 14, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:30.461227+00:00", "id": 14, "stage": "usage", "usage": {"prompt_tokens": 15092, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 652, "total_tokens": 15744}}
+{"time": "2026-11-30T15:33:30.495029+00:00", "id": 16, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:30.495506+00:00", "id": 16, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:31.006498+00:00", "id": 16, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.511}
+{"time": "2026-11-30T15:33:31.006756+00:00", "id": 16, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:31.818936+00:00", "id": 16, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:31.819065+00:00", "id": 16, "stage": "usage", "usage": {"prompt_tokens": 15776, "prompt_tokens_details": {"cached_tokens": 15743}, "completion_tokens": 33, "total_tokens": 15809}}
+{"time": "2026-11-30T15:33:31.839929+00:00", "id": 17, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:31.840343+00:00", "id": 17, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:32.315100+00:00", "id": 17, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.475}
+{"time": "2026-11-30T15:33:32.315339+00:00", "id": 17, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:33.510867+00:00", "id": 17, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:33.512020+00:00", "id": 17, "stage": "usage", "usage": {"prompt_tokens": 15842, "prompt_tokens_details": {"cached_tokens": 15809}, "completion_tokens": 37, "total_tokens": 15879}}
+{"time": "2026-11-30T15:33:33.531190+00:00", "id": 18, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:33.531666+00:00", "id": 18, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:34.114352+00:00", "id": 18, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.583}
+{"time": "2026-11-30T15:33:34.114555+00:00", "id": 18, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:34.994304+00:00", "id": 18, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:34.994428+00:00", "id": 18, "stage": "usage", "usage": {"prompt_tokens": 15956, "prompt_tokens_details": {"cached_tokens": 15878}, "completion_tokens": 32, "total_tokens": 15988}}
+{"time": "2026-11-30T15:33:35.014422+00:00", "id": 19, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:35.014792+00:00", "id": 19, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:35.568798+00:00", "id": 19, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 0.554}
+{"time": "2026-11-30T15:33:35.569032+00:00", "id": 19, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:36.423684+00:00", "id": 19, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:36.423767+00:00", "id": 19, "stage": "usage", "usage": {"prompt_tokens": 16018, "prompt_tokens_details": {"cached_tokens": 15987}, "completion_tokens": 38, "total_tokens": 16056}}
+{"time": "2026-11-30T15:33:36.449812+00:00", "id": 20, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:36.450231+00:00", "id": 20, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:37.693722+00:00", "id": 21, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:33:37.696687+00:00", "id": 21, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.002}
+{"time": "2026-11-30T15:33:48.523880+00:00", "id": 20, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 12.074}
+{"time": "2026-11-30T15:33:48.524037+00:00", "id": 20, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:33:55.475681+00:00", "id": 20, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:33:55.475846+00:00", "id": 20, "stage": "usage", "usage": {"prompt_tokens": 8481, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 273, "total_tokens": 8754}}
+{"time": "2026-11-30T15:33:55.511151+00:00", "id": 22, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:33:55.511727+00:00", "id": 22, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:34:07.699980+00:00", "id": 23, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:34:07.705134+00:00", "id": 23, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:34:18.450003+00:00", "id": 22, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 22.938}
+{"time": "2026-11-30T15:34:18.450733+00:00", "id": 22, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:34:37.708302+00:00", "id": 24, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:34:37.714380+00:00", "id": 24, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:34:48.966188+00:00", "id": 22, "stage": "finish", "reason": "length"}
+{"time": "2026-11-30T15:34:48.966394+00:00", "id": 22, "stage": "usage", "usage": {"prompt_tokens": 15096, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 1287, "total_tokens": 16383}}
+{"time": "2026-11-30T15:34:48.996674+00:00", "id": 25, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:34:48.997516+00:00", "id": 25, "stage": "model_request", "model": "gemma4:12b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:35:07.717589+00:00", "id": 26, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:35:07.721962+00:00", "id": 26, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:35:11.694956+00:00", "id": 25, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 22.697}
+{"time": "2026-11-30T15:35:11.695214+00:00", "id": 25, "stage": "runtime_model", "model": "gemma4:12b"}
+{"time": "2026-11-30T15:35:24.972872+00:00", "id": 25, "stage": "finish", "reason": "stop"}
+{"time": "2026-11-30T15:35:24.973044+00:00", "id": 25, "stage": "usage", "usage": {"prompt_tokens": 14874, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 500, "total_tokens": 15374}}

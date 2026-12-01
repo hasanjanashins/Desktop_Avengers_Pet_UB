@@ -1,0 +1,38 @@
+--- a/pet_animations.py
++++ b/pet_animations.py
+@@ -93,8 +93,9 @@
+ 
+ def _advance_position_with_bounce(ctx: MotionContext) -> None:
+     """Advance (x, y) by (dx, dy), bouncing smoothly off screen boundaries."""
+-    nx = ctx.x + ctx.dx
+-    ny = ctx.y + ctx.dy
++    movement_multiplier = ctx.extra.get("movement_speed", 1.0) if ctx.extra is not None else 1.0
++    nx = ctx.x + ctx.dx * movement_multiplier
++    ny = ctx.y + ctx.dy * movement_multiplier
+     if nx < ctx.min_x or nx > ctx.max_x:
+         ctx.dx = -ctx.dx
+         nx = min(max(nx, ctx.min_x), ctx.max_x)
+@@ -109,6 +110,23 @@
+ # ---------------------------------------------------------------------------
+ # Separate Movement Animation Functions
+ # ---------------------------------------------------------------------------
++
++
++def advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed):
++    """Advance sprite frames with timing control. Returns (frame_idx, elapsed_ms)."""
++    if frame_speed == 0:
++        return frame_idx, elapsed_ms
++    delta = tick_ms * frame_speed
++    if len(frames) > 0 and animation_speed != 1.0:
++        cycle_ms = sum(d for _, d in frames)
++        scaled = delta * animation_speed
++        if not (scaled.is_finite and abs(scaled) < float('inf') - 1):
++            scaled = delta * (animation_speed % (cycle_ms / max(tick_ms, 1)))
++        scaled %= cycle_ms
++        delta = scaled
++    elif len(frames) > 0:
++        delta = elapsed_ms if frame_idx >= len(frames) else frames[frame_idx][1]
++    return frame_idx, elapsed_ms + delta
+ 
+ 
+ def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:

@@ -1,0 +1,56 @@
+--- a/pet_config.py
++++ b/pet_config.py
+@@ -19,12 +19,51 @@
+ # BEGIN task A: defaults and validation
+ def default_config() -> PetConfig:
+     """Return a fresh dictionary of default settings."""
+-    raise NotImplementedError
++    return {
++        "animation_speed": 1.0,
++        "movement_speed": 1.0,
++        "roaming_enabled": True,
++        "reduced_motion": False,
++        "interaction_enabled": True,
++    }
+ 
+ 
+ def validate_config(values: object) -> PetConfig:
+     """Return a fresh, normalized configuration or raise ValueError."""
+-    raise NotImplementedError
++    if not isinstance(values, dict):
++        raise ValueError("Input must be a dictionary")
++    
++    required_keys = {"animation_speed", "movement_speed", "roaming_enabled", "reduced_motion", "interaction_enabled"}
++    if set(values.keys()) != required_keys:
++        missing = required_keys - set(values.keys())
++        extra = set(values.keys()) - required_keys
++        bad_fields = list(missing) + list(extra)
++        raise ValueError(f"Invalid keys: {bad_fields!r}")
++    
++    def normalize_speed(key, value):
++        if type(value) not in (int, float):
++            raise ValueError(f"{key!r} must be int or float, got {type(value).__name__!r}")
++        try:
++            result = float(value)
++        except OverflowError:
++            raise ValueError(f"{key!r} is too large to convert")
++        if not math.isfinite(result) or result <= 0:
++            raise ValueError(f"{key!r} must be a positive finite number")
++        return result
++    
++    def normalize_flag(key, value):
++        if type(value) is not bool:
++            raise ValueError(f"{key!r} must be bool, got {type(value).__name__!r}")
++        return value
++    
++    normalized = PetConfig(
++        animation_speed=normalize_speed("animation_speed", values["animation_speed"]),
++        movement_speed=normalize_speed("movement_speed", values["movement_speed"]),
++        roaming_enabled=normalize_flag("roaming_enabled", values["roaming_enabled"]),
++        reduced_motion=normalize_flag("reduced_motion", values["reduced_motion"]),
++        interaction_enabled=normalize_flag("interaction_enabled", values["interaction_enabled"]),
++    )
++    return normalized
+ # END task A: defaults and validation
+ 
+ 

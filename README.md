@@ -9,7 +9,7 @@ A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pix
 - **Pure Transparent Floating Sprites (Linux & macOS)**:
   - **Linux**: GTK3 32-bit RGBA visual + undecorated window + transparent CSS + X11/XWayland `XFixes` click-through.
   - **macOS**: Native `NSPanel` (`NSWindowStyleMaskBorderless`, `opaque=False`, `clearColor`, `hasShadow=False`, `ignoresMouseEvents=True`, `NSApplicationActivationPolicyAccessory`).
-- **6 Animated Pixel-Art Pokemon**: Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, and Snorlax (Gen V front & back animated sprites from [PokeAPI](https://pokeapi.co/)).
+- **9 Animated Pixel-Art Pokemon**: Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, Mew, and Squirtle (Squirtle Squad edition with black sunglasses; Gen V front & back animated sprites from [PokeAPI](https://pokeapi.co/)).
 - **Non-Intrusive Always-On-Top Overlay (Default)**:
   - **100% Click-Through & Scroll-Through**: Clicks, drags, text selection, and scrolling pass straight through the pet to apps underneath.
   - **Never Steals Focus**: Active editors, browsers, and terminals never lose keyboard focus.
@@ -21,9 +21,12 @@ A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pix
   - **Movement**: `animate_walk()` (step bounce & waddle), `animate_sprint()` (fast dash with pixel dust puffs), and `animate_depth_walk()` (3D front/back curved depth walks).
   - **Playful Stationary & Hover Animations**: `animate_happy_hop()` (joyful hops with floating `♥`), `animate_spin_dance()` (360° 3D turnaround spin with `✦`), `animate_look_around()` (curious left/right/behind peek), `animate_wiggle_play()` (excited shimmy with `♪`), and `animate_cozy_nap()` (peaceful breathing bob with `zZ`).
   - **Unpredictable Randomized Sequencing**: `BehaviorDirector` combines all movements and playful animations in a non-repeating weighted random order tailored to each Pokemon's personality.
-  - **Passive Cursor-Hover Reactions**: Passing your cursor over a pet triggers a playful reaction even while click-through is active (`XQueryPointer` on Linux, `NSEvent.mouseLocation()` on macOS).
+  - **Passive Cursor Avoidance & Hover Reactions**: Moving your mouse near a pet makes it playfully scurry away from the pointer while obeying active roaming rules (including the 5 cm top/left border band), and hovering triggers playful reactions even while click-through is active (`XQueryPointer` on Linux, `NSEvent.mouseLocation()` on macOS).
+- **Activity-Aware Top & Left Border Mode**:
+  - **Active use (mouse/keyboard used within the last 60 seconds)**: Pets smoothly move to the top or left screen edge and stay confined within an L-shaped **5 cm** margin band along the top and left borders (computed from physical monitor dimensions in mm, falling back to 96 DPI).
+  - **Idle (> 1 minute without mouse or keyboard activity)**: Pets automatically resume full-screen animations and roaming across the entire desktop.
 - **Optional Interactive Mode (`--interactive`)**: Re-enables direct dragging, hover-to-pause, double-click Poke Ball toggle, right-click close, and a subtle floating red `×` badge on hover.
-- **One-Script Clean Install & Reset**: [`install.sh`](./install.sh) works on both Linux and macOS (Bash 3.2+ compatible), cleanly erasing all previous config before setting everything up from scratch.
+- **One-Script Install & Cleanup**: [`install.sh`](./install.sh) works on both Linux and macOS (Bash 3.2+ compatible), cleaning up old runtime state and generated files without resetting your pet settings.
 
 ---
 
@@ -37,7 +40,10 @@ A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pix
 | **Jigglypuff** | `jigglypuff` | `spawn-jigglypuff` | `spwan-jigglypuff`, `spwan-giglipuff` |
 | **Psyduck** | `psyduck` | `spawn-psyduck` | `spwan-psyduck` |
 | **Snorlax** | `snorlax` | `spawn-snorlax` | `spwan-snorlax`, `spawn-snoarlax`, `spwan-snoarlax` |
-| **All 6 at once** | `--all` | `spawn-all` | `spwan-all` |
+| **Meowth** | `meowth` | `spawn-meowth` | `spwan-meowth` |
+| **Mew** | `mew` | `spawn-mew` | `spwan-mew` |
+| **Squirtle** *(black specs)* | `squirtle` | `spawn-squirtle` | `spwan-squirtle` |
+| **All 9 at once** | `--all` | `spawn-all` | `spwan-all` |
 | **Stop pets** | `--stop [name]` | `stop-pokemon` | `stop-all` |
 
 ---
@@ -107,15 +113,17 @@ source ~/.zshrc
 
 ## Clean Reinstall & Uninstall (Both OSes)
 
-Every run of `./install.sh` **completely erases previous configuration** before reinstalling from scratch:
+Reinstall and uninstall both clean up the previous installation:
 - Stops running Desktop-PokemonPet instances
 - Removes all `spawn-*`, `spwan-*`, and `stop-*` symlinks in `~/.local/bin`
-- Deletes `~/.local/state/poke-deskbuddy` (logs & PID files) and any legacy `~/.local/lib/flet-compat` shims
+- Deletes runtime logs and PID files in `$XDG_STATE_HOME/poke-deskbuddy` (default: `~/.local/state/poke-deskbuddy`) and any legacy `~/.local/lib/flet-compat` shims
 - Cleanly removes `PATH` blocks from `~/.bashrc`, `~/.bash_profile`, `~/.profile`, `~/.zshrc`, and `~/.zprofile`
 - Removes local generated artifacts (`dist/`, `build/`, `build-env/`, `mac-env/`, `pokedeskbuddy.spec`, `__pycache__/`, `launch.sh`)
 
+The [persistent JSON settings file](#persistent-pet-configuration) survives reinstall and uninstall, whether you use the default path or select a file with `--config`. Keep custom settings files outside the directories listed for cleanup above.
+
 ```bash
-# Wipe old config and reinstall everything from scratch
+# Clean up the old installation and reinstall
 ./install.sh
 
 # Specify an explicit Python interpreter
@@ -125,7 +133,7 @@ Every run of `./install.sh` **completely erases previous configuration** before 
 # Also delete legacy ~/.flet/bin/flet-0.26.0 cache if upgrading from an older version
 ./install.sh --purge-flet-cache
 
-# Completely uninstall (erases all config, symlinks, logs, and generated files)
+# Uninstall (removes symlinks, logs, PID files, and generated files)
 ./install.sh --uninstall
 ```
 
@@ -178,6 +186,68 @@ spawn-all --interactive
 | **`--interactive` → Hover** | Pause roaming, play a hover animation, and show a floating red `×` close badge |
 | **`--interactive` → Double-click** | Withdraw the Pokemon into its Poke Ball / release it again |
 | **`--interactive` → Click `×` / Right-click** | Fade out and close that pet |
+
+### Persistent pet configuration
+
+Create a JSON file at the default location for your platform:
+
+- **Linux:** `$XDG_CONFIG_HOME/poke-deskbuddy/config.json` if `XDG_CONFIG_HOME` is nonempty
+  and absolute; otherwise `~/.config/poke-deskbuddy/config.json`.
+- **macOS:** `~/Library/Application Support/poke-deskbuddy/config.json` (ignores `XDG_CONFIG_HOME`).
+
+Include all five keys. These defaults preserve the usual pet behavior:
+
+```json
+{
+  "animation_speed": 1.0,
+  "movement_speed": 1.0,
+  "roaming_enabled": true,
+  "reduced_motion": false,
+  "interaction_enabled": true
+}
+```
+
+- `animation_speed` scales sprite GIF playback, not overlay timers or movement.
+- `movement_speed` scales autonomous travel.
+- `roaming_enabled: false` keeps animations in place and still allows manual drag in interactive mode.
+- `reduced_motion: true` makes the pet static, with no roaming or reactions. Transition fades and manual controls remain available.
+- `interaction_enabled: false` overrides `--interactive` and disables cursor hover reactions.
+
+Optional gesture, border, and pointer-avoidance keys (see [`config.example.json`](./config.example.json); omitted keys use these defaults):
+
+```json
+{
+  "animation_speed": 1.0,
+  "movement_speed": 1.0,
+  "roaming_enabled": true,
+  "reduced_motion": false,
+  "interaction_enabled": true,
+  "fall_enabled": true,
+  "fall_change_threshold": 6,
+  "fall_window_seconds": 5.0,
+  "fall_lay_seconds": 3.5,
+  "idle_timeout_seconds": 60.0,
+  "active_border_band_cm": 5.0,
+  "pointer_avoid_enabled": true,
+  "pointer_avoid_radius": 115.0
+}
+```
+
+- `fall_enabled`: enables the falling & laying-down gesture when the pet changes movement too frequently.
+- `fall_change_threshold`: triggers falling when movement changes **more than** this integer count (`> 6` by default, i.e. on the 7th change).
+- `fall_window_seconds`: sliding time window in seconds for counting rapid movement changes (default `5.0`).
+- `fall_lay_seconds`: how long the pet lays down dizzy/resting before standing back up (default `3.5`).
+- `idle_timeout_seconds`: mouse/keyboard inactivity threshold before full-screen roaming resumes (default `60.0`).
+- `active_border_band_cm`: physical top & left border margin width in centimeters during active use (default `5.0`).
+- `pointer_avoid_enabled` / `pointer_avoid_radius`: enables and sets the cursor avoidance radius in pixels (default `true`, `115.0`).
+
+Use `--config PATH` to choose another file. Use an absolute path with installed aliases
+because they change directories; direct `main.py` invocations accept relative paths.
+`--all` forwards the chosen path to each pet. Launching never creates or writes the
+configuration file. A missing file uses defaults; an invalid existing file aborts
+before launch. Fix the file separately or remove it to use defaults; reinstalling
+does not repair or remove it. `--list-pets`, `--check-assets`, and
+`--stop` ignore configuration, even with an explicit `--config`.
 
 ---
 
@@ -284,7 +354,7 @@ spawn-all --interactive
     source ~/.zshrc
     ```
   - If you use `bash` on macOS, ensure `~/.bash_profile` sources `~/.bashrc` or run `source ~/.bash_profile`.
-- **Clean reset after any broken macOS setup**:
+- **Clean reinstall after a broken macOS setup**:
   ```bash
   ./install.sh
   ```
@@ -298,8 +368,10 @@ Desktop-PokemonPet/
 ├── main.py                  # Cross-platform CLI, PID manager & Linux GTK3 backend
 ├── mac_overlay.py           # Native macOS AppKit/Cocoa transparent overlay backend
 ├── pet_animations.py        # Modular walk/sprint/3D-depth/playful animations & BehaviorDirector
+├── pet_config.py            # Persistent JSON configuration defaults, validation & atomic persistence
+├── activity_monitor.py      # Cross-platform keyboard/mouse idle monitor & 5cm border math
 ├── x11_overlay.py           # Linux X11/XWayland click-through, no-focus & passive cursor helper
-├── install.sh               # Cross-platform (Linux & macOS) clean-reset & from-scratch installer
+├── install.sh               # Cross-platform (Linux & macOS) installer and uninstaller
 ├── build.sh                 # Wrapper delegating to install.sh
 ├── requirements.txt         # Linux Python dependencies
 ├── requirements-macos.txt   # macOS Python dependencies (Pillow + pyobjc-framework-Cocoa)
@@ -310,6 +382,9 @@ Desktop-PokemonPet/
     ├── jigglypuff.gif / jigglypuff_back.gif
     ├── psyduck.gif / psyduck_back.gif
     ├── snorlax.gif / snorlax_back.gif
+    ├── meowth.gif / meowth_back.gif
+    ├── mew.gif / mew_back.gif
+    ├── squirtle.gif / squirtle_back.gif
     └── poke-ball.png
 ```
 

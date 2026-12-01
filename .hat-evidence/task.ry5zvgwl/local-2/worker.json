@@ -1,0 +1,227 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 79.435,
+  "timeout_reason": null,
+  "first_tool_seconds": 33.584,
+  "first_source_edit_seconds": 67.703,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21593,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.435,
+      "first_data_seconds": 1.435,
+      "response_seconds": 32.995,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 5415,
+      "completion_tokens": 1154,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 27265,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.141,
+      "first_data_seconds": 0.142,
+      "response_seconds": 1.779,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 6609,
+      "completion_tokens": 59,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 3,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 27645,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.126,
+      "first_data_seconds": 0.126,
+      "response_seconds": 1.876,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 6688,
+      "completion_tokens": 63,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 4,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 29470,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.464,
+      "first_data_seconds": 0.464,
+      "response_seconds": 30.332,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 7167,
+      "completion_tokens": 1053,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 5,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 34450,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.124,
+      "first_data_seconds": 0.125,
+      "response_seconds": 1.55,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 8243,
+      "completion_tokens": 51,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 6,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 38217,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.96,
+      "first_data_seconds": 0.96,
+      "response_seconds": 10.021,
+      "provider_error": null,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 9248,
+      "completion_tokens": 315,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 6,
+  "provider_requests": 6,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "stop"
+  ],
+  "provider_usage": {
+    "prompt_tokens": 43370,
+    "completion_tokens": 2695
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [
+    {
+      "tool": "edit",
+      "error": "File not found: /workspace/src/pet_config.py"
+    }
+  ],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1587,
+      "output": 1154,
+      "reasoning": 0,
+      "cache": {
+        "read": 3828,
+        "write": 0
+      }
+    },
+    {
+      "input": 41,
+      "output": 59,
+      "reasoning": 0,
+      "cache": {
+        "read": 6568,
+        "write": 0
+      }
+    },
+    {
+      "input": 21,
+      "output": 63,
+      "reasoning": 0,
+      "cache": {
+        "read": 6667,
+        "write": 0
+      }
+    },
+    {
+      "input": 417,
+      "output": 1053,
+      "reasoning": 0,
+      "cache": {
+        "read": 6750,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 51,
+      "reasoning": 0,
+      "cache": {
+        "read": 8219,
+        "write": 0
+      }
+    },
+    {
+      "input": 955,
+      "output": 315,
+      "reasoning": 0,
+      "cache": {
+        "read": 8293,
+        "write": 0
+      }
+    }
+  ]
+}

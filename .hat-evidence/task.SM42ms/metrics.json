@@ -1,0 +1,178 @@
+{
+  "cloud": {
+    "acceptance_tests": {
+      "id": "ses_dd24e3d64ffeA4cV6Ohv1TomBq",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "tokens_input": 34024,
+      "tokens_output": 3222,
+      "tokens_reasoning": 2256,
+      "tokens_cache_read": 103168,
+      "tokens_cache_write": 0,
+      "idle_outcome": "succeeded",
+      "permission_events": {}
+    },
+    "test_migration": {
+      "id": "ses_dd2480c30ffeMQnD56TMDJ05gY",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "tokens_input": 9492,
+      "tokens_output": 819,
+      "tokens_reasoning": 212,
+      "tokens_cache_read": 45568,
+      "tokens_cache_write": 0,
+      "idle_outcome": "succeeded",
+      "permission_events": {}
+    },
+    "initial_cloud-build": {
+      "id": "ses_dd249cde9ffeiv8E4mKFtH6J0G",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "tokens_input": 6967,
+      "tokens_output": 643,
+      "tokens_reasoning": 284,
+      "tokens_cache_read": 13568,
+      "tokens_cache_write": 0,
+      "idle_outcome": "succeeded",
+      "permission_events": {}
+    },
+    "final_cloud-build": {
+      "id": "ses_dd2450aa9ffefh4pou7apxtWvx",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "tokens_input": 6476,
+      "tokens_output": 554,
+      "tokens_reasoning": 85,
+      "tokens_cache_read": 13824,
+      "tokens_cache_write": 0,
+      "idle_outcome": "succeeded",
+      "permission_events": {}
+    },
+    "final_cloud-review": {
+      "id": "ses_dd2449f38ffeibl1yneJVEkTRX",
+      "agent": "reviewer",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "tokens_input": 1747,
+      "tokens_output": 8,
+      "tokens_reasoning": 1083,
+      "tokens_cache_read": 0,
+      "tokens_cache_write": 0,
+      "idle_outcome": "succeeded",
+      "permission_events": {}
+    }
+  },
+  "local": {
+    "initial": {
+      "exit": -9,
+      "halt": "timeout",
+      "seconds": 100.141,
+      "first_tool_seconds": 26.526,
+      "runtime_models": [
+        "devstral-small-2:24b"
+      ],
+      "runtime_verified": true,
+      "usage_records": 1,
+      "provider_requests": 2,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_usage": {
+        "prompt_tokens": 4193,
+        "completion_tokens": 99
+      },
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 4193,
+          "output": 99,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "first_sandbox_production_edit_seconds_after_guard_invocation_approx": 123.9,
+      "first_sandbox_production_edit_seconds_after_task_start": 381.3
+    },
+    "final": {
+      "exit": -9,
+      "halt": "timeout",
+      "seconds": 100.082,
+      "first_tool_seconds": 10.024,
+      "runtime_models": [
+        "devstral-small-2:24b"
+      ],
+      "runtime_verified": true,
+      "usage_records": 1,
+      "provider_requests": 2,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "provider_usage": {
+        "prompt_tokens": 4240,
+        "completion_tokens": 101
+      },
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 192,
+          "output": 101,
+          "reasoning": 0,
+          "cache": {
+            "read": 4048,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "first_sandbox_production_edit_seconds_after_guard_invocation_approx": 124.0,
+      "first_sandbox_production_edit_seconds_after_task_start": 693.4
+    }
+  },
+  "permissions_interactive_observed": 0,
+  "architect_partial": {
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "high"
+    },
+    "measured_messages": 20,
+    "input": 61215,
+    "output": 11966,
+    "reasoning": 6954,
+    "cache_read": 2294016,
+    "cache_write": 0
+  },
+  "live_main_promotion_seconds_after_task_start": 742.9,
+  "elapsed_seconds_to_final_checkpoint": 808.886
+}

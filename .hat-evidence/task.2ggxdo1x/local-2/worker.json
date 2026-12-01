@@ -1,0 +1,82 @@
+{
+  "exit": -9,
+  "halt": "timeout",
+  "seconds": 52.178,
+  "timeout_reason": "combined_local_budget",
+  "first_tool_seconds": 8.433,
+  "first_source_edit_seconds": null,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 24048,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.5,
+      "first_data_seconds": 1.5,
+      "response_seconds": 7.847,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 6047,
+      "completion_tokens": 220,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 30152,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.444,
+      "first_data_seconds": 1.445,
+      "response_seconds": null,
+      "provider_error": "[Errno 32] Broken pipe",
+      "finish_reasons": [],
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 1,
+  "provider_requests": 2,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls"
+  ],
+  "provider_usage": {
+    "prompt_tokens": null,
+    "completion_tokens": null
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1653,
+      "output": 220,
+      "reasoning": 0,
+      "cache": {
+        "read": 4394,
+        "write": 0
+      }
+    }
+  ]
+}

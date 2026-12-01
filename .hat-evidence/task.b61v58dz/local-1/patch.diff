@@ -1,0 +1,41 @@
+--- a/main.py
++++ b/main.py
+@@ -295,7 +295,7 @@
+         return False
+ 
+ 
+-def run_pet_window(pokemon_name, interactive=False):
++def run_pet_window(pokemon_name, interactive=False, *, config=None):
+     # Force XWayland/X11 when DISPLAY is set (even if the session exports
+     # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+     # click-through, and passive cursor-hover reactions work reliably.
+@@ -306,8 +306,9 @@
+     ):
+         os.environ["GDK_BACKEND"] = "x11"
+ 
++    from pet_config import default_config
+     import gi
+-    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale
++    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale, advance_sprite_frames
+     from x11_overlay import PointerTracker, apply_overlay_hints
+ 
+     gi.require_version("Gtk", "3.0")
+@@ -401,7 +402,8 @@
+         max_x=max_x,
+         max_y=max_y,
+     )
+-    director = BehaviorDirector(pokemon_name, ctx)
++    settings = default_config() if config is None else config
++    director = BehaviorDirector(pokemon_name, ctx, config=settings)
+     pointer_tracker = PointerTracker()
+ 
+     state = {
+@@ -510,7 +512,7 @@
+         state["hover_poll_counter"] += 1
+         if state["hover_poll_counter"] >= 3:
+             state["hover_poll_counter"] = 0
+-            if not interactive:
++            if not interactive and settings["interaction_enabled"]:
+                 check_passive_cursor_hover()
+ 
+         if state["paused_by_interactive"]:

@@ -1,0 +1,15 @@
+{
+  "route": "LOCAL_BOUNDED",
+  "risk": "routine",
+  "validation": "unittest",
+  "target": "main.py",
+  "start": "    parser.add_argument(\"--config\", metavar=\"PATH\", default=None, help=\"path to the pet configuration file\")",
+  "end": "    args = parser.parse_args()",
+  "signature": "    parser.add_argument(\"--co\", dest=\"count\", action=\"store_true\", help=argparse.SUPPRESS)",
+  "model": "ollama/qwen3.5:9b",
+  "initial_seconds": 120,
+  "local_seconds": 180,
+  "min_tests": 84,
+  "requirement": "Independent review found legacy --list-pets --co worked before --config was added, now argparse reports ambiguous option. Insert exactly the single Required signature line between the two preserved anchors. This explicitly aliases --co to the count destination without showing a new help flag. Do not modify either original option, any other code, or tests. Use one edit on literal main.py then one-sentence final response, no extra tools.",
+  "acceptance": "--list-pets --co exits 0 with the canonical count and newline, no config or PID state; --count and --config behavior unchanged; all 84 fixed tests pass."
+}

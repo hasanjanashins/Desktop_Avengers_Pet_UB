@@ -1,0 +1,360 @@
+{
+  "phases": {
+    "A": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.ry5zvgwl",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 44.055,
+            "worker_seconds": 52.739,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 11009,
+              "completion_tokens": 1582
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 39,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 67.703,
+            "worker_seconds": 79.435,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 43370,
+              "completion_tokens": 2695
+            },
+            "usage_requests": 6,
+            "provider_requests": 6,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 39,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 12.607,
+            "step_tokens": {
+              "input": 1412,
+              "output": 8,
+              "reasoning": 305,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT"
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 1,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 163.58
+      }
+    ],
+    "B": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.csu352v8",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 22.764,
+            "worker_seconds": 79.8,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 10402,
+              "completion_tokens": 2838
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 47,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 40.157,
+            "worker_seconds": 47.752,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 12180,
+              "completion_tokens": 1649
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 47,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 8.159,
+            "step_tokens": {
+              "input": 967,
+              "output": 69,
+              "reasoning": 33,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "Blocking finding: `load_config` catches `FileNotFoundError` during reading, validation, and stream cleanup, not just during `open()`. Narrow the `try` block to `open()` so later failures propagate instead of returning defaults. All 47 tests passed, but they did not catch this mismatch."
+          }
+        ],
+        "accepted": false,
+        "promoted": false,
+        "corrections": 1,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 154.589
+      },
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.amagmm1j",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 17.767,
+            "worker_seconds": 22.352,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 10411,
+              "completion_tokens": 788
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 47,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 15.911,
+            "step_tokens": {
+              "input": 1058,
+              "output": 8,
+              "reasoning": 106,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT"
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 0,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 50.531
+      }
+    ],
+    "C": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.rdw4_omu",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 49.742,
+            "worker_seconds": 57.689,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 11567,
+              "completion_tokens": 2065
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 55,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 38.625,
+            "worker_seconds": 48.954,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 12524,
+              "completion_tokens": 1698
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 55,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 24.574,
+            "step_tokens": {
+              "input": 5812,
+              "output": 328,
+              "reasoning": 196,
+              "cache_read": 8704,
+              "cache_write": 0
+            },
+            "verdict": null
+          },
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 8.405,
+            "step_tokens": {
+              "input": 1068,
+              "output": 8,
+              "reasoning": 95,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT"
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 1,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 164.059
+      }
+    ]
+  },
+  "cloud_preparation": [
+    {
+      "id": "ses_dcf7a024affegZzvFC86OY0EN9",
+      "agent": "build",
+      "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+      "time_created": 1796110417582,
+      "time_updated": 1796110591256,
+      "tokens_input": 27927,
+      "tokens_output": 3931,
+      "tokens_reasoning": 2378,
+      "tokens_cache_read": 6656,
+      "tokens_cache_write": 0,
+      "permission_events": 0
+    }
+  ],
+  "measured_total_seconds": 972
+}

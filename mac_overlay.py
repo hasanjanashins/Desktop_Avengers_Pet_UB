@@ -18,11 +18,18 @@ import signal
 
 from PIL import Image
 
+from activity_monitor import (
+    UserActivityMonitor,
+    compute_active_border_limits,
+    get_macos_display_size_mm,
+)
 from pet_animations import (
     BehaviorDirector,
     MotionContext,
     Pose,
+    advance_sprite_frames,
     compute_depth_scale,
+    pick_active_border_position,
 )
 
 TICK_INTERVAL_SEC = 0.05
@@ -48,11 +55,17 @@ def run_mac_pet_window(
     pokeball_size: int,
     load_pil_frames,
     composite_pose_image,
+    config=None,
 ):
     """Launch a transparent animated Pokemon overlay on macOS via AppKit."""
     import AppKit
     import Foundation
     import objc
+
+    from pet_config import default_config, get_config_value
+
+    settings = default_config() if config is None else config
+    interactive = interactive and settings["interaction_enabled"]
 
     front_file, back_file = pokemon_map[pokemon_name]
     front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
@@ -67,10 +80,25 @@ def run_mac_pet_window(
     app.setActivationPolicy_(AppKit.NSApplicationActivationPolicyAccessory)
 
     screen = AppKit.NSScreen.mainScreen()
+    mon_w_px = None
+    mon_h_px = None
+    mon_w_mm = None
+    mon_h_mm = None
     if screen is not None:
         full_frame = screen.frame()
         vis_frame = screen.visibleFrame()
         screen_h = float(full_frame.size.height)
+        mon_w_px = float(full_frame.size.width)
+        mon_h_px = screen_h
+        try:
+            desc = screen.deviceDescription()
+            display_id = desc.objectForKey_("NSScreenNumber") if desc is not None else None
+            if display_id is not None:
+                size_mm = get_macos_display_size_mm(int(display_id))
+                if size_mm is not None:
+                    mon_w_mm, mon_h_mm = size_mm
+        except Exception:
+            pass
         min_x = float(vis_frame.origin.x)
         max_x = float(max(min_x, vis_frame.origin.x + vis_frame.size.width - canvas_size))
         # Convert AppKit bottom-left Y to top-down Y used by MotionContext.
@@ -80,21 +108,50 @@ def run_mac_pet_window(
         screen_h = 900.0
         min_x, min_y, max_x, max_y = 0.0, 28.0, 1440.0 - canvas_size, 900.0 - canvas_size
 
+    left_max_x, top_max_y = compute_active_border_limits(
+        min_x,
+        min_y,
+        max_x,
+        max_y,
+        canvas_size,
+        band_cm=float(get_config_value(settings, "active_border_band_cm")),
+        monitor_width_px=mon_w_px,
+        monitor_height_px=mon_h_px,
+        monitor_width_mm=mon_w_mm,
+        monitor_height_mm=mon_h_mm,
+    )
+
     def topdown_to_cocoa_y(td_y: float) -> float:
         return screen_h - td_y - canvas_size
 
     def cocoa_to_topdown_y(cocoa_y: float) -> float:
         return screen_h - cocoa_y - canvas_size
 
+    activity_monitor = UserActivityMonitor(
+        idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+    )
+    initial_active = activity_monitor.is_user_active()
+    if initial_active:
+        start_x, start_y = pick_active_border_position(
+            min_x, min_y, max_x, max_y, left_max_x, top_max_y
+        )
+    else:
+        start_x = random.uniform(min_x, max_x)
+        start_y = random.uniform(min_y, max_y)
+
     ctx = MotionContext(
-        x=random.uniform(min_x, max_x),
-        y=random.uniform(min_y, max_y),
+        x=start_x,
+        y=start_y,
         min_x=min_x,
         min_y=min_y,
         max_x=max_x,
         max_y=max_y,
+        active_border_left_max_x=left_max_x,
+        active_border_top_max_y=top_max_y,
     )
-    director = BehaviorDirector(pokemon_name, ctx)
+    director = BehaviorDirector(pokemon_name, ctx, config=settings)
+    if initial_active:
+        director.set_user_active(True)
 
     ball_canvas = composite_pose_image(
         ball_frames[0][0],
@@ -118,6 +175,8 @@ def run_mac_pet_window(
         "hovered": False,
         "cursor_was_inside": False,
         "hover_poll_counter": 0,
+        "activity_poll_counter": 0,
+        "user_active": initial_active,
         "stop_requested": False,
         "pose": Pose(depth_scale=compute_depth_scale(ctx.y, min_y, max_y)),
         "current_nsimage": ball_nsimage,
@@ -344,9 +403,17 @@ def run_mac_pet_window(
                 return
 
             # Active animation & roaming phase
-            if not interactive:
+            state["activity_poll_counter"] += 1
+            if state["activity_poll_counter"] >= 5:
+                state["activity_poll_counter"] = 0
+                is_active = activity_monitor.is_user_active()
+                if is_active != state["user_active"]:
+                    state["user_active"] = is_active
+                    director.set_user_active(is_active)
+
+            if not interactive and settings["interaction_enabled"]:
                 state["hover_poll_counter"] += 1
-                if state["hover_poll_counter"] >= 3:
+                if state["hover_poll_counter"] >= 2:
                     state["hover_poll_counter"] = 0
                     mouse_pt = AppKit.NSEvent.mouseLocation()
                     px = float(mouse_pt.x)
@@ -359,6 +426,7 @@ def run_mac_pet_window(
                     if inside and not state["cursor_was_inside"]:
                         director.trigger_hover_play()
                     state["cursor_was_inside"] = inside
+                    director.evade_pointer(px, py, canvas_size=canvas_size)
 
             if interactive and state["hovered"]:
                 pose = director.step()
@@ -372,12 +440,14 @@ def run_mac_pet_window(
             state["pose"] = pose
 
             frames = back_frames if pose.view == "back" else front_frames
-            _, duration_ms = frames[state["frame_idx"] % len(frames)]
-            state["frame_elapsed_ms"] += TICK_INTERVAL_SEC * 1000.0 * pose.frame_speed
-            while state["frame_elapsed_ms"] >= duration_ms:
-                state["frame_elapsed_ms"] -= duration_ms
-                state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
-                _, duration_ms = frames[state["frame_idx"] % len(frames)]
+            state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
+                frames,
+                state["frame_idx"],
+                state["frame_elapsed_ms"],
+                TICK_INTERVAL_SEC * 1000.0,
+                pose.frame_speed,
+                settings["animation_speed"],
+            )
 
             render_current_frame(pose)
             view.setNeedsDisplay_(True)
@@ -396,4 +466,7 @@ def run_mac_pet_window(
     signal.signal(signal.SIGTERM, handle_sig)
     signal.signal(signal.SIGINT, handle_sig)
 
-    app.run()
+    try:
+        app.run()
+    finally:
+        activity_monitor.close()

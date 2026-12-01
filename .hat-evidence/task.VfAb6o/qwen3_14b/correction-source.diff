@@ -1,0 +1,39 @@
+--- a8963de/main.py
++++ main.py
+@@ -25,6 +25,10 @@
+ import signal
+ import subprocess
+ import sys
++import os
++from PIL import Image
++from PIL.GifImagePlugin import GifImageFile
++from PIL.PngImagePlugin import PngImageFile
+ 
+ # Force XWayland/X11 when DISPLAY is set (even if the session exports
+ # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+@@ -83,6 +87,7 @@
+ 
+ 
+ def get_project_dir():
++    # Existing implementation...
+     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+         return sys._MEIPASS
+     return os.path.dirname(os.path.abspath(__file__))
+@@ -653,7 +658,17 @@
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+     )
++    parser.add_argument(
++        "--check-assets",
++        action="store_true",
++        help="check the integrity of the assets (e.g., images) used by the application",
++    )
++
+     args = parser.parse_args()
++
++    # Check for mutually exclusive arguments
++    if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
++        parser.error('--check-assets cannot be combined with other options')
+     args.command_pokemon = command_pokemon
+     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+     return args

@@ -1,0 +1,96 @@
+CORRECTIVE ATTEMPT: Keep the original scope and requirements. Fix the actual independent failures below in main.py only. Do not modify tests.
+
+HAT scope/acceptance: {"changes": {"added": [], "modified": [], "deleted": [], "violations": []}, "missing": {"modified": ["main.py"], "changed": []}, "failures": ["missing_expected_change", "validation_failed"]}
+Syntax exit 0: 
+CLI exit 2: usage: main.py [-h] [--all] [--interactive] [--stop]
+               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]
+main.py: error: unrecognized arguments: --check-assets
+
+Unittest stderr:
+or: '--check-assets cannot be combined' not found in 'usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n'
+
+======================================================================
+FAIL: test_launch_and_stop_conflicts_are_usage_errors (test_check_assets.CheckAssetsTests.test_launch_and_stop_conflicts_are_usage_errors) (arg='--all')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 156, in test_launch_and_stop_conflicts_are_usage_errors
+    self.assertIn("--check-assets cannot be combined", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--check-assets cannot be combined' not found in 'usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n'
+
+======================================================================
+FAIL: test_launch_and_stop_conflicts_are_usage_errors (test_check_assets.CheckAssetsTests.test_launch_and_stop_conflicts_are_usage_errors) (arg='--interactive')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 156, in test_launch_and_stop_conflicts_are_usage_errors
+    self.assertIn("--check-assets cannot be combined", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--check-assets cannot be combined' not found in 'usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n'
+
+======================================================================
+FAIL: test_launch_and_stop_conflicts_are_usage_errors (test_check_assets.CheckAssetsTests.test_launch_and_stop_conflicts_are_usage_errors) (arg='--stop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 156, in test_launch_and_stop_conflicts_are_usage_errors
+    self.assertIn("--check-assets cannot be combined", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--check-assets cannot be combined' not found in 'usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n'
+
+======================================================================
+FAIL: test_legacy_help_stop_and_invalid_choice (test_check_assets.CheckAssetsTests.test_legacy_help_stop_and_invalid_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 163, in test_legacy_help_stop_and_invalid_choice
+    self.assertIn(flag, help_result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--check-assets' not found in 'usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\n\nLaunch a Pokemon desktop buddy.\n\npositional arguments:\n  {pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}\n                        Pokemon to launch (default: inferred from the command,\n                        or pikachu)\n\noptions:\n  -h, --help            show this help message and exit\n  --all                 launch one widget for every available Pokemon\n  --interactive         enable mouse dragging, hover-pause, double-click Poke\n                        Ball toggle, and close button (disables click-through)\n  --stop                stop running Pokemon buddies (pass a name to stop just\n                        one, or omit for all)\n'
+
+======================================================================
+FAIL: test_malformed_gif_extension_is_reported_without_a_traceback (test_check_assets.CheckAssetsTests.test_malformed_gif_extension_is_reported_without_a_traceback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 102, in test_malformed_gif_extension_is_reported_without_a_traceback
+    self.assert_invalid(self.cli("--check-assets", project=self.app), path.name)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_check_assets.py", line 51, in assert_invalid
+    self.assertEqual(result.returncode, 1, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : CompletedProcess(args=['/usr/bin/python3', '-B', '/tmp/tmpzpoy3gcv/app/main.py', '--check-assets'], returncode=2, stdout='', stderr='usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n')
+
+======================================================================
+FAIL: test_png_with_truncated_end_chunk_is_invalid (test_check_assets.CheckAssetsTests.test_png_with_truncated_end_chunk_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 108, in test_png_with_truncated_end_chunk_is_invalid
+    self.assert_invalid(self.cli("--check-assets", project=self.app), path.name)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_check_assets.py", line 51, in assert_invalid
+    self.assertEqual(result.returncode, 1, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : CompletedProcess(args=['/usr/bin/python3', '-B', '/tmp/tmp6rxgjyul/app/main.py', '--check-assets'], returncode=2, stdout='', stderr='usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n')
+
+======================================================================
+FAIL: test_real_assets_from_unrelated_cwd_without_display_or_state_creation (test_check_assets.CheckAssetsTests.test_real_assets_from_unrelated_cwd_without_display_or_state_creation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 62, in test_real_assets_from_unrelated_cwd_without_display_or_state_creation
+    self.assertEqual(result.returncode, 0, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : CompletedProcess(args=['/usr/bin/python3', '-B', '/workspace/main.py', '--check-assets'], returncode=2, stdout='', stderr='usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n')
+
+======================================================================
+FAIL: test_valid_image_in_wrong_format_is_invalid (test_check_assets.CheckAssetsTests.test_valid_image_in_wrong_format_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_check_assets.py", line 114, in test_valid_image_in_wrong_format_is_invalid
+    self.assert_invalid(self.cli("--check-assets", project=self.app), path.name)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_check_assets.py", line 51, in assert_invalid
+    self.assertEqual(result.returncode, 1, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : CompletedProcess(args=['/usr/bin/python3', '-B', '/tmp/tmp1s_u5_i7/app/main.py', '--check-assets'], returncode=2, stdout='', stderr='usage: main.py [-h] [--all] [--interactive] [--stop]\n               [{pikachu,bulbasaur,charmander,jigglypuff,psyduck,snorlax}]\nmain.py: error: unrecognized arguments: --check-assets\n')
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.434s
+
+FAILED (failures=13, errors=1)

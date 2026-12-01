@@ -1,0 +1,2570 @@
+[0m
+> build · gpt-6.2-sol
+[0m$ [0mgit status --short; git ls-files README.md pet_config.py main.py mac_overlay.py pet_animations.py tests; command -v oc-cloud; command -v hybrid_agent_toolkit; rg -n '^(class |def )|Python 3\.9|[Uu]sage' pet_config.py main.py mac_overlay.py pet_animations.py README.md
+M main.py
+?? .hat-evidence/
+?? pet_config.py
+?? tests/
+README.md
+mac_overlay.py
+main.py
+pet_animations.py
+/home/dum-e/.local/share/hybrid-agent-toolkit-v1.1.WaWttk/venv/commands/oc-cloud
+/home/dum-e/.local/share/hybrid-agent-toolkit-v1.1.WaWttk/venv/commands/hybrid_agent_toolkit
+/bin/bash: line 1: rg: command not found
+> build · gpt-6.2-sol
+[0m$ [0mgit grep -n -E '^(class |def )|Python 3\.9|[Uu]sage' -- main.py mac_overlay.py pet_animations.py README.md; grep -n -E '^(class |def )' pet_config.py; git status --short --untracked-files=all | sed -n '1,100p'; ls -a
+README.md:82:- **Python 3.9+** — install via Homebrew (recommended) or Xcode Command Line Tools:
+README.md:134:## Usage
+mac_overlay.py:31:def _pil_to_nsimage(canvas: Image.Image, AppKit, Foundation):
+mac_overlay.py:40:def run_mac_pet_window(
+main.py:71:def get_project_dir():
+main.py:77:def check_assets(*, json_output=False):
+main.py:128:def get_pid_dir():
+main.py:135:def register_pid_file(pokemon_name):
+main.py:149:def cleanup_pid_file():
+main.py:159:def stop_running_pets(target_pokemon=None):
+main.py:201:def get_xrandr_desktop_size():
+main.py:215:def load_pil_frames(path):
+main.py:229:def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE):
+main.py:274:def pil_to_pixbuf(canvas: "Image.Image", GdkPixbuf, GLib):
+main.py:287:def _apply_gdk_empty_input_region(gdk_win):
+main.py:298:def run_pet_window(pokemon_name, interactive=False):
+main.py:687:def parse_args():
+main.py:753:def launch_all(interactive=False):
+pet_animations.py:31:class Pose:
+pet_animations.py:48:class MotionContext:
+pet_animations.py:70:def compute_depth_scale(y: float, min_y: float, max_y: float) -> float:
+pet_animations.py:80:def _update_3d_orientation(ctx: MotionContext, depth_threshold: float = 0.55) -> None:
+pet_animations.py:94:def _advance_position_with_bounce(ctx: MotionContext) -> None:
+pet_animations.py:114:def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:138:def animate_sprint(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:165:def animate_depth_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:202:def animate_happy_hop(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:229:def animate_spin_dance(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:265:def animate_look_around(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:296:def animate_wiggle_play(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:320:def animate_cozy_nap(ctx: MotionContext) -> Tuple[Pose, bool]:
+pet_animations.py:393:class BehaviorDirector:
+pet_animations.py:533:def draw_pixel_emote(
+11:class PetConfig(TypedDict):
+20:def default_config() -> PetConfig:
+31:def validate_config(values: object) -> PetConfig:
+71:def load_config(path: str | os.PathLike[str]) -> PetConfig:
+92:def save_config(path: str | os.PathLike[str], values: object) -> None:
+ M main.py
+?? .hat-evidence/task.3R5RjS/accepted-attempt-details.txt
+?? .hat-evidence/task.3R5RjS/adaptive-finish.epoch
+?? .hat-evidence/task.3R5RjS/adaptive-start.epoch
+?? .hat-evidence/task.3R5RjS/adaptive.exit
+?? .hat-evidence/task.3R5RjS/adaptive.stderr
+?? .hat-evidence/task.3R5RjS/adaptive.stdout
+?? .hat-evidence/task.3R5RjS/after-assets-json.json
+?? .hat-evidence/task.3R5RjS/after-assets-text.json
+?? .hat-evidence/task.3R5RjS/after-conflict-assets.json
+?? .hat-evidence/task.3R5RjS/after-conflict-no-list.json
+?? .hat-evidence/task.3R5RjS/after-conflict.json
+?? .hat-evidence/task.3R5RjS/after-count-no-pillow.json
+?? .hat-evidence/task.3R5RjS/after-count-reversed.json
+?? .hat-evidence/task.3R5RjS/after-count.json
+?? .hat-evidence/task.3R5RjS/after-list-json.json
+?? .hat-evidence/task.3R5RjS/after-list-text.json
+?? .hat-evidence/task.3R5RjS/after-no-list.json
+?? .hat-evidence/task.3R5RjS/after-standalone.json
+?? .hat-evidence/task.3R5RjS/after-tests.json
+?? .hat-evidence/task.3R5RjS/assets-after.json
+?? .hat-evidence/task.3R5RjS/assets-before.json
+?? .hat-evidence/task.3R5RjS/assets-compare.json
+?? .hat-evidence/task.3R5RjS/baseline-system-python.json
+?? .hat-evidence/task.3R5RjS/baseline.json
+?? .hat-evidence/task.3R5RjS/before-assets-json.json
+?? .hat-evidence/task.3R5RjS/before-assets-text.json
+?? .hat-evidence/task.3R5RjS/before-list-json.json
+?? .hat-evidence/task.3R5RjS/before-list-text.json
+?? .hat-evidence/task.3R5RjS/before.json
+?? .hat-evidence/task.3R5RjS/check-cli-probes.py
+?? .hat-evidence/task.3R5RjS/cli-check.json
+?? .hat-evidence/task.3R5RjS/cloud-build-metrics.json
+?? .hat-evidence/task.3R5RjS/cloud-build.exit
+?? .hat-evidence/task.3R5RjS/cloud-build.stderr
+?? .hat-evidence/task.3R5RjS/cloud-build.stdout
+?? .hat-evidence/task.3R5RjS/correction-finish.epoch
+?? .hat-evidence/task.3R5RjS/correction-manifest.json
+?? .hat-evidence/task.3R5RjS/correction-start.epoch
+?? .hat-evidence/task.3R5RjS/correction.exit
+?? .hat-evidence/task.3R5RjS/correction.stderr
+?? .hat-evidence/task.3R5RjS/correction.stdout
+?? .hat-evidence/task.3R5RjS/final-gates.exit
+?? .hat-evidence/task.3R5RjS/final-gates.sh
+?? .hat-evidence/task.3R5RjS/final-metrics.json
+?? .hat-evidence/task.3R5RjS/final-syntax.json
+?? .hat-evidence/task.3R5RjS/final-tree.json
+?? .hat-evidence/task.3R5RjS/final-verify.json
+?? .hat-evidence/task.3R5RjS/live-state-after.json
+?? .hat-evidence/task.3R5RjS/live-state-before.json
+?? .hat-evidence/task.3R5RjS/live-state-compare.json
+?? .hat-evidence/task.3R5RjS/live-state.path
+?? .hat-evidence/task.3R5RjS/manifest.json
+?? .hat-evidence/task.3R5RjS/pre-correction-compare.json
+?? .hat-evidence/task.3R5RjS/pre-correction.json
+?? .hat-evidence/task.3R5RjS/probe-state-after.json
+?? .hat-evidence/task.3R5RjS/probe-state-before.json
+?? .hat-evidence/task.3R5RjS/probe-state-compare.json
+?? .hat-evidence/task.3R5RjS/probe-state/poke-deskbuddy/pids/pikachu.fixture.pid
+?? .hat-evidence/task.3R5RjS/python-without-pillow.path
+?? .hat-evidence/task.3R5RjS/run-cli-probes.sh
+?? .hat-evidence/task.3R5RjS/start.epoch
+?? .hat-evidence/task.3R5RjS/summarize.py
+?? .hat-evidence/task.3R5RjS/test-prompt.txt
+?? .hat-evidence/task.3R5RjS/test-syntax.json
+?? .hat-evidence/task.3R5RjS/test-verify.json
+?? .hat-evidence/task.3R5RjS/verify-red.py
+?? .hat-evidence/task.42nrWe/acceptance-plan.txt
+?? .hat-evidence/task.42nrWe/after.json
+?? .hat-evidence/task.42nrWe/baseline-system-unittest.json
+?? .hat-evidence/task.42nrWe/baseline-unittest.json
+?? .hat-evidence/task.42nrWe/before.json
+?? .hat-evidence/task.42nrWe/check-assets.json
+?? .hat-evidence/task.42nrWe/cloud-build.json
+?? .hat-evidence/task.42nrWe/cloud-prompt.txt
+?? .hat-evidence/task.42nrWe/discovery-path-python3.json
+?? .hat-evidence/task.42nrWe/final.json
+?? .hat-evidence/task.42nrWe/list-pets-foreign-cwd.json
+?? .hat-evidence/task.42nrWe/list-pets.json
+?? .hat-evidence/task.42nrWe/main.py.baseline
+?? .hat-evidence/task.42nrWe/metrics.json
+?? .hat-evidence/task.42nrWe/post-review-compare.json
+?? .hat-evidence/task.42nrWe/syntax.json
+?? .hat-evidence/task.42nrWe/verify.json
+?? .hat-evidence/task.8ZQvCI/after.json
+?? .hat-evidence/task.8ZQvCI/before.json
+?? .hat-evidence/task.8ZQvCI/render-after.json
+?? .hat-evidence/task.8ZQvCI/render-verify.json
+?? .hat-evidence/task.8ZQvCI/syntax.json
+?? .hat-evidence/task.8ZQvCI/unittest.json
+?? .hat-evidence/task.8ZQvCI/verify.json
+?? .hat-evidence/task.9esjvxdy/before.json
+?? .hat-evidence/task.9esjvxdy/candidate.patch
+?? .hat-evidence/task.9esjvxdy/cloud-build/after.json
+?? .hat-evidence/task.9esjvxdy/cloud-build/gate.json
+?? .hat-evidence/task.9esjvxdy/cloud-build/patch.diff
+?? .hat-evidence/task.9esjvxdy/cloud-build/syntax.json
+?? .hat-evidence/task.9esjvxdy/cloud-build/verify.json
+?? .hat-evidence/task.9esjvxdy/cloud-build/worker.json
+?? .hat-evidence/task.9esjvxdy/cloud-build/worker.jsonl
+.
+..
+.git
+.gitignore
+.hat-evidence
+README.md
+assets
+build.sh
+install.sh
+mac_overlay.py
+main.py
+pet_animations.py
+pet_config.py
+requirements-macos.txt
+requirements.txt
+tests
+x11_overlay.py
+> build · gpt-6.2-sol
+[0m$ [0msed -n '1,132p;298,810p' main.py
+#!/usr/bin/env python3
+"""PokeDeskBuddy - Native Linux transparent 3D-style desktop pet overlay.
+
+Uses GTK3 + GdkPixbuf + Pillow with an RGBA visual, undecorated frameless
+window, and transparent CSS so ONLY the animated pixel-art Pokemon sprite is
+visible (zero square window outline, zero titlebar, zero drop shadow).
+
+Features separate modular animation functions (in pet_animations.py):
+  - Walking & sprinting gestures with rhythmic bounce, waddle, and dust puffs
+  - 3D front-and-back sprite switching + depth perspective scaling
+  - Playful stationary & cursor-hover animations (happy hops, 3D spin dance,
+    curious look-around, playful wiggle with music notes, cozy nap with zZ)
+  - Randomized non-predictable BehaviorDirector combining all states
+
+By default, pets run as always-on-top, click-through, non-focus-stealing
+overlays that still react playfully when your cursor hovers over them without
+blocking clicks, drags, typing, or scrolling in other apps.
+"""
+
+import argparse
+import atexit
+import os
+import random
+import re
+import signal
+import struct
+import subprocess
+import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from PIL import Image
+    from pet_animations import Pose
+
+POKEMON = {
+    "pikachu": ("pikachu.gif", "pikachu_back.gif"),
+    "bulbasaur": ("bulbasaur.gif", "bulbasaur_back.gif"),
+    "charmander": ("charmander.gif", "charmander_back.gif"),
+    "jigglypuff": ("jigglypuff.gif", "jigglypuff_back.gif"),
+    "psyduck": ("psyduck.gif", "psyduck_back.gif"),
+    "snorlax": ("snorlax.gif", "snorlax_back.gif"),
+}
+POKEBALL_FILE = "poke-ball.png"
+
+# Keep these command names as requested, including their spelling.
+COMMAND_POKEMON = {
+    "spawn-pikachu": "pikachu",
+    "spawn-jigglypuff": "jigglypuff",
+    "spawn-bulbasaur": "bulbasaur",
+    "spawn-charmander": "charmander",
+    "spawn-psyduck": "psyduck",
+    "spawn-snorlax": "snorlax",
+    "spawn-snoarlax": "snorlax",
+    "spwan-pikachu": "pikachu",
+    "spwan-giglipuff": "jigglypuff",
+    "spwan-bulbasaur": "bulbasaur",
+    "spwan-charmender": "charmander",
+    "spwan-psyduck": "psyduck",
+    "spwan-snorlax": "snorlax",
+    "spwan-snoarlax": "snorlax",
+}
+
+CANVAS_SIZE = 128
+BASE_SPRITE_SIZE = 76
+POKEBALL_SIZE = 44
+TICK_MS = 50
+
+_pid_file_path = None
+
+
+def get_project_dir():
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def check_assets(*, json_output=False):
+    """Validate the bundled sprites without starting a desktop pet."""
+    from PIL import Image, ImageSequence
+
+    assets_dir = os.path.join(get_project_dir(), "assets")
+    sprites = [(filename, "GIF") for pair in POKEMON.values() for filename in pair]
+    sprites.append((POKEBALL_FILE, "PNG"))
+    # Pillow may decode an image without checking its complete end marker.
+    trailers = {"GIF": b";", "PNG": b"\x00\x00\x00\x00IEND\xaeB`\x82"}
+    errors = []
+    for filename, image_format in sprites:
+        path = os.path.join(assets_dir, filename)
+        try:
+            with open(path, "rb") as asset:
+                trailer = trailers[image_format]
+                asset.seek(-len(trailer), os.SEEK_END)
+                if asset.read(len(trailer)) != trailer:
+                    raise ValueError(f"missing or invalid {image_format} trailer")
+                asset.seek(0)
+                if image_format == "PNG":
+                    # Check chunk integrity before reopening to decode the pixels.
+                    with Image.open(asset, formats=["PNG"]) as image:
+                        image.verify()
+                    asset.seek(0)
+                with Image.open(asset, formats=[image_format]) as image:
+                    for frame in ImageSequence.Iterator(image):
+                        frame.load()
+        except (
+            OSError, SyntaxError, ValueError, EOFError, IndexError, struct.error,
+            Image.DecompressionBombError,
+        ) as exc:
+            errors.append({"asset": filename, "error": str(exc)})
+            if not json_output:
+                print(f"{filename}: {exc}", file=sys.stderr)
+
+    if json_output:
+        import json
+
+        total = len(sprites)
+        invalid = len(errors)
+        print(json.dumps({
+            "total": total,
+            "invalid": invalid,
+            "valid": total - invalid,
+            "errors": sorted(errors, key=lambda error: error["asset"]),
+        }))
+    elif not errors:
+        print(f"All {len(sprites)} bundled assets are valid.")
+    return 1 if errors else 0
+
+
+def get_pid_dir():
+    state_home = os.environ.get("XDG_STATE_HOME") or os.path.join(
+        os.path.expanduser("~"), ".local", "state"
+    )
+    return os.path.join(state_home, "poke-deskbuddy", "pids")
+def run_pet_window(pokemon_name, interactive=False):
+    # Force XWayland/X11 when DISPLAY is set (even if the session exports
+    # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+    # click-through, and passive cursor-hover reactions work reliably.
+    if (
+        sys.platform.startswith("linux")
+        and os.environ.get("DISPLAY")
+        and not os.environ.get("POKEDESKBUDDY_ALLOW_WAYLAND")
+    ):
+        os.environ["GDK_BACKEND"] = "x11"
+
+    import gi
+    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale
+    from x11_overlay import PointerTracker, apply_overlay_hints
+
+    gi.require_version("Gtk", "3.0")
+    gi.require_version("Gdk", "3.0")
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+
+    assets_dir = os.path.join(get_project_dir(), "assets")
+    front_file, back_file = POKEMON[pokemon_name]
+    front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
+    back_path = os.path.join(assets_dir, back_file)
+    back_frames = (
+        load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
+    )
+    ball_frames = load_pil_frames(os.path.join(assets_dir, POKEBALL_FILE))
+
+    # Clear GTK theme background, borders, and drop shadows completely.
+    css = b"""
+    window, window.background, .pokedeskbuddy-window, .pokedeskbuddy-window * {
+        background-color: rgba(0, 0, 0, 0);
+        background-image: none;
+        border: none;
+        border-width: 0;
+        border-radius: 0;
+        box-shadow: none;
+        outline: none;
+        margin: 0;
+        padding: 0;
+    }
+    .pokedeskbuddy-close {
+        background-color: rgba(235, 60, 72, 0.92);
+        color: #ffffff;
+        border-radius: 999px;
+        min-width: 20px;
+        min-height: 20px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    """
+    css_provider = Gtk.CssProvider()
+    css_provider.load_from_data(css)
+
+    window_title = f"Poke-DeskBuddy - {pokemon_name.title()}"
+    window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
+    window.set_title(window_title)
+    window.set_name("pokedeskbuddy-window")
+    window.get_style_context().add_class("pokedeskbuddy-window")
+    window.set_decorated(False)
+    window.set_resizable(False)
+    window.set_keep_above(True)
+    window.set_skip_taskbar_hint(True)
+    window.set_skip_pager_hint(True)
+    window.stick()
+    window.set_type_hint(Gdk.WindowTypeHint.UTILITY)
+    window.set_default_size(CANVAS_SIZE, CANVAS_SIZE)
+    window.set_size_request(CANVAS_SIZE, CANVAS_SIZE)
+
+    if not interactive:
+        window.set_accept_focus(False)
+        window.set_focus_on_map(False)
+
+    screen = window.get_screen()
+    Gtk.StyleContext.add_provider_for_screen(
+        screen, css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+    )
+    visual = screen.get_rgba_visual()
+    if visual is not None and screen.is_composited():
+        window.set_visual(visual)
+
+    def get_workarea():
+        display = Gdk.Display.get_default()
+        if display is not None:
+            monitor = display.get_primary_monitor() or display.get_monitor(0)
+            if monitor is not None:
+                geo = monitor.get_workarea()
+                if geo.width > 0 and geo.height > 0:
+                    return geo.x, geo.y, geo.width, geo.height
+        return get_xrandr_desktop_size()
+
+    area_x, area_y, area_w, area_h = get_workarea()
+    min_x = float(area_x)
+    min_y = float(area_y)
+    max_x = float(max(area_x, area_x + area_w - CANVAS_SIZE))
+    max_y = float(max(area_y, area_y + area_h - CANVAS_SIZE))
+
+    ctx = MotionContext(
+        x=random.uniform(min_x, max_x),
+        y=random.uniform(min_y, max_y),
+        min_x=min_x,
+        min_y=min_y,
+        max_x=max_x,
+        max_y=max_y,
+    )
+    director = BehaviorDirector(pokemon_name, ctx)
+    pointer_tracker = PointerTracker()
+
+    state = {
+        "is_withdrawn": True,
+        "alpha": 0.0,
+        "frame_idx": 0,
+        "frame_elapsed_ms": 0.0,
+        "last_view": "front",
+        "paused_by_interactive": False,
+        "cursor_was_inside": False,
+        "hover_poll_counter": 0,
+        "closing": False,
+        "loop_source": None,
+        "pose": Pose(depth_scale=compute_depth_scale(ctx.y, min_y, max_y)),
+    }
+
+    image = Gtk.Image()
+    image.set_halign(Gtk.Align.CENTER)
+    image.set_valign(Gtk.Align.CENTER)
+    image.set_opacity(0.0)
+
+    close_btn = None
+    if interactive:
+        overlay = Gtk.Overlay()
+        overlay.add(image)
+
+        close_btn = Gtk.Button(label="×")
+        close_btn.get_style_context().add_class("pokedeskbuddy-close")
+        close_btn.set_halign(Gtk.Align.END)
+        close_btn.set_valign(Gtk.Align.START)
+        close_btn.set_no_show_all(True)
+        close_btn.set_visible(False)
+        overlay.add_overlay(close_btn)
+        window.add(overlay)
+    else:
+        window.add(image)
+
+    ball_canvas = composite_pose_image(
+        ball_frames[0][0], Pose(view="front", facing_right=False), target_base=POKEBALL_SIZE
+    )
+    ball_pixbuf = pil_to_pixbuf(ball_canvas, GdkPixbuf, GLib)
+    image.set_from_pixbuf(ball_pixbuf)
+
+    def render_current_frame(pose: Pose):
+        if state["is_withdrawn"]:
+            image.set_from_pixbuf(ball_pixbuf)
+            return
+        frames = back_frames if pose.view == "back" else front_frames
+        if pose.view != state["last_view"]:
+            state["frame_idx"] = state["frame_idx"] % len(frames)
+            state["frame_elapsed_ms"] = 0.0
+            state["last_view"] = pose.view
+        frame_rgba, _dur = frames[state["frame_idx"] % len(frames)]
+        canvas = composite_pose_image(frame_rgba, pose, target_base=BASE_SPRITE_SIZE)
+        image.set_from_pixbuf(pil_to_pixbuf(canvas, GdkPixbuf, GLib))
+
+    def apply_window_passthrough():
+        gdk_win = window.get_window()
+        if gdk_win is None:
+            return False
+        if hasattr(gdk_win, "set_shadow_width"):
+            try:
+                gdk_win.set_shadow_width(0, 0, 0, 0)
+            except Exception:
+                pass
+        if not interactive:
+            _apply_gdk_empty_input_region(gdk_win)
+            return apply_overlay_hints(
+                window_title,
+                click_through=True,
+                no_focus=True,
+                always_on_top=True,
+                skip_taskbar=True,
+                sticky=True,
+            )
+        return apply_overlay_hints(
+            window_title,
+            click_through=False,
+            no_focus=False,
+            always_on_top=True,
+            skip_taskbar=True,
+            sticky=True,
+        )
+
+    def check_passive_cursor_hover():
+        """Detect cursor hovering over the pet passively (without blocking clicks)."""
+        pos = pointer_tracker.get_position()
+        if pos is None:
+            return
+        px, py = pos
+        margin = 16
+        inside = (
+            ctx.x + margin <= px <= ctx.x + CANVAS_SIZE - margin
+            and ctx.y + margin <= py <= ctx.y + CANVAS_SIZE - margin
+        )
+        if inside and not state["cursor_was_inside"]:
+            director.trigger_hover_play()
+        state["cursor_was_inside"] = inside
+
+    def main_loop_tick():
+        if state["closing"] or state["is_withdrawn"]:
+            state["loop_source"] = None
+            return False
+
+        # Passively check if cursor hovered over the pet every 150ms.
+        state["hover_poll_counter"] += 1
+        if state["hover_poll_counter"] >= 3:
+            state["hover_poll_counter"] = 0
+            if not interactive:
+                check_passive_cursor_hover()
+
+        if state["paused_by_interactive"]:
+            # While hovered in interactive mode, still play the hover animation in place!
+            pose = director.step()
+            # Keep position pinned while user may click the close button or drag.
+        else:
+            prev_x, prev_y = round(ctx.x), round(ctx.y)
+            pose = director.step()
+            new_x, new_y = round(ctx.x), round(ctx.y)
+            if new_x != prev_x or new_y != prev_y:
+                window.move(new_x, new_y)
+
+        state["pose"] = pose
+
+        # Advance GIF frame proportional to current behavior's playback speed.
+        frames = back_frames if pose.view == "back" else front_frames
+        _, duration_ms = frames[state["frame_idx"] % len(frames)]
+        state["frame_elapsed_ms"] += TICK_MS * pose.frame_speed
+        while state["frame_elapsed_ms"] >= duration_ms:
+            state["frame_elapsed_ms"] -= duration_ms
+            state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+
+        render_current_frame(pose)
+        return True
+
+    def stop_main_loop():
+        if state["loop_source"] is not None:
+            GLib.source_remove(state["loop_source"])
+            state["loop_source"] = None
+
+    def fade_to(target_alpha, duration_ms, on_done=None):
+        steps = max(1, duration_ms // 30)
+        start_alpha = state["alpha"]
+        step_idx = [0]
+
+        def tick():
+            step_idx[0] += 1
+            t = min(1.0, step_idx[0] / steps)
+            state["alpha"] = start_alpha + (target_alpha - start_alpha) * t
+            image.set_opacity(state["alpha"])
+            if t >= 1.0:
+                if on_done:
+                    on_done()
+                return False
+            return True
+
+        GLib.timeout_add(30, tick)
+
+    def release_pokemon():
+        def after_ball_in():
+            GLib.timeout_add(
+                240,
+                lambda: (fade_to(0.0, 220, show_pet), False)[1],
+            )
+
+        def show_pet():
+            state["is_withdrawn"] = False
+            state["frame_idx"] = 0
+            state["frame_elapsed_ms"] = 0.0
+            director.pick_next_behavior()
+            render_current_frame(state["pose"])
+            fade_to(1.0, 280, start_pet_activity)
+
+        def start_pet_activity():
+            stop_main_loop()
+            state["loop_source"] = GLib.timeout_add(TICK_MS, main_loop_tick)
+            apply_window_passthrough()
+
+        fade_to(1.0, 220, after_ball_in)
+
+    def withdraw_pokemon(on_done=None):
+        stop_main_loop()
+
+        def show_ball():
+            state["is_withdrawn"] = True
+            image.set_from_pixbuf(ball_pixbuf)
+            fade_to(1.0, 240, on_done)
+
+        fade_to(0.0, 240, show_ball)
+
+    def close_pet():
+        if state["closing"]:
+            return
+        state["closing"] = True
+        stop_main_loop()
+        if close_btn is not None:
+            close_btn.set_visible(False)
+        fade_to(0.0, 200, Gtk.main_quit)
+
+    def toggle_pokeball():
+        if state["closing"]:
+            return
+        if state["is_withdrawn"]:
+            release_pokemon()
+        else:
+            withdraw_pokemon()
+
+    if interactive:
+        window.add_events(
+            Gdk.EventMask.BUTTON_PRESS_MASK
+            | Gdk.EventMask.ENTER_NOTIFY_MASK
+            | Gdk.EventMask.LEAVE_NOTIFY_MASK
+        )
+        close_btn.connect("clicked", lambda _b: close_pet())
+
+        def on_enter(_w, _e):
+            state["paused_by_interactive"] = True
+            director.trigger_hover_play()
+            if not state["closing"]:
+                close_btn.set_visible(True)
+            return False
+
+        def on_leave(_w, event):
+            if event.detail == Gdk.NotifyType.INFERIOR:
+                return False
+            state["paused_by_interactive"] = False
+            close_btn.set_visible(False)
+            pos_x, pos_y = window.get_position()
+            ctx.x, ctx.y = float(pos_x), float(pos_y)
+            return False
+
+        def on_button_press(_w, event):
+            if event.button == 3:
+                close_pet()
+                return True
+            if event.button == 1:
+                if event.type == Gdk.EventType._2BUTTON_PRESS:
+                    toggle_pokeball()
+                    return True
+                window.begin_move_drag(
+                    event.button, int(event.x_root), int(event.y_root), event.time
+                )
+                return True
+            return False
+
+        window.connect("enter-notify-event", on_enter)
+        window.connect("leave-notify-event", on_leave)
+        window.connect("button-press-event", on_button_press)
+
+    window.connect("realize", lambda _w: apply_window_passthrough())
+    window.connect("map-event", lambda _w, _e: (apply_window_passthrough(), False)[1])
+    window.connect("destroy", lambda _w: Gtk.main_quit())
+
+    def on_signal(_signum, _frame):
+        GLib.idle_add(Gtk.main_quit)
+
+    signal.signal(signal.SIGTERM, on_signal)
+    signal.signal(signal.SIGINT, on_signal)
+
+    window.move(round(ctx.x), round(ctx.y))
+    window.show_all()
+    apply_window_passthrough()
+
+    retries = [0]
+
+    def ensure_overlay_applied():
+        if state["closing"]:
+            return False
+        retries[0] += 1
+        if apply_window_passthrough() or retries[0] >= 25:
+            return False
+        return True
+
+    GLib.timeout_add(120, ensure_overlay_applied)
+    release_pokemon()
+    try:
+        Gtk.main()
+    finally:
+        pointer_tracker.close()
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Launch a Pokemon desktop buddy.")
+    command_pokemon = COMMAND_POKEMON.get(os.path.basename(sys.argv[0]))
+    parser.add_argument(
+        "pokemon",
+        nargs="?",
+        default=None,
+        choices=POKEMON,
+        help="Pokemon to launch (default: inferred from the command, or pikachu)",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="launch one widget for every available Pokemon",
+    )
+    parser.add_argument(
+        "--interactive",
+        action="store_true",
+        help="enable mouse dragging, hover-pause, double-click Poke Ball toggle, and close button (disables click-through)",
+    )
+    parser.add_argument(
+        "--stop",
+        action="store_true",
+        help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+    )
+    parser.add_argument(
+        "--check-assets",
+        action="store_true",
+        help="validate the bundled GIF and PNG files and exit without launching a pet",
+    )
+    parser.add_argument(
+        "--list-pets",
+        action="store_true",
+        help="list available Pokemon names and exit",
+    )
+    parser.add_argument(
+        "--count",
+        action="store_true",
+        help="print the number of available pets with --list-pets",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="output the --list-pets catalog or --check-assets report as JSON",
+    )
+    args = parser.parse_args()
+    if args.count and args.json:
+        parser.error("--count cannot be combined with --json")
+    if args.count and not args.list_pets:
+        parser.error("--count requires --list-pets")
+    if args.json and not (args.list_pets or args.check_assets):
+        parser.error("--json requires --list-pets or --check-assets")
+    if args.list_pets and (
+        args.pokemon or args.all or args.interactive or args.stop or args.check_assets
+    ):
+        parser.error(
+            "--list-pets cannot be combined with a Pokemon name, --all, "
+            "--interactive, --stop, or --check-assets"
+        )
+    if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
+        parser.error("--check-assets cannot be combined with a Pokemon name, --all, --interactive, or --stop")
+    args.command_pokemon = command_pokemon
+    args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+    return args
+
+
+def launch_all(interactive=False):
+    command = [sys.executable, os.path.abspath(__file__)]
+    extra_flags = ["--interactive"] if interactive else []
+    for pokemon_name in POKEMON:
+        subprocess.Popen(command + [pokemon_name] + extra_flags)
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    if args.list_pets:
+        if args.count:
+            print(len(POKEMON))
+        elif args.json:
+            import json
+
+            print(json.dumps(sorted(POKEMON)))
+        else:
+            for pokemon_name in sorted(POKEMON):
+                print(pokemon_name)
+        sys.exit(0)
+    if args.check_assets:
+        sys.exit(check_assets(json_output=args.json))
+    if args.stop:
+        target = None if args.all else (args.pokemon or args.command_pokemon)
+        count = stop_running_pets(target)
+        label = target or "all"
+        print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
+    elif args.all:
+        launch_all(interactive=args.interactive)
+    else:
+        register_pid_file(args.resolved_pokemon)
+        if sys.platform == "darwin":
+            from mac_overlay import run_mac_pet_window
+
+            run_mac_pet_window(
+                args.resolved_pokemon,
+                interactive=args.interactive,
+                assets_dir=os.path.join(get_project_dir(), "assets"),
+                pokemon_map=POKEMON,
+                canvas_size=CANVAS_SIZE,
+                base_sprite_size=BASE_SPRITE_SIZE,
+                pokeball_size=POKEBALL_SIZE,
+                load_pil_frames=load_pil_frames,
+                composite_pose_image=composite_pose_image,
+            )
+        elif sys.platform.startswith("linux"):
+            run_pet_window(args.resolved_pokemon, interactive=args.interactive)
+        else:
+            sys.exit(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)")
+[0m$ [0msed -n '1,420p' mac_overlay.py; sed -n '1,155p' pet_config.py
+"""Native macOS (AppKit / Cocoa) transparent desktop pet overlay backend.
+
+Uses PyObjC (pyobjc-framework-Cocoa) with a borderless, shadowless, non-activating
+NSPanel so ONLY the animated pixel-art Pokemon sprite floats above other apps:
+  - 100% per-pixel transparency (opaque=False, clearColor, hasShadow=False)
+  - Always on top across all Spaces & fullscreen apps
+  - Hidden from Dock and Cmd+Tab (NSApplicationActivationPolicyAccessory)
+  - 100% click-through by default (ignoresMouseEvents=True)
+  - Passive cursor-hover reactions via NSEvent.mouseLocation() without blocking clicks
+  - Optional --interactive mode (drag, hover-pause, double-click Poke Ball, right-click or × close)
+"""
+
+import io
+import math
+import os
+import random
+import signal
+
+from PIL import Image
+
+from pet_animations import (
+    BehaviorDirector,
+    MotionContext,
+    Pose,
+    compute_depth_scale,
+)
+
+TICK_INTERVAL_SEC = 0.05
+
+
+def _pil_to_nsimage(canvas: Image.Image, AppKit, Foundation):
+    """Convert a PIL RGBA image to an NSImage preserving exact alpha pixels."""
+    buf = io.BytesIO()
+    canvas.save(buf, format="PNG", compress_level=0)
+    raw = buf.getvalue()
+    data = Foundation.NSData.dataWithBytes_length_(raw, len(raw))
+    return AppKit.NSImage.alloc().initWithData_(data)
+
+
+def run_mac_pet_window(
+    pokemon_name: str,
+    *,
+    interactive: bool,
+    assets_dir: str,
+    pokemon_map: dict,
+    canvas_size: int,
+    base_sprite_size: int,
+    pokeball_size: int,
+    load_pil_frames,
+    composite_pose_image,
+):
+    """Launch a transparent animated Pokemon overlay on macOS via AppKit."""
+    import AppKit
+    import Foundation
+    import objc
+
+    front_file, back_file = pokemon_map[pokemon_name]
+    front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
+    back_path = os.path.join(assets_dir, back_file)
+    back_frames = (
+        load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
+    )
+    ball_frames = load_pil_frames(os.path.join(assets_dir, "poke-ball.png"))
+
+    app = AppKit.NSApplication.sharedApplication()
+    # Accessory policy hides the pet from the Dock and Cmd+Tab switcher.
+    app.setActivationPolicy_(AppKit.NSApplicationActivationPolicyAccessory)
+
+    screen = AppKit.NSScreen.mainScreen()
+    if screen is not None:
+        full_frame = screen.frame()
+        vis_frame = screen.visibleFrame()
+        screen_h = float(full_frame.size.height)
+        min_x = float(vis_frame.origin.x)
+        max_x = float(max(min_x, vis_frame.origin.x + vis_frame.size.width - canvas_size))
+        # Convert AppKit bottom-left Y to top-down Y used by MotionContext.
+        min_y = float(max(0.0, screen_h - (vis_frame.origin.y + vis_frame.size.height)))
+        max_y = float(max(min_y, screen_h - vis_frame.origin.y - canvas_size))
+    else:
+        screen_h = 900.0
+        min_x, min_y, max_x, max_y = 0.0, 28.0, 1440.0 - canvas_size, 900.0 - canvas_size
+
+    def topdown_to_cocoa_y(td_y: float) -> float:
+        return screen_h - td_y - canvas_size
+
+    def cocoa_to_topdown_y(cocoa_y: float) -> float:
+        return screen_h - cocoa_y - canvas_size
+
+    ctx = MotionContext(
+        x=random.uniform(min_x, max_x),
+        y=random.uniform(min_y, max_y),
+        min_x=min_x,
+        min_y=min_y,
+        max_x=max_x,
+        max_y=max_y,
+    )
+    director = BehaviorDirector(pokemon_name, ctx)
+
+    ball_canvas = composite_pose_image(
+        ball_frames[0][0],
+        Pose(view="front", facing_right=False),
+        target_base=pokeball_size,
+    )
+    ball_nsimage = _pil_to_nsimage(ball_canvas, AppKit, Foundation)
+
+    close_cx = canvas_size - 14.0
+    close_cy = canvas_size - 14.0  # AppKit view Y=0 is bottom
+    close_r = 10.0
+
+    state = {
+        "phase": "ball_fade_in",  # ball_fade_in -> ball_hold -> ball_fade_out -> pet_fade_in -> active -> closing
+        "phase_ticks": 0,
+        "alpha": 0.0,
+        "is_withdrawn": True,
+        "frame_idx": 0,
+        "frame_elapsed_ms": 0.0,
+        "last_view": "front",
+        "hovered": False,
+        "cursor_was_inside": False,
+        "hover_poll_counter": 0,
+        "stop_requested": False,
+        "pose": Pose(depth_scale=compute_depth_scale(ctx.y, min_y, max_y)),
+        "current_nsimage": ball_nsimage,
+    }
+
+    style_mask = AppKit.NSWindowStyleMaskBorderless | AppKit.NSWindowStyleMaskNonactivatingPanel
+    init_rect = Foundation.NSMakeRect(
+        round(ctx.x),
+        round(topdown_to_cocoa_y(ctx.y)),
+        canvas_size,
+        canvas_size,
+    )
+    panel = AppKit.NSPanel.alloc().initWithContentRect_styleMask_backing_defer_(
+        init_rect,
+        style_mask,
+        AppKit.NSBackingStoreBuffered,
+        False,
+    )
+    panel.setTitle_(f"Poke-DeskBuddy - {pokemon_name.title()}")
+    panel.setOpaque_(False)
+    panel.setBackgroundColor_(AppKit.NSColor.clearColor())
+    panel.setHasShadow_(False)
+    panel.setLevel_(AppKit.NSFloatingWindowLevel)
+    panel.setHidesOnDeactivate_(False)
+    panel.setFloatingPanel_(True)
+    panel.setIgnoresMouseEvents_(not interactive)
+    panel.setCollectionBehavior_(
+        AppKit.NSWindowCollectionBehaviorCanJoinAllSpaces
+        | AppKit.NSWindowCollectionBehaviorStationary
+        | AppKit.NSWindowCollectionBehaviorFullScreenAuxiliary
+    )
+
+    def render_current_frame(pose: Pose):
+        if state["is_withdrawn"]:
+            state["current_nsimage"] = ball_nsimage
+            return
+        frames = back_frames if pose.view == "back" else front_frames
+        if pose.view != state["last_view"]:
+            state["frame_idx"] = state["frame_idx"] % len(frames)
+            state["frame_elapsed_ms"] = 0.0
+            state["last_view"] = pose.view
+        frame_rgba, _ = frames[state["frame_idx"] % len(frames)]
+        canvas = composite_pose_image(frame_rgba, pose, target_base=base_sprite_size)
+        state["current_nsimage"] = _pil_to_nsimage(canvas, AppKit, Foundation)
+
+    def toggle_pokeball():
+        if state["phase"] == "closing":
+            return
+        if state["is_withdrawn"]:
+            state["phase"] = "ball_fade_out"
+            state["phase_ticks"] = 0
+        else:
+            state["phase"] = "withdraw_fade_out"
+            state["phase_ticks"] = 0
+
+    def request_close():
+        if state["phase"] != "closing":
+            state["phase"] = "closing"
+            state["phase_ticks"] = 0
+
+    class PetOverlayView(AppKit.NSView):
+        def isOpaque(self):
+            return False
+
+        def acceptsFirstMouse_(self, _event):
+            return interactive
+
+        def drawRect_(self, _dirty_rect):
+            AppKit.NSColor.clearColor().set()
+            AppKit.NSRectFill(self.bounds())
+
+            img = state["current_nsimage"]
+            alpha = state["alpha"]
+            if img is not None and alpha > 0.0:
+                img.drawInRect_fromRect_operation_fraction_(
+                    self.bounds(),
+                    Foundation.NSZeroRect,
+                    AppKit.NSCompositingOperationSourceOver,
+                    alpha,
+                )
+
+            if interactive and state["hovered"] and state["phase"] != "closing":
+                # Subtle floating red circular close badge in top-right corner.
+                badge_rect = Foundation.NSMakeRect(
+                    close_cx - close_r, close_cy - close_r, close_r * 2, close_r * 2
+                )
+                AppKit.NSColor.colorWithCalibratedRed_green_blue_alpha_(
+                    0.92, 0.24, 0.28, 0.92
+                ).set()
+                AppKit.NSBezierPath.bezierPathWithOvalInRect_(badge_rect).fill()
+
+                AppKit.NSColor.whiteColor().set()
+                path = AppKit.NSBezierPath.bezierPath()
+                path.setLineWidth_(2.0)
+                path.setLineCapStyle_(AppKit.NSLineCapStyleRound)
+                d = 4.0
+                path.moveToPoint_((close_cx - d, close_cy - d))
+                path.lineToPoint_((close_cx + d, close_cy + d))
+                path.moveToPoint_((close_cx + d, close_cy - d))
+                path.lineToPoint_((close_cx - d, close_cy + d))
+                path.stroke()
+
+        def mouseEntered_(self, _event):
+            if interactive:
+                state["hovered"] = True
+                director.trigger_hover_play()
+                self.setNeedsDisplay_(True)
+
+        def mouseExited_(self, _event):
+            if interactive:
+                state["hovered"] = False
+                frame = panel.frame()
+                ctx.x = float(frame.origin.x)
+                ctx.y = cocoa_to_topdown_y(float(frame.origin.y))
+                self.setNeedsDisplay_(True)
+
+        def mouseDown_(self, event):
+            if not interactive:
+                return
+            pt = self.convertPoint_fromView_(event.locationInWindow(), None)
+            if state["hovered"] and math.hypot(pt.x - close_cx, pt.y - close_cy) <= close_r + 2:
+                request_close()
+                return
+            if event.clickCount() >= 2:
+                toggle_pokeball()
+                return
+            panel.performWindowDragWithEvent_(event)
+            frame = panel.frame()
+            ctx.x = float(frame.origin.x)
+            ctx.y = cocoa_to_topdown_y(float(frame.origin.y))
+
+        def rightMouseDown_(self, _event):
+            if interactive:
+                request_close()
+
+    view = PetOverlayView.alloc().initWithFrame_(
+        Foundation.NSMakeRect(0, 0, canvas_size, canvas_size)
+    )
+    if interactive:
+        tracking_opts = (
+            AppKit.NSTrackingMouseEnteredAndExited
+            | AppKit.NSTrackingActiveAlways
+            | AppKit.NSTrackingInVisibleRect
+        )
+        tracking_area = AppKit.NSTrackingArea.alloc().initWithRect_options_owner_userInfo_(
+            view.bounds(), tracking_opts, view, None
+        )
+        view.addTrackingArea_(tracking_area)
+
+    panel.setContentView_(view)
+    panel.orderFrontRegardless()
+
+    class TickController(Foundation.NSObject):
+        @objc.typedSelector(b"v@:@")
+        def onTick_(self, _timer):
+            if state["stop_requested"]:
+                app.terminate_(None)
+                return
+
+            phase = state["phase"]
+            state["phase_ticks"] += 1
+
+            if phase == "ball_fade_in":
+                state["alpha"] = min(1.0, state["phase_ticks"] / 5.0)
+                if state["alpha"] >= 1.0:
+                    state["phase"] = "ball_hold"
+                    state["phase_ticks"] = 0
+                view.setNeedsDisplay_(True)
+                return
+
+            if phase == "ball_hold":
+                if state["phase_ticks"] >= 5:
+                    state["phase"] = "ball_fade_out"
+                    state["phase_ticks"] = 0
+                return
+
+            if phase == "ball_fade_out":
+                state["alpha"] = max(0.0, 1.0 - state["phase_ticks"] / 5.0)
+                if state["alpha"] <= 0.0:
+                    state["is_withdrawn"] = False
+                    state["frame_idx"] = 0
+                    state["frame_elapsed_ms"] = 0.0
+                    director.pick_next_behavior()
+                    render_current_frame(state["pose"])
+                    state["phase"] = "pet_fade_in"
+                    state["phase_ticks"] = 0
+                view.setNeedsDisplay_(True)
+                return
+
+            if phase == "pet_fade_in":
+                state["alpha"] = min(1.0, state["phase_ticks"] / 6.0)
+                if state["alpha"] >= 1.0:
+                    state["phase"] = "active"
+                    state["phase_ticks"] = 0
+                view.setNeedsDisplay_(True)
+                return
+
+            if phase == "withdraw_fade_out":
+                state["alpha"] = max(0.0, 1.0 - state["phase_ticks"] / 5.0)
+                if state["alpha"] <= 0.0:
+                    state["is_withdrawn"] = True
+                    state["current_nsimage"] = ball_nsimage
+                    state["phase"] = "withdraw_fade_in"
+                    state["phase_ticks"] = 0
+                view.setNeedsDisplay_(True)
+                return
+
+            if phase == "withdraw_fade_in":
+                state["alpha"] = min(1.0, state["phase_ticks"] / 5.0)
+                if state["alpha"] >= 1.0:
+                    state["phase"] = "withdrawn_idle"
+                    state["phase_ticks"] = 0
+                view.setNeedsDisplay_(True)
+                return
+
+            if phase == "withdrawn_idle":
+                return
+
+            if phase == "closing":
+                state["alpha"] = max(0.0, state["alpha"] - 0.25)
+                view.setNeedsDisplay_(True)
+                if state["alpha"] <= 0.0:
+                    app.terminate_(None)
+                return
+
+            # Active animation & roaming phase
+            if not interactive:
+                state["hover_poll_counter"] += 1
+                if state["hover_poll_counter"] >= 3:
+                    state["hover_poll_counter"] = 0
+                    mouse_pt = AppKit.NSEvent.mouseLocation()
+                    px = float(mouse_pt.x)
+                    py = screen_h - float(mouse_pt.y)
+                    margin = 16.0
+                    inside = (
+                        ctx.x + margin <= px <= ctx.x + canvas_size - margin
+                        and ctx.y + margin <= py <= ctx.y + canvas_size - margin
+                    )
+                    if inside and not state["cursor_was_inside"]:
+                        director.trigger_hover_play()
+                    state["cursor_was_inside"] = inside
+
+            if interactive and state["hovered"]:
+                pose = director.step()
+            else:
+                prev_x, prev_y = round(ctx.x), round(ctx.y)
+                pose = director.step()
+                new_x, new_y = round(ctx.x), round(ctx.y)
+                if new_x != prev_x or new_y != prev_y:
+                    panel.setFrameOrigin_((new_x, round(topdown_to_cocoa_y(new_y))))
+
+            state["pose"] = pose
+
+            frames = back_frames if pose.view == "back" else front_frames
+            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+            state["frame_elapsed_ms"] += TICK_INTERVAL_SEC * 1000.0 * pose.frame_speed
+            while state["frame_elapsed_ms"] >= duration_ms:
+                state["frame_elapsed_ms"] -= duration_ms
+                state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+                _, duration_ms = frames[state["frame_idx"] % len(frames)]
+
+            render_current_frame(pose)
+            view.setNeedsDisplay_(True)
+
+    controller = TickController.alloc().init()
+    timer = Foundation.NSTimer.scheduledTimerWithTimeInterval_target_selector_userInfo_repeats_(
+        TICK_INTERVAL_SEC, controller, "onTick:", None, True
+    )
+    Foundation.NSRunLoop.currentRunLoop().addTimer_forMode_(
+        timer, Foundation.NSRunLoopCommonModes
+    )
+
+    def handle_sig(_signum, _frame):
+        state["stop_requested"] = True
+
+    signal.signal(signal.SIGTERM, handle_sig)
+    signal.signal(signal.SIGINT, handle_sig)
+
+    app.run()
+"""Defaults, validation, and JSON persistence for caller-supplied pet settings."""
+
+import json
+import math
+import os
+import tempfile
+from pathlib import Path
+from typing import TypedDict
+
+
+class PetConfig(TypedDict):
+    animation_speed: float
+    movement_speed: float
+    roaming_enabled: bool
+    reduced_motion: bool
+    interaction_enabled: bool
+
+
+# BEGIN task A: defaults and validation
+def default_config() -> PetConfig:
+    """Return a fresh dictionary of default settings."""
+    return {
+        "animation_speed": 1.0,
+        "movement_speed": 1.0,
+        "roaming_enabled": True,
+        "reduced_motion": False,
+        "interaction_enabled": True,
+    }
+
+
+def validate_config(values: object) -> PetConfig:
+    """Return a fresh, normalized configuration or raise ValueError."""
+    if not isinstance(values, dict):
+        raise ValueError("Input must be a dictionary")
+    
+    required_keys = {"animation_speed", "movement_speed", "roaming_enabled", "reduced_motion", "interaction_enabled"}
+    if set(values.keys()) != required_keys:
+        missing = required_keys - set(values.keys())
+        extra = set(values.keys()) - required_keys
+        bad_fields = list(missing) + list(extra)
+        raise ValueError(f"Invalid keys: {bad_fields!r}")
+    
+    def normalize_speed(key, value):
+        if type(value) not in (int, float):
+            raise ValueError(f"{key!r} must be int or float, got {type(value).__name__!r}")
+        try:
+            result = float(value)
+        except OverflowError:
+            raise ValueError(f"{key!r} is too large to convert")
+        if not math.isfinite(result) or result <= 0:
+            raise ValueError(f"{key!r} must be a positive finite number")
+        return result
+    
+    def normalize_flag(key, value):
+        if type(value) is not bool:
+            raise ValueError(f"{key!r} must be bool, got {type(value).__name__!r}")
+        return value
+    
+    normalized = PetConfig(
+        animation_speed=normalize_speed("animation_speed", values["animation_speed"]),
+        movement_speed=normalize_speed("movement_speed", values["movement_speed"]),
+        roaming_enabled=normalize_flag("roaming_enabled", values["roaming_enabled"]),
+        reduced_motion=normalize_flag("reduced_motion", values["reduced_motion"]),
+        interaction_enabled=normalize_flag("interaction_enabled", values["interaction_enabled"]),
+    )
+    return normalized
+# END task A: defaults and validation
+
+
+# BEGIN task B: loading
+def load_config(path: str | os.PathLike[str]) -> PetConfig:
+    """Load and validate UTF-8 JSON, returning defaults only if the file is missing."""
+    def hook(pairs):
+        seen = set()
+        for key, _ in pairs:
+            if key in seen:
+                raise ValueError(f"Duplicate key {key!r}")
+            seen.add(key)
+        return dict(pairs)
+
+    try:
+        stream = open(path, mode="r", encoding="utf-8")
+    except FileNotFoundError:
+        return default_config()
+    with stream:
+        decoded = json.load(stream, object_pairs_hook=hook)
+    return validate_config(decoded)
+# END task B: loading
+
+
+# BEGIN task C: saving
+def save_config(path: str | os.PathLike[str], values: object) -> None:
+    """Validate settings and atomically replace the destination with UTF-8 JSON."""
+    normalized = validate_config(values)
+    destination = Path(path)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=destination.parent, delete=False
+        ) as stream:
+            temp_path = stream.name
+            json.dump(normalized, stream, allow_nan=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_path, destination)
+    except BaseException:
+        if temp_path is not None:
+            try:
+                os.unlink(temp_path)
+            except OSError:
+                pass
+        raise
+# END task C: saving
+[0m$ [0msed -n '1,202p;345,535p' pet_animations.py; sed -n '130,245p' README.md; git status --short --untracked-files=all -- tests; git status --short --ignored -- .venv; command -v python python3; python -B -c 'from PIL import Image; print(Image.__version__)'; oc-cloud --help; hybrid_agent_toolkit verify --help
+"""Modular animation functions and randomized behavior director for PokeDeskBuddy.
+
+Each movement and playful state is implemented as its own dedicated animation
+function so behaviors stay crisp, composable, and easy to extend:
+
+Movement animations (with 3D front/back view switching & depth perspective):
+  - animate_walk()       : Rhythmic walking stride with step-bounce & waddle
+  - animate_sprint()     : Energetic dash with high bounce, faster frames & dust
+  - animate_depth_walk() : Explicit 3D front-and-back walk into/out of screen depth
+
+Playful animations (triggered randomly while still or when cursor hovers):
+  - animate_happy_hop()    : Joyful hops in place with squash-stretch & hearts
+  - animate_spin_dance()   : 360-degree 3D turnaround spin using front & back sprites
+  - animate_look_around()  : Curious left/right/behind peek animation
+  - animate_wiggle_play()  : Excited side-to-side shimmy with music notes
+  - animate_cozy_nap()     : Peaceful breathing bob with floating zZ bubbles
+
+BehaviorDirector combines all behaviors in a non-predictable randomized sequence
+with anti-repetition memory and per-Pokemon personality weights.
+"""
+
+from dataclasses import dataclass
+import math
+import random
+from typing import Dict, Optional, Tuple
+
+from PIL import Image, ImageDraw
+
+
+@dataclass
+class Pose:
+    """Visual transform state produced by an animation function for one tick."""
+
+    view: str = "front"             # "front" or "back"
+    facing_right: bool = True       # horizontal facing direction
+    offset_x: float = 0.0           # horizontal micro-offset inside canvas
+    offset_y: float = 0.0           # vertical hop/bob offset inside canvas
+    scale_x: float = 1.0            # squash-and-stretch X factor
+    scale_y: float = 1.0            # squash-and-stretch Y factor
+    tilt_deg: float = 0.0           # subtle waddle/play tilt in degrees
+    depth_scale: float = 1.0        # 3D perspective scale based on vertical position
+    frame_speed: float = 1.0        # GIF animation playback speed multiplier
+    emote: Optional[str] = None     # "heart", "sparkle", "note", "zzz", "dust"
+    emote_progress: float = 0.0     # 0.0..1.0 animation progress for floating emote
+
+
+@dataclass
+class MotionContext:
+    """Mutable state shared across behavior ticks for one Pokemon instance."""
+
+    x: float
+    y: float
+    min_x: float
+    min_y: float
+    max_x: float
+    max_y: float
+    dx: float = 0.0
+    dy: float = 0.0
+    view: str = "front"
+    facing_right: bool = True
+    behavior: str = "walk"
+    tick: int = 0
+    total_ticks: int = 60
+    phase_speed: float = 0.35
+    curve_rate: float = 0.0
+    emote_kind: Optional[str] = None
+    extra: Optional[Dict[str, float]] = None
+
+
+def compute_depth_scale(y: float, min_y: float, max_y: float) -> float:
+    """Map vertical desktop position to a 3D perspective depth scale (0.76..1.10).
+
+    Higher on screen feels farther away; lower on screen feels closer to viewer.
+    """
+    span = max(1.0, max_y - min_y)
+    t = min(1.0, max(0.0, (y - min_y) / span))
+    return 0.76 + 0.34 * t
+
+
+def _update_3d_orientation(ctx: MotionContext, depth_threshold: float = 0.55) -> None:
+    """Select front/back sprite and left/right facing from current velocity."""
+    if ctx.dx > 0.25:
+        ctx.facing_right = True
+    elif ctx.dx < -0.25:
+        ctx.facing_right = False
+
+    # Hysteresis avoids flickering when walking nearly horizontally.
+    if ctx.dy < -depth_threshold:
+        ctx.view = "back"
+    elif ctx.dy > depth_threshold:
+        ctx.view = "front"
+
+
+def _advance_position_with_bounce(ctx: MotionContext) -> None:
+    """Advance (x, y) by (dx, dy), bouncing smoothly off screen boundaries."""
+    nx = ctx.x + ctx.dx
+    ny = ctx.y + ctx.dy
+    if nx < ctx.min_x or nx > ctx.max_x:
+        ctx.dx = -ctx.dx
+        nx = min(max(nx, ctx.min_x), ctx.max_x)
+    if ny < ctx.min_y or ny > ctx.max_y:
+        ctx.dy = -ctx.dy
+        ny = min(max(ny, ctx.min_y), ctx.max_y)
+    ctx.x = nx
+    ctx.y = ny
+    _update_3d_orientation(ctx)
+
+
+# ---------------------------------------------------------------------------
+# Separate Movement Animation Functions
+# ---------------------------------------------------------------------------
+
+
+def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Walking gesture: rhythmic footstep bounce, subtle waddle & front/back 3D view."""
+    _advance_position_with_bounce(ctx)
+    phase = ctx.tick * ctx.phase_speed
+    step_wave = abs(math.sin(phase))
+    waddle = math.sin(phase)
+
+    # Slight squash on foot plant, slight stretch at top of step.
+    squash = (0.5 - step_wave) * 0.08
+    pose = Pose(
+        view=ctx.view,
+        facing_right=ctx.facing_right,
+        offset_x=0.0,
+        offset_y=-step_wave * 7.5,
+        scale_x=1.0 + squash,
+        scale_y=1.0 - squash,
+        tilt_deg=waddle * 5.0,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.35,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+def animate_sprint(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Energetic sprint/dash gesture with bigger hops, faster frames & dust puffs."""
+    _advance_position_with_bounce(ctx)
+    phase = ctx.tick * ctx.phase_speed
+    step_wave = abs(math.sin(phase))
+    waddle = math.sin(phase)
+    squash = (0.5 - step_wave) * 0.13
+
+    # Periodic dust puff every 12 ticks behind the running Pokemon.
+    dust_cycle = (ctx.tick % 12) / 12.0
+    pose = Pose(
+        view=ctx.view,
+        facing_right=ctx.facing_right,
+        offset_x=0.0,
+        offset_y=-step_wave * 11.5,
+        scale_x=1.0 + squash,
+        scale_y=1.0 - squash,
+        tilt_deg=waddle * 7.5,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.8,
+        emote="dust",
+        emote_progress=dust_cycle,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+def animate_depth_walk(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """3D front-and-back walk: smoothly weaves away (back sprite, shrinking)
+    or toward the viewer (front sprite, growing) across 3D depth space."""
+    # Gentle sinusoidal S-curve laterally while travelling decisively in depth (Y).
+    if ctx.curve_rate != 0.0:
+        lateral = math.sin(ctx.tick * ctx.curve_rate) * 2.2
+        ctx.dx = lateral
+
+    _advance_position_with_bounce(ctx)
+    # Use lower threshold so depth direction immediately shows front vs back.
+    _update_3d_orientation(ctx, depth_threshold=0.2)
+
+    phase = ctx.tick * ctx.phase_speed
+    step_wave = abs(math.sin(phase))
+    waddle = math.sin(phase)
+    squash = (0.5 - step_wave) * 0.09
+
+    pose = Pose(
+        view=ctx.view,
+        facing_right=ctx.facing_right,
+        offset_x=0.0,
+        offset_y=-step_wave * 8.5,
+        scale_x=1.0 + squash,
+        scale_y=1.0 - squash,
+        tilt_deg=waddle * 4.5,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.4,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+# ---------------------------------------------------------------------------
+# Separate Playful Stationary / Hover Animation Functions
+# ---------------------------------------------------------------------------
+
+
+def animate_happy_hop(ctx: MotionContext) -> Tuple[Pose, bool]:
+    "sprint": animate_sprint,
+    "depth_walk": animate_depth_walk,
+    "happy_hop": animate_happy_hop,
+    "spin_dance": animate_spin_dance,
+    "look_around": animate_look_around,
+    "wiggle_play": animate_wiggle_play,
+    "cozy_nap": animate_cozy_nap,
+}
+
+MOVEMENT_BEHAVIORS = ("walk", "sprint", "depth_walk")
+PLAYFUL_BEHAVIORS = ("happy_hop", "spin_dance", "look_around", "wiggle_play", "cozy_nap")
+HOVER_REACTIONS = ("happy_hop", "spin_dance", "wiggle_play")
+
+# Per-Pokemon personality weights (every behavior stays possible for unpredictability!)
+PERSONALITY_WEIGHTS: Dict[str, Dict[str, float]] = {
+    "pikachu": {
+        "walk": 2.2, "sprint": 2.4, "depth_walk": 2.2,
+        "happy_hop": 2.2, "spin_dance": 1.6, "look_around": 1.2,
+        "wiggle_play": 1.8, "cozy_nap": 0.7,
+    },
+    "bulbasaur": {
+        "walk": 2.5, "sprint": 1.4, "depth_walk": 2.4,
+        "happy_hop": 1.6, "spin_dance": 1.2, "look_around": 1.8,
+        "wiggle_play": 1.4, "cozy_nap": 1.5,
+    },
+    "charmander": {
+        "walk": 2.2, "sprint": 2.2, "depth_walk": 2.4,
+        "happy_hop": 2.0, "spin_dance": 1.8, "look_around": 1.3,
+        "wiggle_play": 1.6, "cozy_nap": 0.9,
+    },
+    "jigglypuff": {
+        "walk": 2.0, "sprint": 1.3, "depth_walk": 2.0,
+        "happy_hop": 2.0, "spin_dance": 2.2, "look_around": 1.2,
+        "wiggle_play": 2.5, "cozy_nap": 1.8,
+    },
+    "psyduck": {
+        "walk": 2.2, "sprint": 1.2, "depth_walk": 2.2,
+        "happy_hop": 1.5, "spin_dance": 2.2, "look_around": 2.5,
+        "wiggle_play": 2.0, "cozy_nap": 1.4,
+    },
+    "snorlax": {
+        "walk": 2.0, "sprint": 0.7, "depth_walk": 2.0,
+        "happy_hop": 1.2, "spin_dance": 1.0, "look_around": 1.6,
+        "wiggle_play": 1.3, "cozy_nap": 3.0,
+    },
+}
+
+
+class BehaviorDirector:
+    """Schedules non-predictable randomized movements and playful animations."""
+
+    def __init__(self, pokemon_name: str, ctx: MotionContext):
+        self.pokemon_name = pokemon_name
+        self.ctx = ctx
+        self.weights = PERSONALITY_WEIGHTS.get(
+            pokemon_name, PERSONALITY_WEIGHTS["pikachu"]
+        )
+        self.last_behavior: Optional[str] = None
+        self.consecutive_category: int = 0
+        self.last_category: Optional[str] = None
+        self.hover_cooldown_ticks: int = 0
+        self.pick_next_behavior()
+
+    def _configure_behavior(self, behavior: str) -> None:
+        ctx = self.ctx
+        ctx.behavior = behavior
+        ctx.tick = 0
+        ctx.curve_rate = 0.0
+        ctx.emote_kind = None
+        ctx.extra = {}
+
+        if behavior == "walk":
+            speed = random.uniform(2.4, 4.4)
+            angle = random.uniform(0, math.tau)
+            ctx.dx = math.cos(angle) * speed
+            ctx.dy = math.sin(angle) * speed
+            ctx.total_ticks = random.randint(45, 110)
+            ctx.phase_speed = random.uniform(0.36, 0.48)
+            _update_3d_orientation(ctx)
+
+        elif behavior == "sprint":
+            speed = random.uniform(6.8, 9.6)
+            angle = random.uniform(0, math.tau)
+            ctx.dx = math.cos(angle) * speed
+            ctx.dy = math.sin(angle) * speed
+            ctx.total_ticks = random.randint(32, 72)
+            ctx.phase_speed = random.uniform(0.55, 0.72)
+            _update_3d_orientation(ctx)
+
+        elif behavior == "depth_walk":
+            # Deliberately walk away (upward -> back sprite) if lower on screen,
+            # or toward viewer (downward -> front sprite) if higher, with randomness.
+            mid_y = (ctx.min_y + ctx.max_y) / 2.0
+            if ctx.y > mid_y:
+                going_away = random.random() < 0.78
+            else:
+                going_away = random.random() < 0.22
+            speed_y = random.uniform(2.8, 5.2)
+            ctx.dy = -speed_y if going_away else speed_y
+            ctx.dx = random.uniform(-1.8, 1.8)
+            ctx.curve_rate = random.choice((0.0, 0.11, -0.11, 0.16))
+            ctx.total_ticks = random.randint(50, 105)
+            ctx.phase_speed = random.uniform(0.38, 0.50)
+            _update_3d_orientation(ctx, depth_threshold=0.2)
+
+        elif behavior == "happy_hop":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            hops = random.choice((2, 3, 4))
+            ctx.extra["hops"] = float(hops)
+            ctx.total_ticks = hops * random.randint(12, 16)
+            ctx.emote_kind = random.choice(("heart", "sparkle"))
+
+        elif behavior == "spin_dance":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            spins = random.choice((1, 2))
+            ctx.total_ticks = spins * 24
+            ctx.emote_kind = random.choice(("sparkle", "note"))
+
+        elif behavior == "look_around":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            ctx.total_ticks = random.randint(44, 72)
+
+        elif behavior == "wiggle_play":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            ctx.total_ticks = random.randint(36, 58)
+            ctx.emote_kind = random.choice(("note", "heart", "sparkle"))
+
+        elif behavior == "cozy_nap":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            ctx.total_ticks = random.randint(60, 110)
+
+        self.last_behavior = behavior
+        category = "move" if behavior in MOVEMENT_BEHAVIORS else "play"
+        if category == self.last_category:
+            self.consecutive_category += 1
+        else:
+            self.last_category = category
+            self.consecutive_category = 1
+
+    def pick_next_behavior(self) -> None:
+        # Keep transitions unpredictable: disallow repeating the exact same behavior,
+        # and avoid more than 2 consecutive moves or 2 consecutive stationary plays.
+        if self.consecutive_category >= 2:
+            pool = (
+                PLAYFUL_BEHAVIORS
+                if self.last_category == "move"
+                else MOVEMENT_BEHAVIORS
+            )
+        else:
+            pool = MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS
+
+        candidates = [b for b in pool if b != self.last_behavior]
+        weights = [self.weights.get(b, 1.0) for b in candidates]
+        chosen = random.choices(candidates, weights=weights, k=1)[0]
+        self._configure_behavior(chosen)
+
+    def trigger_hover_play(self) -> bool:
+        """Immediately trigger a playful hover reaction (respecting cooldown)."""
+        if self.hover_cooldown_ticks > 0:
+            return False
+        if self.ctx.behavior in HOVER_REACTIONS:
+            return False
+        candidates = [b for b in HOVER_REACTIONS if b != self.last_behavior]
+        chosen = random.choice(candidates or list(HOVER_REACTIONS))
+        self._configure_behavior(chosen)
+        self.hover_cooldown_ticks = 75  # ~3.75s cooldown before re-triggering
+        return True
+
+    def step(self) -> Pose:
+        if self.hover_cooldown_ticks > 0:
+            self.hover_cooldown_ticks -= 1
+        handler = ANIMATION_HANDLERS.get(self.ctx.behavior, animate_walk)
+        pose, finished = handler(self.ctx)
+        if finished:
+            self.pick_next_behavior()
+        return pose
+
+
+# ---------------------------------------------------------------------------
+# Crisp Pixel-Art Emote Drawing (Zero Font/Cairo Dependencies)
+# ---------------------------------------------------------------------------
+
+
+def draw_pixel_emote(
+    canvas: Image.Image,
+    emote: Optional[str],
+```
+
+---
+
+## Usage
+
+### Launch as Non-Intrusive Overlays (Default)
+
+```bash
+spawn-pikachu
+spawn-bulbasaur
+spawn-charmander
+spawn-jigglypuff
+spawn-psyduck
+spawn-snorlax
+
+# Launch all 6 Pokemon at once
+spawn-all
+```
+
+### Stop Running Pets
+
+```bash
+# Stop all running pets
+stop-pokemon
+# or
+stop-all
+
+# Stop a specific Pokemon
+stop-pokemon psyduck
+# or
+spawn-psyduck --stop
+```
+
+### Interactive Mode
+
+Pass `--interactive` to enable direct mouse interaction (still borderless and transparent):
+
+```bash
+spawn-psyduck --interactive
+spawn-all --interactive
+```
+
+| Mode / Action | Behavior |
+| :--- | :--- |
+| **Default (Overlay)** | Floating sprite only, always on top, hidden from Dock/taskbar/switcher, never steals focus, reacts to cursor hover, clicks & scrolls pass straight through |
+| **`stop-pokemon [name]`** | Cleanly stops all pets (or one named pet) |
+| **`--interactive` → Drag** | Left-click and drag the sprite anywhere on your desktop |
+| **`--interactive` → Hover** | Pause roaming, play a hover animation, and show a floating red `×` close badge |
+| **`--interactive` → Double-click** | Withdraw the Pokemon into its Poke Ball / release it again |
+| **`--interactive` → Click `×` / Right-click** | Fade out and close that pet |
+
+---
+
+## Debugging Installation & Runtime Issues
+
+### General Diagnostics (Linux & macOS)
+
+1. **Trace the installer line-by-line** to see the exact command that failed:
+   ```bash
+   bash -x ./install.sh
+   ```
+2. **Run a pet in foreground debug mode** so errors print directly in your terminal instead of a background log:
+   ```bash
+   spawn-psyduck --debug
+   ```
+3. **Inspect background logs and PID files**:
+   ```bash
+   ls -la ~/.local/state/poke-deskbuddy/
+   cat ~/.local/state/poke-deskbuddy/*.log
+   ```
+4. **`spawn-psyduck: command not found` after installing**:
+   - Reload your shell config (`source ~/.bashrc` on Linux or `source ~/.zshrc` on macOS) or open a new terminal.
+   - Verify symlinks and `PATH`:
+     ```bash
+     ls -la ~/.local/bin/spawn-*
+     echo "$PATH" | tr ':' '\n' | grep '\.local/bin'
+     ```
+5. **Installer says `Run as your normal desktop user, not with sudo/root`**:
+   - Run `./install.sh` without `sudo`. Installing as root puts symlinks and shell config into `/root` instead of your desktop user's `$HOME`.
+6. **Sprite download fails (`curl: (6) Could not resolve host` or timeout)**:
+   - All 6 front + 6 back sprites and `poke-ball.png` are included in `assets/`; `curl` is only called if a sprite file is missing or empty.
+   - Check internet/proxy settings, or manually place the missing `<name>.gif` / `<name>_back.gif` into `assets/` and re-run `./install.sh`.
+
+---
+
+### Linux Troubleshooting
+
+- **Installer fails with `Python runtime check failed ... (requires GTK3/PyGObject, GdkPixbuf, and Pillow)`**:
+  - Verify the system Python modules directly:
+    ```bash
+    /usr/bin/python3 -c "import gi; gi.require_version('Gtk','3.0'); gi.require_version('GdkPixbuf','2.0'); from gi.repository import Gtk, Gdk, GdkPixbuf; from PIL import Image; print('OK')"
+    ```
+  - If you use `pyenv`, `conda`, or `uv`, your default `python3` won't have distro `gi` bindings. Explicitly pass the system Python:
+    ```bash
+    ./install.sh --python /usr/bin/python3
+    ```
+  - On Ubuntu/Debian, reinstall the system packages if broken:
+    ```bash
+    sudo apt-get update
+    sudo apt-get install --reinstall -y python3-gi gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 python3-pil x11-xserver-utils
+    ```
+- **Pet launches in background (`Launch requested`), but nothing appears on screen**:
+  - Run `spawn-psyduck --debug` and check `~/.local/state/poke-deskbuddy/psyduck.log` for any Python traceback.
+  - Check that your display variables are set:
+    ```bash
+    echo "DISPLAY=$DISPLAY WAYLAND_DISPLAY=$WAYLAND_DISPLAY XDG_SESSION_TYPE=$XDG_SESSION_TYPE"
+    ```
+- **Pets stay stuck in the center of the screen, go behind windows, or block clicks (Ubuntu GNOME / Wayland)**:
+  - Native Wayland ignores `window.move()`, `keep_above`, and X11 `XFixes` click-through. `launch.sh` automatically forces `GDK_BACKEND=x11` (XWayland) whenever `DISPLAY` is set.
+  - Confirm the pet is running on XWayland with 32-bit RGBA transparency and click-through enabled:
+    ```bash
+    xwininfo -name "Poke-DeskBuddy - Psyduck" | grep -E "Window id|Depth|Absolute"
+    xprop -name "Poke-DeskBuddy - Psyduck" _NET_WM_STATE WM_HINTS
+    ```
+  - Expected: `Depth: 32`, `_NET_WM_STATE_ABOVE`, `_NET_WM_STATE_SKIP_TASKBAR`, and `Client accepts input or input focus: False`.
+?? tests/test_check_assets.py
+?? tests/test_check_assets_json.py
+?? tests/test_list_pets.py
+?? tests/test_list_pets_count.py
+?? tests/test_list_pets_json.py
+?? tests/test_pet_config_loading.py
+?? tests/test_pet_config_saving.py
+?? tests/test_pet_config_validation.py
+/home/dum-e/.pyenv/shims/python
+/home/dum-e/.pyenv/shims/python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+usage: oc-cloud [-h] [--check] [--mini] [-c | -s SESSION_ID] [prompt]
+
+positional arguments:
+  prompt                One quoted prompt for headless execution, or an
+                        initial prompt with --mini
+
+options:
+  -h, --help            show this help message and exit
+  --check               Check effective models and permissions without
+                        inference
+  --mini                Use Mini instead of the full-screen interface
+  -c, --continue        Continue the last session
+  -s SESSION_ID, --session SESSION_ID
+                        Open a specific session
+usage: hybrid_agent_toolkit verify [-h] [--root ROOT] --before BEFORE
+                                   [--after AFTER] --scope SCOPE
+                                   [--ignore IGNORE] [--expect-modified PATH]
+                                   [--expect-changed PATH] [--timeout TIMEOUT]
+                                   [--min-tests MIN_TESTS]
+                                   ...
+
+positional arguments:
+  cmd                   Validation command and arguments after --
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT           Scanned root and validation working directory
+  --before BEFORE       Path to the before-task snapshot JSON
+  --after AFTER         Save the final, post-validation snapshot JSON to this
+                        path
+  --scope SCOPE         Comma-separated allowlist globs
+  --ignore IGNORE       Reuse the baseline's ignore globs
+  --expect-modified PATH
+                        Require this exact existing path to be modified
+                        (repeatable)
+  --expect-changed PATH
+                        Require this exact path to be added, modified, or
+                        deleted (repeatable)
+  --timeout TIMEOUT     Validation timeout (default: 60 seconds)
+  --min-tests MIN_TESTS
+                        Require at least this many unittest tests
+> build · gpt-6.2-sol
+[0m$ [0m/usr/bin/python3 -B -c 'import sys; from PIL import Image; print(sys.version, Image.__version__)'; git check-ignore tests/_staged_dr06/test_dr06_paths.py README.md __pycache__/main.cpython-313.pyc .venv; hybrid_agent_toolkit snapshot --help; git status --short -- tests README.md main.py pet_config.py
+3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] 12.1.1
+__pycache__/main.cpython-313.pyc
+usage: hybrid_agent_toolkit snapshot [-h] [--ignore IGNORE] root
+
+positional arguments:
+  root             Root directory to snapshot
+
+options:
+  -h, --help       show this help message and exit
+  --ignore IGNORE  Comma-separated ignore globs
+ M main.py
+?? pet_config.py
+?? tests/
+> build · gpt-6.2-sol
+[0m$ [0mmkdir -p .hat-evidence && mktemp -d .hat-evidence/task.XXXXXX
+.hat-evidence/task.xr1wrp
+> build · gpt-6.2-sol
+[0m$ [0mhybrid_agent_toolkit snapshot . --ignore '.hat-evidence,.venv,*.pyc,*.egg-info' > .hat-evidence/task.xr1wrp/before.json && hybrid_agent_toolkit run --timeout 60 -- env PATH=/usr/bin:/bin /usr/bin/python3 -B -m unittest discover -s tests -v > .hat-evidence/task.xr1wrp/baseline-tests.json; rc=$?; /usr/bin/python3 -B -c 'import json; d=json.load(open(".hat-evidence/task.xr1wrp/baseline-tests.json")); print({k:v for k,v in d.items() if k not in ("stdout","stderr")}); print(d.get("stderr", "")[-350:])'; exit "$rc"
+{'schema-version': '1.0', 'argv': ['env', 'PATH=/usr/bin:/bin', '/usr/bin/python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'], 'cwd': None, 'timeout': 60.0, 'returncode': 0, 'error': None, 'duration_seconds': 2.0311936140005855, 'timed_out': False, 'termination_returncode': None, 'test_count': 55}
+etConfigValidationTests.test_reports_integer_conversion_overflow_as_value_error) ... ok
+test_valid_values_normalize_without_mutating_input (test_pet_config_validation.PetConfigValidationTests.test_valid_values_normalize_without_mutating_input) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 1.966s
+
+OK
+> build · gpt-6.2-sol
+[0m$ [0moc-cloud 'DR-06 Desktop-PokemonPet: implement acceptance tests and docs ONLY. Work in the current repository without touching existing changes. Create exactly these six test files under tests/_staged_dr06/ (no __init__.py, no shared helper file): test_dr06_paths.py, test_dr06_primitives.py, test_dr06_director.py, test_dr06_linux.py, test_dr06_mac.py, test_dr06_cli.py; and add only a short Persistent pet configuration section inside Usage in README.md. Do not edit production, dependencies, any other file, git/config, or run desktop or touch real state. Only inspect pet_config.py, pertinent main.py/mac_overlay.py backend/CLI sections, pet_animations.py behavior/animation sections and target README. I will independently verify. If you test, use /usr/bin/python3 -B (has Pillow), expected red staged baseline, no pyc or other generated repo files. Old 55 tests are fixed. Test files must work byte-for-byte when moved directly under tests/, so no package-relative/test cross imports. Stdlib unittest only (Pillow is baseline); no skips or wall sleeps. Do not import missing APIs by name at module import: invoke attributes in tests. No real GTK/AppKit/X11 imports or connections: use module stubs. Use isolated deterministic RNG and only temporary fixture I/O. Implement the following exact test method counts and contracts (subTests allowed):
+1. Paths (4): pet_config.default_config_path() returns str via os.path. Under patched temporary HOME, sys.platform and XDG_CONFIG_HOME, separate absolute XDG Linux (assert no I/O creation), unset/empty XDG fallback ~/.config (two subtests), relative XDG ignored Linux, mac ignores XDG and uses ~/Library/Application Support. Append poke-deskbuddy/config.json. Keep README Python 3.9 support.
+2. Primitives (5): pet_animations.advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed) -> (index, elapsed), frames nonempty with positive ms. Methods: mixed-duration default exact legacy equivalence; slow/fast with wrap and pose frame_speed factor (independent expected math); zero pose speed freezes and huge finite max float completes with valid index and finite bounded elapsed (separate subTest if helpful, subprocess with timeout, sys.executable -B cwd repo computed robustly from production module file, no default /tmp dependence; multiply factors to cover overflow risk); default movement vs scaled using _advance_position_with_bounce, assert interior and reflected/clamped boundaries, signed dx/dy remain base except reflection; depth_walk with prepared ctx/tick/curve proves curved dx and dy are scaled in actual movement. No invalid frames tests.
+3. Director (6): BehaviorDirector(pokemon_name, ctx, *, config=None) optional full validated dict implicit default. Separate methods: implicit vs explicit defaults identical seeded behavior sequence; movement_speed=2.0 stored in ctx.extra for each configured behavior and actual walk step scales deltas with base velocities; roaming_enabled=False prevents all three movement choices including when 2 consecutive stationary plays occurred, but varied stationaries and hover still work (deterministic); reduced_motion=True even with roaming and interaction true yields still front Pose (no emote, rotation, offsets or GIF advance, frame_speed=0), fixed position and no scheduling/reactions; interaction_enabled=False blocks trigger without mutating behavior/state; allowed defaults trigger actual hover reaction. Private setup methods fine, use isolated random.Random via patch, not probabilistic tests.
+4. Linux (3): real main.run_pet_window(pokemon_name, interactive=False, *, config=None) with gi & gi.repository stubs via patch.dict(sys.modules), Gdk.Display.get_default=None, window.get_window returns None, mock main.get_xrandr_desktop_size bounded, patch signal.signal, stub main.load_pil_frames/composite_pose_image/pil_to_pixbuf. Stub x11_overlay module and PointerTracker so no X11 connection. GLib.timeout_add queues callbacks and Gtk.main drains release/fades bounded, skips 120 ms hint retries, executes at least 3 active 50-ms ticks. Stable mock BehaviorDirector pose frame_speed=1.0; wrap/spy shared advance_sprite_frames for actual call args, fallback baseline stub if absent so legacy omitted-config loop still runs, do not depend on module binding style. Separate methods: omitted keeps click-through intent (get_window called, no native handle, no direct input, focus off), passive hover polls and triggers, director gets default semantics (supplied default or optional default as allowed), GIF timing 50ms/default 1.0; nondefault animation_speed forwarded to timing and full config including movement/reduced to director, active verified; disabled interaction overrides interactive=True, no buttons/direct handlers and no passive polls, active verified. Leave process env restored and display bypassed.
+5. Mac (3): real mac_overlay.run_mac_pet_window(existing args, *, config=None). Fake modules AppKit/Foundation/objc via patch.dict; real Python fake NSView and NSObject bases with alloc/init/setNeedsDisplay_ and needed methods, fake relevant constants, NSScreen.mainScreen=None; patch _pil_to_nsimage and signal.signal; pass fake assets/render callbacks; capture controller through Foundation.NSTimer and app.run drives ~26 real onTick_ calls through startup into >=3 active ticks. Patch actual director/shared helper use (mac_overlay module-level bindings as appropriate or dynamic imports), stable front pose frame_speed=1.0. Separate methods: omitted keeps click-through panel/passive hover/default timing/settings; nondefault animation_speed/config reach timing/director while active; disabled interaction overrides interactive=True, no passive mouse polling or tracking and panel ignores mouse, active. No actual macOS modules.
+6. CLI (7): real main.main() -> int (attribute at call time); real JSON paths+loader; patch main.run_pet_window, main.register_pid_file, subprocess.Popen and sys.modules fake mac_overlay every test; stub check_assets for deterministic output and stop_running_pets to never stop. Use patched HOME/XDG and temp cwd where needed (restore), no actual state. Separate methods: missing Linux default from XDG gives fresh defaults and no config dirs/writes (also missing explicit optional); valid relative --config from foreign cwd passes exact normalized five settings incl float types to Linux and legacy interactive kwarg; simulated darwin real dispatch passes config to stub mac backend; malformed JSON and schema invalid (subtests) single return 1 diagnostic names path and no PID/spawn/backend; valid --all preflights via real launch_all and real loader with mocked Popen, forwards normalized absolute config path to all child commands (split or equals), preserves --interactive and no parent registration; malformed --all returns 1 before Popen, retains bytes; headless --list-pets with no switches/--json/--count, --check-assets no switches/--json, and --stop ignore even explicit malformed --config, legacy output/status, no registration or writes. Check no unanticipated Popen/registration/backend/state side effect; stdout/stderr via redirects. Do not require exact diagnostic phrasing.
+README short section: exact Linux/mac file defaults (absolute nonempty XDG else ~/.config; mac ignores it), valid full five-key JSON sample defaults animation_speed 1.0, movement_speed 1.0, roaming_enabled true, reduced_motion false, interaction_enabled true; --config PATH recommend absolute for installed alias because it changes dirs; direct main.py relative accepted; --all forwards; no config file creation/writes on launch, missing means defaults, invalid existing fails before launch/no silent repairs; headless ignore. Explain animation_speed scales GIF only not timer nor movement; movement_speed autonomous travel; roaming_enabled false leaves in-place animation/manual drag if interactive; reduced_motion static pet without roaming or reactions, transition fades/manual controls remain; interaction_enabled false overrides --interactive and disables hover; defaults unchanged. Preserve Python 3.9 support. No production edits whatsoever. Return concise summary.' > .hat-evidence/task.xr1wrp/cloud.stdout 2> .hat-evidence/task.xr1wrp/cloud.stderr; rc=$?; printf '%s\n' "$rc" > .hat-evidence/task.xr1wrp/cloud.exit; tail -c 4500 .hat-evidence/task.xr1wrp/cloud.stdout; tail -c 4500 .hat-evidence/task.xr1wrp/cloud.stderr; exit "$rc"
+usage: oc-cloud [-h] [--check] [--mini] [-c | -s SESSION_ID] [prompt]
+oc-cloud: error: OPENCODE_CONFIG_CONTENT is already set; refusing to replace an existing inline configuration
+> build · gpt-6.2-sol
+[0m% [0mPatch 3 files 
+> build · gpt-6.2-sol
+[0m% [0mPatch 2 files 
+> build · gpt-6.2-sol
+[0m% [0mPatch 3 files 
+> build · gpt-6.2-sol
+[0m$ [0m/usr/bin/python3 -B - <<'PY'
+import ast
+from pathlib import Path
+for p in sorted(Path('tests/_staged_dr06').glob('*.py')):
+    tree = ast.parse(p.read_text(), feature_version=(3,9))
+    print(p, sum(isinstance(node, ast.FunctionDef) and node.name.startswith('test_') for node in ast.walk(tree)))
+PY
+ git diff --check -- README.md; git status --short -- README.md main.py pet_config.py tests
+tests/_staged_dr06/test_dr06_cli.py 7
+tests/_staged_dr06/test_dr06_director.py 6
+tests/_staged_dr06/test_dr06_linux.py 3
+tests/_staged_dr06/test_dr06_mac.py 3
+tests/_staged_dr06/test_dr06_paths.py 4
+tests/_staged_dr06/test_dr06_primitives.py 5
+ M README.md
+ M main.py
+?? pet_config.py
+?? tests/
+[0m$ [0mhybrid_agent_toolkit run --timeout 60 -- env PYTHONPYCACHEPREFIX="$PWD/.hat-evidence/task.xr1wrp/pycache" /usr/bin/python3 -m compileall -q tests/_staged_dr06 > .hat-evidence/task.xr1wrp/syntax.json; rc=$?; cat .hat-evidence/task.xr1wrp/syntax.json; exit "$rc"
+{"schema-version": "1.0", "argv": ["env", "PYTHONPYCACHEPREFIX=/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.xr1wrp/pycache", "/usr/bin/python3", "-m", "compileall", "-q", "tests/_staged_dr06"], "cwd": null, "timeout": 60.0, "returncode": 0, "stdout": "", "stderr": "", "error": null, "duration_seconds": 0.13095604400041339, "timed_out": false, "termination_returncode": null, "test_count": null}
+[0m$ [0mhybrid_agent_toolkit run --timeout 60 -- env PATH=/usr/bin:/bin /usr/bin/python3 -B -m unittest discover -s tests/_staged_dr06 -v > .hat-evidence/task.xr1wrp/staged-red.json; rc=$?; /usr/bin/python3 -B -c 'import json; d=json.load(open(".hat-evidence/task.xr1wrp/staged-red.json")); print({k:v for k,v in d.items() if k not in ("stdout","stderr")}); print(d["stderr"])'; exit "$rc"
+{'schema-version': '1.0', 'argv': ['env', 'PATH=/usr/bin:/bin', '/usr/bin/python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests/_staged_dr06', '-v'], 'cwd': None, 'timeout': 60.0, 'returncode': 1, 'error': None, 'duration_seconds': 0.16702769599942258, 'timed_out': False, 'termination_returncode': None, 'test_count': 28}
+test_all_forwards_absolute_config_and_interactive_to_each_child (test_dr06_cli.ConfigCommandTests.test_all_forwards_absolute_config_and_interactive_to_each_child) ... ERROR
+test_darwin_dispatch_passes_settings_to_the_mac_backend (test_dr06_cli.ConfigCommandTests.test_darwin_dispatch_passes_settings_to_the_mac_backend) ... ERROR
+test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) ... 
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets',)) ... ERROR
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets', '--json')) ... ERROR
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets', '--count')) ... ERROR
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--check-assets',)) ... ERROR
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--check-assets', '--json')) ... ERROR
+  test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--stop', 'psyduck')) ... ERROR
+test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) ... FAIL
+test_invalid_json_or_schema_fails_before_single_launch (test_dr06_cli.ConfigCommandTests.test_invalid_json_or_schema_fails_before_single_launch) ... 
+  test_invalid_json_or_schema_fails_before_single_launch (test_dr06_cli.ConfigCommandTests.test_invalid_json_or_schema_fails_before_single_launch) (file='bad-json.json') ... ERROR
+  test_invalid_json_or_schema_fails_before_single_launch (test_dr06_cli.ConfigCommandTests.test_invalid_json_or_schema_fails_before_single_launch) (file='bad-schema.json') ... ERROR
+test_malformed_all_config_prevents_spawn_and_is_not_repaired (test_dr06_cli.ConfigCommandTests.test_malformed_all_config_prevents_spawn_and_is_not_repaired) ... ERROR
+test_missing_linux_config_uses_fresh_defaults_without_creating_directories (test_dr06_cli.ConfigCommandTests.test_missing_linux_config_uses_fresh_defaults_without_creating_directories) ... ERROR
+test_relative_explicit_config_reaches_linux_from_foreign_working_directory (test_dr06_cli.ConfigCommandTests.test_relative_explicit_config_reaches_linux_from_foreign_working_directory) ... ERROR
+test_default_interaction_triggers_hover_when_allowed (test_dr06_director.BehaviorDirectorConfigTests.test_default_interaction_triggers_hover_when_allowed) ... ok
+test_implicit_and_explicit_defaults_have_identical_sequences (test_dr06_director.BehaviorDirectorConfigTests.test_implicit_and_explicit_defaults_have_identical_sequences) ... ERROR
+test_interaction_off_rejects_hover_without_mutation (test_dr06_director.BehaviorDirectorConfigTests.test_interaction_off_rejects_hover_without_mutation) ... ERROR
+test_movement_setting_survives_each_behavior_configuration_and_scales_walk (test_dr06_director.BehaviorDirectorConfigTests.test_movement_setting_survives_each_behavior_configuration_and_scales_walk) ... ERROR
+test_reduced_motion_is_static_without_scheduling_or_hover (test_dr06_director.BehaviorDirectorConfigTests.test_reduced_motion_is_static_without_scheduling_or_hover) ... ERROR
+test_roaming_off_allows_varied_stationary_behaviors_and_hover (test_dr06_director.BehaviorDirectorConfigTests.test_roaming_off_allows_varied_stationary_behaviors_and_hover) ... ERROR
+test_custom_settings_reach_director_and_shared_timing (test_dr06_linux.LinuxConfigTests.test_custom_settings_reach_director_and_shared_timing) ... ERROR
+test_default_overlay_passes_through_and_polls_with_legacy_timing (test_dr06_linux.LinuxConfigTests.test_default_overlay_passes_through_and_polls_with_legacy_timing) ... FAIL
+test_disabled_interaction_overrides_interactive_without_polling (test_dr06_linux.LinuxConfigTests.test_disabled_interaction_overrides_interactive_without_polling) ... ERROR
+test_custom_settings_reach_director_and_shared_timing (test_dr06_mac.MacConfigTests.test_custom_settings_reach_director_and_shared_timing) ... ERROR
+test_default_overlay_ignores_clicks_but_polls_with_legacy_timing (test_dr06_mac.MacConfigTests.test_default_overlay_ignores_clicks_but_polls_with_legacy_timing) ... FAIL
+test_disabled_interaction_overrides_interactive_without_polling_or_tracking (test_dr06_mac.MacConfigTests.test_disabled_interaction_overrides_interactive_without_polling_or_tracking) ... ERROR
+test_linux_falls_back_for_unset_or_empty_xdg (test_dr06_paths.ConfigPathTests.test_linux_falls_back_for_unset_or_empty_xdg) ... 
+  test_linux_falls_back_for_unset_or_empty_xdg (test_dr06_paths.ConfigPathTests.test_linux_falls_back_for_unset_or_empty_xdg) (xdg=None) ... ERROR
+  test_linux_falls_back_for_unset_or_empty_xdg (test_dr06_paths.ConfigPathTests.test_linux_falls_back_for_unset_or_empty_xdg) (xdg='') ... ERROR
+test_linux_ignores_relative_xdg (test_dr06_paths.ConfigPathTests.test_linux_ignores_relative_xdg) ... ERROR
+test_linux_uses_absolute_xdg_without_creating_anything (test_dr06_paths.ConfigPathTests.test_linux_uses_absolute_xdg_without_creating_anything) ... ERROR
+test_macos_ignores_absolute_xdg (test_dr06_paths.ConfigPathTests.test_macos_ignores_absolute_xdg) ... ERROR
+test_default_timing_matches_legacy_over_uneven_frames (test_dr06_primitives.AnimationPrimitivesTests.test_default_timing_matches_legacy_over_uneven_frames) ... ERROR
+test_depth_walk_scales_the_dynamic_curve (test_dr06_primitives.AnimationPrimitivesTests.test_depth_walk_scales_the_dynamic_curve) ... FAIL
+test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) ... 
+  test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled interior') ... FAIL
+  test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled boundary') ... FAIL
+  test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled exact edge') ... FAIL
+test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) ... 
+  test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) (animation_speed=0.25) ... ERROR
+  test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) (animation_speed=3.25) ... ERROR
+test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) ... 
+  test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) (case='frozen') ... ERROR
+  test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) (case='max finite float') ... FAIL
+
+======================================================================
+ERROR: test_all_forwards_absolute_config_and_interactive_to_each_child (test_dr06_cli.ConfigCommandTests.test_all_forwards_absolute_config_and_interactive_to_each_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 145, in test_all_forwards_absolute_config_and_interactive_to_each_child
+    status, _, stderr = self.invoke("--all", "--interactive", "--config", relative_path)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_darwin_dispatch_passes_settings_to_the_mac_backend (test_dr06_cli.ConfigCommandTests.test_darwin_dispatch_passes_settings_to_the_mac_backend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 118, in test_darwin_dispatch_passes_settings_to_the_mac_backend
+    status, _, stderr = self.invoke("snorlax", "--config", str(path), platform="darwin")
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets', '--json'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--list-pets', '--count'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--check-assets',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--check-assets', '--json'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config) (args=('--stop', 'psyduck'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 196, in test_headless_commands_ignore_explicit_malformed_config
+    status, stdout, stderr = self.invoke(*args, "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_invalid_json_or_schema_fails_before_single_launch (test_dr06_cli.ConfigCommandTests.test_invalid_json_or_schema_fails_before_single_launch) (file='bad-json.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 133, in test_invalid_json_or_schema_fails_before_single_launch
+    status, stdout, stderr = self.invoke("pikachu", "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_invalid_json_or_schema_fails_before_single_launch (test_dr06_cli.ConfigCommandTests.test_invalid_json_or_schema_fails_before_single_launch) (file='bad-schema.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 133, in test_invalid_json_or_schema_fails_before_single_launch
+    status, stdout, stderr = self.invoke("pikachu", "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_malformed_all_config_prevents_spawn_and_is_not_repaired (test_dr06_cli.ConfigCommandTests.test_malformed_all_config_prevents_spawn_and_is_not_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 174, in test_malformed_all_config_prevents_spawn_and_is_not_repaired
+    status, stdout, stderr = self.invoke("--all", "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_missing_linux_config_uses_fresh_defaults_without_creating_directories (test_dr06_cli.ConfigCommandTests.test_missing_linux_config_uses_fresh_defaults_without_creating_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 91, in test_missing_linux_config_uses_fresh_defaults_without_creating_directories
+    status, _, stderr = self.invoke("pikachu", *args)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_relative_explicit_config_reaches_linux_from_foreign_working_directory (test_dr06_cli.ConfigCommandTests.test_relative_explicit_config_reaches_linux_from_foreign_working_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 105, in test_relative_explicit_config_reaches_linux_from_foreign_working_directory
+    status, _, stderr = self.invoke("psyduck", "--interactive", "--config", path.name)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 66, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_implicit_and_explicit_defaults_have_identical_sequences (test_dr06_director.BehaviorDirectorConfigTests.test_implicit_and_explicit_defaults_have_identical_sequences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 30, in test_implicit_and_explicit_defaults_have_identical_sequences
+    self.assertEqual(sequence(), sequence(config=pet_config.default_config()))
+                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 23, in sequence
+    director = animations.BehaviorDirector("pikachu", ctx, **kwargs)
+TypeError: BehaviorDirector.__init__() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_interaction_off_rejects_hover_without_mutation (test_dr06_director.BehaviorDirectorConfigTests.test_interaction_off_rejects_hover_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 93, in test_interaction_off_rejects_hover_without_mutation
+    director = animations.BehaviorDirector(
+        "pikachu", ctx, config=self.settings(interaction_enabled=False)
+    )
+TypeError: BehaviorDirector.__init__() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_movement_setting_survives_each_behavior_configuration_and_scales_walk (test_dr06_director.BehaviorDirectorConfigTests.test_movement_setting_survives_each_behavior_configuration_and_scales_walk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 35, in test_movement_setting_survives_each_behavior_configuration_and_scales_walk
+    director = animations.BehaviorDirector(
+        "pikachu", ctx, config=self.settings(movement_speed=2.0)
+    )
+TypeError: BehaviorDirector.__init__() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_reduced_motion_is_static_without_scheduling_or_hover (test_dr06_director.BehaviorDirectorConfigTests.test_reduced_motion_is_static_without_scheduling_or_hover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 73, in test_reduced_motion_is_static_without_scheduling_or_hover
+    director = animations.BehaviorDirector(
+        "pikachu", ctx, config=self.settings(
+            reduced_motion=True, roaming_enabled=True, interaction_enabled=True
+        ),
+    )
+TypeError: BehaviorDirector.__init__() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_roaming_off_allows_varied_stationary_behaviors_and_hover (test_dr06_director.BehaviorDirectorConfigTests.test_roaming_off_allows_varied_stationary_behaviors_and_hover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_director.py", line 54, in test_roaming_off_allows_varied_stationary_behaviors_and_hover
+    director = animations.BehaviorDirector(
+        "pikachu", ctx, config=self.settings(roaming_enabled=False)
+    )
+TypeError: BehaviorDirector.__init__() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_custom_settings_reach_director_and_shared_timing (test_dr06_linux.LinuxConfigTests.test_custom_settings_reach_director_and_shared_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 126, in test_custom_settings_reach_director_and_shared_timing
+    _, _, _, factory, timing = self.run_window(config=settings)
+                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 86, in run_window
+    main.run_pet_window("pikachu", **kwargs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_pet_window() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_disabled_interaction_overrides_interactive_without_polling (test_dr06_linux.LinuxConfigTests.test_disabled_interaction_overrides_interactive_without_polling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 132, in test_disabled_interaction_overrides_interactive_without_polling
+    gtk, window, tracker, factory, _ = self.run_window(interactive=True, config=settings)
+                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 86, in run_window
+    main.run_pet_window("pikachu", **kwargs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_pet_window() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_custom_settings_reach_director_and_shared_timing (test_dr06_mac.MacConfigTests.test_custom_settings_reach_director_and_shared_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 121, in test_custom_settings_reach_director_and_shared_timing
+    _, _, factory, timing = self.run_window(config=settings)
+                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 85, in run_window
+    mac_overlay.run_mac_pet_window(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "pikachu", assets_dir="unused-assets",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        **{"interactive": False, **settings},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: run_mac_pet_window() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_disabled_interaction_overrides_interactive_without_polling_or_tracking (test_dr06_mac.MacConfigTests.test_disabled_interaction_overrides_interactive_without_polling_or_tracking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 127, in test_disabled_interaction_overrides_interactive_without_polling_or_tracking
+    appkit, panel, factory, _ = self.run_window(interactive=True, config=settings)
+                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 85, in run_window
+    mac_overlay.run_mac_pet_window(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "pikachu", assets_dir="unused-assets",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        **{"interactive": False, **settings},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: run_mac_pet_window() got an unexpected keyword argument 'config'
+
+======================================================================
+ERROR: test_linux_falls_back_for_unset_or_empty_xdg (test_dr06_paths.ConfigPathTests.test_linux_falls_back_for_unset_or_empty_xdg) (xdg=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 41, in test_linux_falls_back_for_unset_or_empty_xdg
+    self.assert_path("linux", self.home / ".config")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 24, in assert_path
+    result = pet_config.default_config_path()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_config' has no attribute 'default_config_path'. Did you mean: 'default_config'?
+
+======================================================================
+ERROR: test_linux_falls_back_for_unset_or_empty_xdg (test_dr06_paths.ConfigPathTests.test_linux_falls_back_for_unset_or_empty_xdg) (xdg='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 41, in test_linux_falls_back_for_unset_or_empty_xdg
+    self.assert_path("linux", self.home / ".config")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 24, in assert_path
+    result = pet_config.default_config_path()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_config' has no attribute 'default_config_path'. Did you mean: 'default_config'?
+
+======================================================================
+ERROR: test_linux_ignores_relative_xdg (test_dr06_paths.ConfigPathTests.test_linux_ignores_relative_xdg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 45, in test_linux_ignores_relative_xdg
+    self.assert_path("linux", self.home / ".config")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 24, in assert_path
+    result = pet_config.default_config_path()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_config' has no attribute 'default_config_path'. Did you mean: 'default_config'?
+
+======================================================================
+ERROR: test_linux_uses_absolute_xdg_without_creating_anything (test_dr06_paths.ConfigPathTests.test_linux_uses_absolute_xdg_without_creating_anything)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 31, in test_linux_uses_absolute_xdg_without_creating_anything
+    self.assert_path("linux", xdg)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 24, in assert_path
+    result = pet_config.default_config_path()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_config' has no attribute 'default_config_path'. Did you mean: 'default_config'?
+
+======================================================================
+ERROR: test_macos_ignores_absolute_xdg (test_dr06_paths.ConfigPathTests.test_macos_ignores_absolute_xdg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 49, in test_macos_ignores_absolute_xdg
+    self.assert_path("darwin", self.home / "Library" / "Application Support")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_paths.py", line 24, in assert_path
+    result = pet_config.default_config_path()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_config' has no attribute 'default_config_path'. Did you mean: 'default_config'?
+
+======================================================================
+ERROR: test_default_timing_matches_legacy_over_uneven_frames (test_dr06_primitives.AnimationPrimitivesTests.test_default_timing_matches_legacy_over_uneven_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 21, in test_default_timing_matches_legacy_over_uneven_frames
+    actual_idx, actual_ms = animations.advance_sprite_frames(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_animations' has no attribute 'advance_sprite_frames'
+
+======================================================================
+ERROR: test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) (animation_speed=0.25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 32, in test_user_and_pose_factors_compose_with_wrap
+    animations.advance_sprite_frames(self.frames, 2, 5, 40, 0.5, user_speed),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_animations' has no attribute 'advance_sprite_frames'
+
+======================================================================
+ERROR: test_user_and_pose_factors_compose_with_wrap (test_dr06_primitives.AnimationPrimitivesTests.test_user_and_pose_factors_compose_with_wrap) (animation_speed=3.25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 32, in test_user_and_pose_factors_compose_with_wrap
+    animations.advance_sprite_frames(self.frames, 2, 5, 40, 0.5, user_speed),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_animations' has no attribute 'advance_sprite_frames'
+
+======================================================================
+ERROR: test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) (case='frozen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 39, in test_zero_pose_speed_freezes_and_max_float_is_bounded
+    animations.advance_sprite_frames(self.frames, 1, 12.5, 50, 0.0, 3.0),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_animations' has no attribute 'advance_sprite_frames'
+
+======================================================================
+FAIL: test_headless_commands_ignore_explicit_malformed_config (test_dr06_cli.ConfigCommandTests.test_headless_commands_ignore_explicit_malformed_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_cli.py", line 203, in test_headless_commands_ignore_explicit_malformed_config
+    self.assertEqual([call.kwargs for call in self.assets.call_args_list],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [{"json_output": False}, {"json_output": True}])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'json_output': False}, {'json_output': True}]
+
+Second list contains 2 additional elements.
+First extra element 0:
+{'json_output': False}
+
+- []
++ [{'json_output': False}, {'json_output': True}]
+
+======================================================================
+FAIL: test_default_overlay_passes_through_and_polls_with_legacy_timing (test_dr06_linux.LinuxConfigTests.test_default_overlay_passes_through_and_polls_with_legacy_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 121, in test_default_overlay_passes_through_and_polls_with_legacy_timing
+    self.assert_timing(timing, 1.0)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_linux.py", line 101, in assert_timing
+    self.assertGreaterEqual(spy.call_count, 3)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than or equal to 3
+
+======================================================================
+FAIL: test_default_overlay_ignores_clicks_but_polls_with_legacy_timing (test_dr06_mac.MacConfigTests.test_default_overlay_ignores_clicks_but_polls_with_legacy_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 116, in test_default_overlay_ignores_clicks_but_polls_with_legacy_timing
+    self.assert_timing(timing, 1.0)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_mac.py", line 99, in assert_timing
+    self.assertGreaterEqual(spy.call_count, 3)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than or equal to 3
+
+======================================================================
+FAIL: test_depth_walk_scales_the_dynamic_curve (test_dr06_primitives.AnimationPrimitivesTests.test_depth_walk_scales_the_dynamic_curve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 87, in test_depth_walk_scales_the_dynamic_curve
+    self.assertAlmostEqual(ctx.x, 24.4)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 22.2 != 24.4 within 7 places (2.1999999999999993 difference)
+
+======================================================================
+FAIL: test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled interior')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 77, in test_movement_scales_displacement_not_base_velocity
+    self.assertEqual((ctx.x, ctx.y, ctx.dx, ctx.dy), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (7, 4, 2, -3) != (9, 1, 2, -3)
+
+First differing element 0:
+7
+9
+
+- (7, 4, 2, -3)
+?  ^  ^
+
++ (9, 1, 2, -3)
+?  ^  ^
+
+
+======================================================================
+FAIL: test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled boundary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 77, in test_movement_scales_displacement_not_base_velocity
+    self.assertEqual((ctx.x, ctx.y, ctx.dx, ctx.dy), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (10, 1, 2, -3) != (10, 0, -2, 3)
+
+First differing element 1:
+1
+0
+
+- (10, 1, 2, -3)
+?      ^     -
+
++ (10, 0, -2, 3)
+?      ^  +
+
+
+======================================================================
+FAIL: test_movement_scales_displacement_not_base_velocity (test_dr06_primitives.AnimationPrimitivesTests.test_movement_scales_displacement_not_base_velocity) (case='scaled exact edge')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 77, in test_movement_scales_displacement_not_base_velocity
+    self.assertEqual((ctx.x, ctx.y, ctx.dx, ctx.dy), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (8, 3, 2, -3) != (10, 0, 2, -3)
+
+First differing element 0:
+8
+10
+
+- (8, 3, 2, -3)
+?  ^  ^
+
++ (10, 0, 2, -3)
+?  ^^  ^
+
+
+======================================================================
+FAIL: test_zero_pose_speed_freezes_and_max_float_is_bounded (test_dr06_primitives.AnimationPrimitivesTests.test_zero_pose_speed_freezes_and_max_float_is_bounded) (case='max finite float')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/tests/_staged_dr06/test_dr06_primitives.py", line 63, in test_zero_pose_speed_freezes_and_max_float_is_bounded
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    idx, elapsed = pet_animations.advance_sprite_frames(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pet_animations' has no attribute 'advance_sprite_frames'
+
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.087s
+
+FAILED (failures=8, errors=31)
+> build · gpt-6.2-sol
+[0m% [0mPatch 4 files 
+> build · gpt-6.2-sol
+[0m$ [0mhybrid_agent_toolkit run --timeout 60 -- env PYTHONPYCACHEPREFIX="$PWD/.hat-evidence/task.xr1wrp/pycache" /usr/bin/python3 -m compileall -q tests/_staged_dr06 > .hat-evidence/task.xr1wrp/syntax.json; rc=$?; cat .hat-evidence/task.xr1wrp/syntax.json; exit "$rc"
+{"schema-version": "1.0", "argv": ["env", "PYTHONPYCACHEPREFIX=/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.xr1wrp/pycache", "/usr/bin/python3", "-m", "compileall", "-q", "tests/_staged_dr06"], "cwd": null, "timeout": 60.0, "returncode": 0, "stdout": "", "stderr": "", "error": null, "duration_seconds": 0.030389351999474457, "timed_out": false, "termination_returncode": null, "test_count": null}
+[0m$ [0mhybrid_agent_toolkit run --timeout 60 -- env PATH=/usr/bin:/bin /usr/bin/python3 -B -m unittest discover -s tests/_staged_dr06 -v > .hat-evidence/task.xr1wrp/staged-red.json; raw=$?; /usr/bin/python3 -B - <<'PY'
+import json
+import re
+from collections import Counter
+with open('.hat-evidence/task.xr1wrp/staged-red.json') as f:
+    result = json.load(f)
+assert result['returncode'] == 1 and not result['timed_out'] and result['test_count'] == 28
+log = result['stderr']
+expected = {
+    'test_dr06_paths': '4', 'test_dr06_primitives': '5', 'test_dr06_director': '6',
+    'test_dr06_linux': '3', 'test_dr06_mac': '3', 'test_dr06_cli': '7',
+}
+counts = Counter(re.findall(r'^test_\w+ \((test_dr06_\w+)\.', log, re.M))
+assert counts == {k: int(v) for k, v in expected.items()}, counts
+assert 'skipped' not in log
+error_messages = Counter(re.findall(r'^(?:AttributeError|TypeError): (.*)$', log, re.M))
+allowed = (
+    "module 'main' has no attribute 'main'",
+    "module 'pet_config' has no attribute 'default_config_path'",
+    "module 'pet_animations' has no attribute 'advance_sprite_frames'",
+    "BehaviorDirector.__init__() got an unexpected keyword argument 'config'",
+    "run_pet_window() got an unexpected keyword argument 'config'",
+    "run_mac_pet_window() got an unexpected keyword argument 'config'",
+)
+assert all(any(message.startswith(prefix) for prefix in allowed) for message in error_messages), error_messages
+assert all(any(message.startswith(prefix) for message in error_messages) for prefix in allowed), error_messages
+failures = re.findall(r'^FAIL: (test_\w+)', log, re.M)
+assert set(failures) == {
+    'test_default_overlay_passes_through_and_polls_with_legacy_timing',
+    'test_default_overlay_ignores_clicks_but_polls_with_legacy_timing',
+    'test_depth_walk_scales_the_dynamic_curve',
+    'test_movement_scales_displacement_not_base_velocity',
+    'test_zero_pose_speed_freezes_and_max_float_is_bounded',
+}, failures
+match = re.search(r'FAILED \(failures=(\d+), errors=(\d+)\)', log)
+assert match and tuple(map(int,match.groups())) == (len(failures), sum(error_messages.values()) - 1), (match, failures, error_messages)
+print('Expected pre-implementation red: staged unittest exit', result['returncode'])
+print(dict(counts))
+print(log[-105:])
+PY
+check=$?; printf 'raw staged exit=%s; expected-red audit exit=%s\n' "$raw" "$check"; exit "$check"
+Expected pre-implementation red: staged unittest exit 1
+{'test_dr06_cli': 7, 'test_dr06_director': 6, 'test_dr06_linux': 3, 'test_dr06_mac': 3, 'test_dr06_paths': 4, 'test_dr06_primitives': 5}
+-------------------------------------------------
+Ran 28 tests in 0.077s
+
+FAILED (failures=7, errors=32)
+
+raw staged exit=1; expected-red audit exit=0
+[0m$ [0mhybrid_agent_toolkit verify --before .hat-evidence/task.xr1wrp/before.json --after .hat-evidence/task.xr1wrp/after.json --ignore '.hat-evidence,.venv,*.pyc,*.egg-info' --scope 'README.md,tests/_staged_dr06/test_dr06_paths.py,tests/_staged_dr06/test_dr06_primitives.py,tests/_staged_dr06/test_dr06_director.py,tests/_staged_dr06/test_dr06_linux.py,tests/_staged_dr06/test_dr06_mac.py,tests/_staged_dr06/test_dr06_cli.py' --timeout 120 --expect-modified README.md --expect-changed tests/_staged_dr06/test_dr06_paths.py --expect-changed tests/_staged_dr06/test_dr06_primitives.py --expect-changed tests/_staged_dr06/test_dr06_director.py --expect-changed tests/_staged_dr06/test_dr06_linux.py --expect-changed tests/_staged_dr06/test_dr06_mac.py --expect-changed tests/_staged_dr06/test_dr06_cli.py --min-tests 55 -- env PATH=/usr/bin:/bin /usr/bin/python3 -B -m unittest discover -s tests -v > .hat-evidence/task.xr1wrp/verify.json; rc=$?; /usr/bin/python3 -B - <<'PY'
+import json
+with open('.hat-evidence/task.xr1wrp/verify.json') as f:
+    evidence = json.load(f)
+for key in ('changes', 'missing', 'validation_changes', 'failures', 'validation'):
+    value = evidence[key]
+    if key == 'validation':
+        value = dict(value)
+        for field in ('stdout','stderr'):
+            value[field] = value.get(field, '')[-160:]
+    print(f'{key}: {value}')
+PY
+exit "$rc"
+changes: {'added': ['tests/_staged_dr06/test_dr06_cli.py', 'tests/_staged_dr06/test_dr06_director.py', 'tests/_staged_dr06/test_dr06_linux.py', 'tests/_staged_dr06/test_dr06_mac.py', 'tests/_staged_dr06/test_dr06_paths.py', 'tests/_staged_dr06/test_dr06_primitives.py'], 'modified': ['README.md'], 'deleted': [], 'violations': []}
+missing: {'modified': [], 'changed': []}
+validation_changes: {'added': [], 'modified': [], 'deleted': [], 'violations': []}
+failures: []
+validation: {'schema-version': '1.0', 'argv': ['env', 'PATH=/usr/bin:/bin', '/usr/bin/python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'], 'cwd': '.', 'timeout': 120.0, 'returncode': 0, 'stdout': '', 'stderr': 's.test_valid_values_normalize_without_mutating_input) ... ok\n\n----------------------------------------------------------------------\nRan 55 tests in 1.996s\n\nOK\n', 'error': None, 'duration_seconds': 2.0645933580008204, 'timed_out': False, 'termination_returncode': None, 'test_count': 55}
+> build · gpt-6.2-sol

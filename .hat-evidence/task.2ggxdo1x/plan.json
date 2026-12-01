@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "route": "LOCAL_BOUNDED",
+    "risk": "routine",
+    "validation": "unittest",
+    "target": "main.py",
+    "start": "def parse_args():",
+    "end": "EOF",
+    "signature": "def main():",
+    "requirement": "Add `--config PATH` to parser; default None. Headless --list-pets (all modes), --check-assets and --stop accept it but ignore it, keeping old outputs, exits, and no config import/I/O. In launch_all add keyword-only config_path=None; append --config and value (or --config=value) to child extra_flags only if not None. Refactor the __main__ dispatch into def main(): returning int; retain last if __name__ == \"__main__\": sys.exit(main()). `return 0` after discovery and stop, `return check_assets(...)` for assets. After those early returns, check supported platform, retaining unsupported diagnostic/status. Import default_config_path, load_config locally from pet_config. Resolve explicit --config via os.path.abspath; default via default_config_path(). Preflight load_config(path) before any Popen, PID write or desktop import. Except (OSError, ValueError, RecursionError) from load: print a clear 'Could not load pet configuration' diagnostic with path and reason to stderr and return 1, never write. Missing default/explicit path gets defaults via loader, no create. If args.all, call launch_all(interactive=args.interactive, config_path=path) and return 0 before registration. Otherwise register once and pass config=loaded dict to existing Linux or Mac calls, retain every other kwarg including original interactive (backend gates it). Return 0 after normal UI exit. No unrelated changes.\nExact source excerpt:\n    parser.add_argument(\n        \"--json\",\n        action=\"store_true\",\n        help=\"output the --list-pets catalog or --check-assets report as JSON\",\n    )\n    args = parser.parse_args()\n\nExact source excerpt:\ndef launch_all(interactive=False):\n    command = [sys.executable, os.path.abspath(__file__)]\n    extra_flags = [\"--interactive\"] if interactive else []\n    for pokemon_name in POKEMON:\n        subprocess.Popen(command + [pokemon_name] + extra_flags)\n\n\nif __name__ == \"__main__\":\n    args = parse_args()\n    if args.list_pets:\n        if args.count:\n            print(len(POKEMON))\n        elif args.json:\n            import json\n\n            print(json.dumps(sorted(POKEMON)))\n        else:\n            for pokemon_name in sorted(POKEMON):\n                print(pokemon_name)\n        sys.exit(0)\n    if args.check_assets:\n        sys.exit(check_assets(json_output=args.json))\n    if args.stop:\n        target = None if args.all else (args.pokemon or args.command_pokemon)\n        count = stop_running_pets(target)\n        label = target or \"all\"\n        print(f\"Stopped {count} Poke-DeskBuddy instance(s) ({label}).\")\n    elif args.all:\n        launch_all(interactive=args.interactive)\n    else:\n        register_pid_file(args.resolved_pokemon)\n        if sys.platform == \"darwin\":\n            from mac_overlay import run_mac_pet_window\n\n            run_mac_pet_window(\n                args.resolved_pokemon,\n                interactive=args.interactive,\n                assets_dir=os.path.join(get_project_dir(), \"assets\"),\n                pokemon_map=POKEMON,\n                canvas_size=CANVAS_SIZE,\n                base_sprite_size=BASE_SPRITE_SIZE,\n                pokeball_size=POKEBALL_SIZE,\n                load_pil_frames=load_pil_frames,\n                composite_pose_image=composite_pose_image,\n            )\n        elif sys.platform.startswith(\"linux\"):\n            run_pet_window(args.resolved_pokemon, interactive=args.interactive)\n        else:\n            sys.exit(f\"Unsupported platform: {sys.platform} (supported: Linux, macOS)\")\n\nUse the edit tool on exactly main.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.",
+    "acceptance": "7 CLI lifecycle tests plus all 76 previous pass. Invalid config refuses spawn or register and remains unchanged. Foreground launch, --all children, default paths and all headless commands honor the contract.",
+    "min_tests": 83,
+    "model": "ollama/qwen3.5:9b",
+    "initial_seconds": 120,
+    "local_seconds": 180
+  },
+  "route": "LOCAL_BOUNDED",
+  "local_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "cloud_model": "openai/gpt-6.2-sol#high",
+  "validation": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "scope": [
+    "main.py"
+  ],
+  "syntax": [
+    "/usr/bin/python3",
+    "-m",
+    "compileall",
+    "-q",
+    "main.py"
+  ],
+  "cloud_seconds": 240,
+  "review_seconds": 90
+}

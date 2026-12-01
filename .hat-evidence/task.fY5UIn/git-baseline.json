@@ -1,0 +1,13 @@
+{
+  "source": "initial Git inspection before developer dispatch",
+  "branch": "main",
+  "head": "a8963de68ba93f755c06c193719000138433d835",
+  "local_tracking_ref": "origin/main",
+  "local_tracking_head": "a8963de68ba93f755c06c193719000138433d835",
+  "initial_porcelain": [
+    "?? .hat-evidence/"
+  ],
+  "staged_changes": [],
+  "unstaged_tracked_changes": [],
+  "request_started_ms": 1796032740085
+}

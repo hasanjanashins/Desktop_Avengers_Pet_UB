@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "files": {
+    "poke-deskbuddy/pids/pikachu.fixture.pid": {
+      "size": 23,
+      "sha256": "80cf7ca9558356cf438fb32899e56068815060b0de2777c8b55c3de0f0229e4b"
+    }
+  }
+}

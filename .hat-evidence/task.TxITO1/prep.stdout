@@ -1,0 +1,4 @@
+The existing 55 tests pass. The `oc-cloud` wrapper refused to start because an inline configuration is already set. I’ll leave that configuration untouched and implement the tests and README here, then verify that the staged suite fails only on the expected missing DR-06 behavior.
+Added six files under `tests/_staged_dr06/` with 28 tests: paths 4, primitives 5, director 6, Linux 3, macOS 3, and CLI 7. Added the “Persistent pet configuration” section to `README.md`. No production files changed.
+
+Syntax and all 55 existing tests passed (exit 0). The staged suite was red as expected before implementation (exit 1). The `oc-cloud` wrapper refused to start, so the changes were made directly without altering its configuration.

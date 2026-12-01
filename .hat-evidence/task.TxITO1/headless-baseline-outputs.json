@@ -1,0 +1,32 @@
+[
+  [
+    0,
+    "bulbasaur\ncharmander\njigglypuff\npikachu\npsyduck\nsnorlax\n",
+    ""
+  ],
+  [
+    0,
+    "[\"bulbasaur\", \"charmander\", \"jigglypuff\", \"pikachu\", \"psyduck\", \"snorlax\"]\n",
+    ""
+  ],
+  [
+    0,
+    "6\n",
+    ""
+  ],
+  [
+    0,
+    "All 13 bundled assets are valid.\n",
+    ""
+  ],
+  [
+    0,
+    "{\"total\": 13, \"invalid\": 0, \"valid\": 13, \"errors\": []}\n",
+    ""
+  ],
+  [
+    0,
+    "Stopped 0 Poke-DeskBuddy instance(s) (all).\n",
+    ""
+  ]
+]

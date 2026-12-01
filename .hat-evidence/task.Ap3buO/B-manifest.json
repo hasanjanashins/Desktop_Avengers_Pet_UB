@@ -1,0 +1,15 @@
+{
+  "route": "LOCAL_BOUNDED",
+  "risk": "routine",
+  "validation": "unittest",
+  "target": "pet_config.py",
+  "start": "# BEGIN task B: loading",
+  "end": "# END task B: loading",
+  "signature": "def load_config(path: str | os.PathLike[str]) -> PetConfig:",
+  "requirement": "Implement load_config for an explicit str or PathLike path. Open in text mode with encoding=\"utf-8\"; catch FileNotFoundError only while opening and return default_config(). Use a context manager to close the stream. json.load with a small local object_pairs_hook that raises ValueError for duplicate keys; then return validate_config(decoded). JSONDecodeError and UnicodeDecodeError are already ValueError subclasses; let these and other I/O errors propagate. json, default_config and validate_config already exist. Make one edit using the inline exact excerpt, then end with a short final response. Do not reread or run tools after a successful edit; the runner verifies it.",
+  "acceptance": "8 fixed loading tests plus all 39 earlier tests pass. No file or directory creation and no defaulting on malformed JSON, decoding failure, invalid shape/values, duplicate keys, or non-missing I/O errors.",
+  "min_tests": 47,
+  "model": "ollama/qwen3.5:9b",
+  "initial_seconds": 120,
+  "local_seconds": 180
+}

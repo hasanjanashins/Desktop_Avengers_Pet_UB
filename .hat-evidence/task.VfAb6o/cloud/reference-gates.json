@@ -1,0 +1,63 @@
+{
+  "ok": false,
+  "syntax_wrapper": 1,
+  "syntax_exit": 1,
+  "verify_exit": 1,
+  "test_exit": 1,
+  "tests_discovered": null,
+  "tests_passed": 0,
+  "legacy_cli_regression": "not demonstrated",
+  "cli_exit": 1,
+  "cli_ok": false,
+  "assets_unchanged": true,
+  "tests_unchanged": true,
+  "changes": {
+    "added": [],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [
+    "validation_failed",
+    "insufficient_tests"
+  ],
+  "validation": {
+    "schema-version": "1.0",
+    "argv": [
+      "/bin/bash",
+      "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.VfAb6o/sandbox.sh",
+      "validation",
+      "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.VfAb6o/cloud/workspace",
+      "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.VfAb6o",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": ".",
+    "timeout": 120.0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "bwrap: --disable-userns requires --unshare-user\n",
+    "error": null,
+    "duration_seconds": 0.0025702849998197053,
+    "timed_out": false,
+    "termination_returncode": null,
+    "test_count": null
+  }
+}

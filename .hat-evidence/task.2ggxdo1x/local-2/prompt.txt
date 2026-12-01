@@ -1,0 +1,118 @@
+Edit only main.py between checkpoint lines 699–813, preserving both anchors:
+START: def parse_args():
+END: EOF
+Required signature or interface: def main():
+Behavior: Add `--config PATH` to parser; default None. Headless --list-pets (all modes), --check-assets and --stop accept it but ignore it, keeping old outputs, exits, and no config import/I/O. In launch_all add keyword-only config_path=None; append --config and value (or --config=value) to child extra_flags only if not None. Refactor the __main__ dispatch into def main(): returning int; retain last if __name__ == "__main__": sys.exit(main()). `return 0` after discovery and stop, `return check_assets(...)` for assets. After those early returns, check supported platform, retaining unsupported diagnostic/status. Import default_config_path, load_config locally from pet_config. Resolve explicit --config via os.path.abspath; default via default_config_path(). Preflight load_config(path) before any Popen, PID write or desktop import. Except (OSError, ValueError, RecursionError) from load: print a clear 'Could not load pet configuration' diagnostic with path and reason to stderr and return 1, never write. Missing default/explicit path gets defaults via loader, no create. If args.all, call launch_all(interactive=args.interactive, config_path=path) and return 0 before registration. Otherwise register once and pass config=loaded dict to existing Linux or Mac calls, retain every other kwarg including original interactive (backend gates it). Return 0 after normal UI exit. No unrelated changes.
+Exact source excerpt:
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="output the --list-pets catalog or --check-assets report as JSON",
+    )
+    args = parser.parse_args()
+
+Exact source excerpt:
+def launch_all(interactive=False):
+    command = [sys.executable, os.path.abspath(__file__)]
+    extra_flags = ["--interactive"] if interactive else []
+    for pokemon_name in POKEMON:
+        subprocess.Popen(command + [pokemon_name] + extra_flags)
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    if args.list_pets:
+        if args.count:
+            print(len(POKEMON))
+        elif args.json:
+            import json
+
+            print(json.dumps(sorted(POKEMON)))
+        else:
+            for pokemon_name in sorted(POKEMON):
+                print(pokemon_name)
+        sys.exit(0)
+    if args.check_assets:
+        sys.exit(check_assets(json_output=args.json))
+    if args.stop:
+        target = None if args.all else (args.pokemon or args.command_pokemon)
+        count = stop_running_pets(target)
+        label = target or "all"
+        print(f"Stopped {count} Poke-DeskBuddy instance(s) ({label}).")
+    elif args.all:
+        launch_all(interactive=args.interactive)
+    else:
+        register_pid_file(args.resolved_pokemon)
+        if sys.platform == "darwin":
+            from mac_overlay import run_mac_pet_window
+
+            run_mac_pet_window(
+                args.resolved_pokemon,
+                interactive=args.interactive,
+                assets_dir=os.path.join(get_project_dir(), "assets"),
+                pokemon_map=POKEMON,
+                canvas_size=CANVAS_SIZE,
+                base_sprite_size=BASE_SPRITE_SIZE,
+                pokeball_size=POKEBALL_SIZE,
+                load_pil_frames=load_pil_frames,
+                composite_pose_image=composite_pose_image,
+            )
+        elif sys.platform.startswith("linux"):
+            run_pet_window(args.resolved_pokemon, interactive=args.interactive)
+        else:
+            sys.exit(f"Unsupported platform: {sys.platform} (supported: Linux, macOS)")
+
+Use the edit tool on exactly main.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.
+Acceptance criteria: 7 CLI lifecycle tests plus all 76 previous pass. Invalid config refuses spawn or register and remains unchanged. Foreground launch, --all children, default paths and all headless commands honor the contract.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+Read main.py starting at line 699 (one-based), at most 115 lines total. Prefer small windows around relevant code; do not repeatedly read the full file.
+Fresh attempt from restored checkpoint.
+Previous independent gates: ['validation_failed']; syntax exit 0; anchor scope False; workspace layout None.
+
+"--all", "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dr06_cli.py", line 68, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_malformed_all_config_prevents_spawn_and_is_not_repaired (test_dr06_cli.ConfigCommandTests.test_malformed_all_config_prevents_spawn_and_is_not_repaired) (file='bad-all-schema.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_cli.py", line 178, in test_malformed_all_config_prevents_spawn_and_is_not_repaired
+    status, stdout, stderr = self.invoke("--all", "--config", str(path))
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dr06_cli.py", line 68, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_missing_linux_config_uses_fresh_defaults_without_creating_directories (test_dr06_cli.ConfigCommandTests.test_missing_linux_config_uses_fresh_defaults_without_creating_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_cli.py", line 93, in test_missing_linux_config_uses_fresh_defaults_without_creating_directories
+    status, _, stderr = self.invoke("pikachu", *args)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dr06_cli.py", line 68, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+======================================================================
+ERROR: test_relative_explicit_config_reaches_linux_from_foreign_working_directory (test_dr06_cli.ConfigCommandTests.test_relative_explicit_config_reaches_linux_from_foreign_working_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dr06_cli.py", line 107, in test_relative_explicit_config_reaches_linux_from_foreign_working_directory
+    status, _, stderr = self.invoke("psyduck", "--interactive", "--config", path.name)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dr06_cli.py", line 68, in invoke
+    status = main.main()
+             ^^^^^^^^^
+AttributeError: module 'main' has no attribute 'main'
+
+----------------------------------------------------------------------
+Ran 83 tests in 5.682s
+
+FAILED (errors=14)

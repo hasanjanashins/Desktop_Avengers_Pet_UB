@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "changed_paths": {
+    "added": [
+      "tests/test_check_assets.py"
+    ],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "unchanged_assets": [
+    "assets/bulbasaur.gif",
+    "assets/bulbasaur_back.gif",
+    "assets/charmander.gif",
+    "assets/charmander_back.gif",
+    "assets/jigglypuff.gif",
+    "assets/jigglypuff_back.gif",
+    "assets/pikachu.gif",
+    "assets/pikachu_back.gif",
+    "assets/poke-ball.png",
+    "assets/psyduck.gif",
+    "assets/psyduck_back.gif",
+    "assets/snorlax.gif",
+    "assets/snorlax_back.gif"
+  ],
+  "unittest_count": 11,
+  "unittest_exit_code": 0,
+  "unittest_duration_seconds": 0.9978398900002503,
+  "actual_cli": {
+    "schema-version": "1.0",
+    "argv": [
+      "env",
+      "-u",
+      "DISPLAY",
+      "-u",
+      "WAYLAND_DISPLAY",
+      "-u",
+      "XAUTHORITY",
+      "XDG_STATE_HOME=/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.T6CUzY/final-cli-state",
+      "/usr/bin/python3",
+      "-B",
+      "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/main.py",
+      "--check-assets"
+    ],
+    "cwd": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.T6CUzY/alternate-cwd",
+    "timeout": 60.0,
+    "returncode": 0,
+    "stdout": "All 13 bundled assets are valid.\n",
+    "stderr": "",
+    "error": null,
+    "duration_seconds": 0.0695905809998294,
+    "timed_out": false,
+    "termination_returncode": null,
+    "test_count": null
+  },
+  "cli_created_state": false
+}

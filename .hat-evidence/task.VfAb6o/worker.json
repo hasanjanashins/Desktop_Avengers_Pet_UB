@@ -1,0 +1,17 @@
+{
+  "permissions": [
+    {"action": "external_directory", "resource": "*", "effect": "deny"},
+    {"action": "edit", "resource": "*", "effect": "deny"},
+    {"action": "edit", "resource": "main.py", "effect": "allow"},
+    {"action": "shell", "resource": "*", "effect": "deny"},
+    {"action": "shell", "resource": "/usr/bin/python3 -m compileall -q main.py", "effect": "allow"},
+    {"action": "shell", "resource": "/usr/bin/python3 -B -m unittest discover -s tests -v", "effect": "allow"},
+    {"action": "shell", "resource": "/usr/bin/python3 -B main.py --check-assets", "effect": "allow"},
+    {"action": "subagent", "resource": "*", "effect": "deny"},
+    {"action": "websearch", "resource": "*", "effect": "deny"},
+    {"action": "webfetch", "resource": "*", "effect": "deny"},
+    {"action": "question", "resource": "*", "effect": "deny"},
+    {"action": "execute", "resource": "*", "effect": "deny"}
+  ],
+  "providers": {"ollama": {"settings": {"baseURL": "http://127.0.0.1:11434/v1"}}}
+}

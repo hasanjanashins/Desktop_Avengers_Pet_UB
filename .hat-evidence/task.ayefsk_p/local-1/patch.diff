@@ -1,0 +1,65 @@
+--- a/pet_animations.py
++++ b/pet_animations.py
+@@ -416,9 +416,16 @@
+ class BehaviorDirector:
+     """Schedules non-predictable randomized movements and playful animations."""
+ 
+-    def __init__(self, pokemon_name: str, ctx: MotionContext):
++    def __init__(self, pokemon_name: str, ctx: MotionContext, *, config=None):
+         self.pokemon_name = pokemon_name
+         self.ctx = ctx
++        if config is None:
++            from pet_config import default_config
++            config = default_config()
++        self.movement_speed = config["movement_speed"]
++        self.roaming_enabled = config["roaming_enabled"]
++        self.reduced_motion = config["reduced_motion"]
++        self.interaction_enabled = config["interaction_enabled"]
+         self.weights = PERSONALITY_WEIGHTS.get(
+             pokemon_name, PERSONALITY_WEIGHTS["pikachu"]
+         )
+@@ -435,6 +442,9 @@
+         ctx.curve_rate = 0.0
+         ctx.emote_kind = None
+         ctx.extra = {}
++
++        if "multiplier" in ctx.extra and ctx.extra["multiplier"] != 1.0:
++            ctx.extra["movement_speed"] = self.movement_speed
+ 
+         if behavior == "walk":
+             speed = random.uniform(2.4, 4.4)
+@@ -510,6 +520,12 @@
+             self.consecutive_category = 1
+ 
+     def pick_next_behavior(self) -> None:
++        if self.reduced_motion:
++            self.ctx.behavior = "still"
++            self.ctx.dx = 0.0
++            self.ctx.dy = 0.0
++            return
++
+         # Keep transitions unpredictable: disallow repeating the exact same behavior,
+         # and avoid more than 2 consecutive moves or 2 consecutive stationary plays.
+         if self.consecutive_category >= 2:
+@@ -519,7 +535,11 @@
+                 else MOVEMENT_BEHAVIORS
+             )
+         else:
+-            pool = MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS
++            pool = (
++                PLAYFUL_BEHAVIORS
++                if not self.roaming_enabled
++                else MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS
++            )
+ 
+         candidates = [b for b in pool if b != self.last_behavior]
+         weights = [self.weights.get(b, 1.0) for b in candidates]
+@@ -528,6 +548,8 @@
+ 
+     def trigger_hover_play(self) -> bool:
+         """Immediately trigger a playful hover reaction (respecting cooldown)."""
++        if self.reduced_motion or not self.interaction_enabled:
++            return False
+         if self.hover_cooldown_ticks > 0:
+             return False
+         if self.ctx.behavior in HOVER_REACTIONS:

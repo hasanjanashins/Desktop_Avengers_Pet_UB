@@ -1,0 +1,5 @@
+Approved source task: modify main.py only. Required change: main.py modified.
+Approved independent test task: add tests/test_check_assets.py only.
+Final expected diff: main.py modified, tests/test_check_assets.py added, no other non-ignored changes.
+Public CLI: main.py --check-assets reads the application-relative asset catalog and Poké Ball PNG; no window, GUI imports, PID registration, or application-state writes. Exit 0 for all valid, 1 for any invalid, and 2 for conflicts with existing launch/stop options.
+Validation: compile main.py and tests/test_check_assets.py with the project interpreter; require at least 8 standard unittest cases and run the real CLI headlessly with isolated XDG_STATE_HOME from a different cwd. Review actual scope and validation JSON against the immutable before.json.

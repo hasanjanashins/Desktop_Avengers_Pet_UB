@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "route": "LOCAL_BOUNDED",
+    "risk": "routine",
+    "validation": "unittest",
+    "target": "main.py",
+    "start": "def parse_args():",
+    "end": "    if args.check_assets:",
+    "signature": "def parse_args():",
+    "requirement": "Add argparse boolean --count (help: print the number of available pets with --list-pets). Reject --count and --json together via parser.error('--count cannot be combined with --json'); reject --count without --list-pets via parser.error('--count requires --list-pets'). In the existing __main__ list-pets branch, if --count print(len(POKEMON)); otherwise leave the existing JSON and plain list paths as-is. POKEMON is the existing authoritative mapping: one entry per canonical pet, distinct from spawn aliases. Preserve both anchors, everything outside them, and all other CLI behavior.",
+    "acceptance": "--list-pets --count (either order) exits 0, stdout only the number of canonical pets plus one newline, empty stderr, from any cwd without assets, Pillow, desktop imports, or state touches. Standalone --count and --count with --check-assets exit 2 with the requires diagnostic; --count with --json exits 2 with the conflict diagnostic. Existing plain and JSON list and check-assets behavior unchanged. All 29 fixed unittest tests pass; only main.py changes.",
+    "min_tests": 29,
+    "model": "ollama/qwen3.5:9b",
+    "initial_seconds": 120,
+    "local_seconds": 180
+  },
+  "route": "LOCAL_BOUNDED",
+  "local_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "cloud_model": "openai/gpt-6.2-sol#high",
+  "validation": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "scope": [
+    "main.py"
+  ],
+  "syntax": [
+    "/usr/bin/python3",
+    "-m",
+    "compileall",
+    "-q",
+    "main.py"
+  ],
+  "cloud_seconds": 240,
+  "review_seconds": 90
+}

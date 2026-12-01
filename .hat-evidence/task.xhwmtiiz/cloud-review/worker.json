@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 7.753,
+  "timeout_reason": null,
+  "first_tool_seconds": null,
+  "first_source_edit_seconds": null,
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1189,
+      "output": 8,
+      "reasoning": 106,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    }
+  ]
+}

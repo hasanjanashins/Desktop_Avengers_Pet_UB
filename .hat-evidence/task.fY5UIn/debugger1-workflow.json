@@ -1,0 +1,27 @@
+{
+  "models": [
+    [
+      "debugger",
+      "ollama",
+      "gpt-oss:20b"
+    ]
+  ],
+  "messages": 40,
+  "usage_messages": 35,
+  "tokens": {
+    "input": 119458,
+    "output": 11074,
+    "reasoning": 0,
+    "cache_read": 353210,
+    "cache_write": 0
+  },
+  "finish": {
+    "stop": 1,
+    "tool-calls": 29,
+    "length": 5,
+    "error": 5
+  },
+  "tool_error_types": {
+    "tool.execution": 9
+  }
+}

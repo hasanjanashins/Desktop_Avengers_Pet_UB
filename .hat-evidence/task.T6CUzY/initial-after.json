@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "files": {
+    ".gitignore": {
+      "size": 213,
+      "sha256": "392f6ab48fe2ed86e61cf612ea44b93f589adc77d6ac76a345abc34126712bfb"
+    },
+    "README.md": {
+      "size": 17055,
+      "sha256": "78141bed7ff26386292c93991467e6d43ccf8afea7a3dc457a45e245052935cd"
+    },
+    "assets/bulbasaur.gif": {
+      "size": 19484,
+      "sha256": "354f4e74e6c3dfe5acfc0758707c07d0792ef592791d05a43dfddec13f34cb93"
+    },
+    "assets/bulbasaur_back.gif": {
+      "size": 14800,
+      "sha256": "5d812071e31c1dd12562f2f80b3e319deb3a48875fc644951548a599f9505aef"
+    },
+    "assets/charmander.gif": {
+      "size": 21300,
+      "sha256": "d5d898807fb61c5eadeecf71a023b543cc7740e72c833bec5491efbe1eecb0c2"
+    },
+    "assets/charmander_back.gif": {
+      "size": 19541,
+      "sha256": "38a8f061f7649cae75eddfc44b1391f358d320d6f6d29910a0afad6166188066"
+    },
+    "assets/jigglypuff.gif": {
+      "size": 20371,
+      "sha256": "1947a75df2196688cab284c712ef4cb940565ed646f5c1101844cde610de5614"
+    },
+    "assets/jigglypuff_back.gif": {
+      "size": 25773,
+      "sha256": "4f2c2f03d707dfea0269ac07ebed05c606919bd816dd8ad5a16cf5ef62b93a78"
+    },
+    "assets/pikachu.gif": {
+      "size": 25112,
+      "sha256": "a54378f414519cba2e409dce48d1d9510cbba0b6640e5b9f2ea337fd178858f1"
+    },
+    "assets/pikachu_back.gif": {
+      "size": 21063,
+      "sha256": "77887c71619da561ebdd50208892e1e323298c305f06c50c42a63c3e94b2152c"
+    },
+    "assets/poke-ball.png": {
+      "size": 256,
+      "sha256": "a4c7b9e8ff5727d10e6f679bcf16a963a95b2a36480d3bd9156d9808bdf54dff"
+    },
+    "assets/psyduck.gif": {
+      "size": 9253,
+      "sha256": "236d243cd1bbc26d11705f1ef410dea61da56241dcb15733bafc16825427835a"
+    },
+    "assets/psyduck_back.gif": {
+      "size": 5189,
+      "sha256": "e8fe74f1811115e038636ce825acb2a7960f067d00de9414a92cc1bd1d20fd6f"
+    },
+    "assets/snorlax.gif": {
+      "size": 74941,
+      "sha256": "e683340745db17b15a5c5d1844d0930e8103844ddf194bcc517a75b6d4f23991"
+    },
+    "assets/snorlax_back.gif": {
+      "size": 51957,
+      "sha256": "449fe3f8c15b85625b036763aceb7dc74dfa83bd4d822016b9998eca86ae4099"
+    },
+    "build.sh": {
+      "size": 134,
+      "sha256": "1b043e605facb3aed111ce79a677cc9e819a36efe7a2316cd38f31efe1b879d3"
+    },
+    "install.sh": {
+      "size": 18706,
+      "sha256": "91f8294d2741313ab365daac830049ea9d0dd92c333d5aa6788baf45c163678a"
+    },
+    "mac_overlay.py": {
+      "size": 15000,
+      "sha256": "7cb7d31307056fdf30d402b819816e174d41bed2bbfb9ff1216d9e8a65f32e88"
+    },
+    "main.py": {
+      "size": 25433,
+      "sha256": "79556df73368e4ba411154f0ed9e6c7898c32c26512130aeb22326a4785ced80"
+    },
+    "pet_animations.py": {
+      "size": 21986,
+      "sha256": "3dccb6e83fa49e2b316f5f67c8299785c36fce3666c5676c58e48436c8836f05"
+    },
+    "requirements-macos.txt": {
+      "size": 44,
+      "sha256": "a4899574e5af681325745635bd1d232467ce5f773e3e6fb55ac426c415fa8002"
+    },
+    "requirements.txt": {
+      "size": 33,
+      "sha256": "542f5d1d2d7d1b1aa96975367e4f8ab40e0f461882a30c7c4b070205b9735da5"
+    },
+    "tests/test_check_assets.py": {
+      "size": 7026,
+      "sha256": "d193a47c283b375c40ddccf48845d84b4c4aed1319ae701887ac0b87e1f97bac"
+    },
+    "x11_overlay.py": {
+      "size": 14316,
+      "sha256": "adac27e7f2940beeb76bfbe0df18253c85352ee41fbc57eec0ec291c4ee05645"
+    }
+  }
+}

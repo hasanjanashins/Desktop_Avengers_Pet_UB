@@ -1,0 +1,10 @@
+--- a/main.py
++++ b/main.py
+@@ -742,6 +742,7 @@
+         help="output the --list-pets catalog or --check-assets report as JSON",
+     )
+     parser.add_argument("--config", metavar="PATH", default=None, help="path to the pet configuration file")
++    parser.add_argument("--co", dest="count", action="store_true", help=argparse.SUPPRESS)
+     args = parser.parse_args()
+     if args.count and args.json:
+         parser.error("--count cannot be combined with --json")

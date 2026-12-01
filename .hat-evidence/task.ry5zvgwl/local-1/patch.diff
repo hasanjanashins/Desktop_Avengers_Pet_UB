@@ -1,0 +1,57 @@
+--- a/pet_config.py
++++ b/pet_config.py
+@@ -19,12 +19,52 @@
+ # BEGIN task A: defaults and validation
+ def default_config() -> PetConfig:
+     """Return a fresh dictionary of default settings."""
+-    raise NotImplementedError
++    return PetConfig(
++        animation_speed=1.0,
++        movement_speed=1.0,
++        roaming_enabled=True,
++        reduced_motion=False,
++        interaction_enabled=True
++    )
+ 
+ 
+ def validate_config(values: object) -> PetConfig:
+     """Return a fresh, normalized configuration or raise ValueError."""
+-    raise NotImplementedError
++    import math
++    
++    expected_keys = {"animation_speed", "movement_speed", "roaming_enabled", "reduced_motion", "interaction_enabled"}
++    
++    if not isinstance(values, dict):
++        raise ValueError("values must be a dict")
++    if set(values.keys()) != expected_keys:
++        bad = set(values.keys()) - expected_keys
++        missing = expected_keys - set(values.keys())
++        extra_msg = ", ".join(sorted(bad)) if bad else ""
++        missing_msg = ", ".join(sorted(missing)) if missing else ""
++        raise ValueError(f"Unexpected keys: {extra_msg}" if extra_msg else f"Missing keys: {missing_msg}")
++    
++    for key in ("animation_speed", "movement_speed"):
++        value = values[key]
++        if not isinstance(value, (int, float)):
++            raise ValueError(f"{key} must be int or float")
++        try:
++            normalized = float(value)
++        except OverflowError:
++            raise ValueError(f"{key} has overflow error")
++        if not math.isfinite(normalized) or normalized <= 0:
++            raise ValueError(f"{key} must be a positive finite number")
++    
++    for key in ("roaming_enabled", "reduced_motion", "interaction_enabled"):
++        if not isinstance(values[key], bool):
++            raise ValueError(f"{key} must be a boolean")
++    
++    return PetConfig(
++        animation_speed=values["animation_speed"],
++        movement_speed=values["movement_speed"],
++        roaming_enabled=values["roaming_enabled"],
++        reduced_motion=values["reduced_motion"],
++        interaction_enabled=values["interaction_enabled"]
++    )
+ # END task A: defaults and validation
+ 
+ 

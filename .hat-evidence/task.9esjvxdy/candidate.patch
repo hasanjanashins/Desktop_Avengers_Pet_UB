@@ -1,0 +1,33 @@
+--- a/main.py
++++ b/main.py
+@@ -708,7 +708,14 @@
+         action="store_true",
+         help="list available Pokemon names and exit",
+     )
++    parser.add_argument(
++        "--json",
++        action="store_true",
++        help="output the --list-pets catalog as a JSON array",
++    )
+     args = parser.parse_args()
++    if args.json and not args.list_pets:
++        parser.error("--json requires --list-pets")
+     if args.list_pets and (
+         args.pokemon or args.all or args.interactive or args.stop or args.check_assets
+     ):
+@@ -733,8 +740,13 @@
+ if __name__ == "__main__":
+     args = parse_args()
+     if args.list_pets:
+-        for pokemon_name in sorted(POKEMON):
+-            print(pokemon_name)
++        if args.json:
++            import json
++
++            print(json.dumps(sorted(POKEMON)))
++        else:
++            for pokemon_name in sorted(POKEMON):
++                print(pokemon_name)
+         sys.exit(0)
+     if args.check_assets:
+         sys.exit(check_assets())

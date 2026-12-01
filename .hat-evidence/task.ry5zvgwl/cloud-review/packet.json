@@ -1,0 +1,33 @@
+{
+  "target": "pet_config.py",
+  "signature": "def validate_config(values: object) -> PetConfig:",
+  "requirement": "Implement default_config() -> PetConfig and validate_config(values: object) -> PetConfig. Default returns a fresh dict with animation_speed=1.0, movement_speed=1.0, roaming_enabled=True, reduced_motion=False, interaction_enabled=True. Require dict with exactly these keys. Return a separate dict. For each speed require type(value) in (int, float), converting to float; turn OverflowError into ValueError, then require math.isfinite(result) and result > 0. For each flag require type(value) is bool. Raise ValueError for any invalid structure or value, naming a bad field when applicable. Do not mutate the input. PetConfig is the TypedDict above; math is already imported. Make one edit using the inline exact excerpt, then end with a short final response. Do not reread or run tools after a successful edit; the runner verifies it.",
+  "acceptance": "10 fixed validation tests plus all 29 application tests pass. New or extra keys, bool as a speed, nonnumeric types, nonpositive/nonfinite values and overflow all raise ValueError. Keep the three other signatures and blocks untouched.",
+  "actual_diff": "--- a/pet_config.py\n+++ b/pet_config.py\n@@ -19,12 +19,51 @@\n # BEGIN task A: defaults and validation\n def default_config() -> PetConfig:\n     \"\"\"Return a fresh dictionary of default settings.\"\"\"\n-    raise NotImplementedError\n+    return {\n+        \"animation_speed\": 1.0,\n+        \"movement_speed\": 1.0,\n+        \"roaming_enabled\": True,\n+        \"reduced_motion\": False,\n+        \"interaction_enabled\": True,\n+    }\n \n \n def validate_config(values: object) -> PetConfig:\n     \"\"\"Return a fresh, normalized configuration or raise ValueError.\"\"\"\n-    raise NotImplementedError\n+    if not isinstance(values, dict):\n+        raise ValueError(\"Input must be a dictionary\")\n+    \n+    required_keys = {\"animation_speed\", \"movement_speed\", \"roaming_enabled\", \"reduced_motion\", \"interaction_enabled\"}\n+    if set(values.keys()) != required_keys:\n+        missing = required_keys - set(values.keys())\n+        extra = set(values.keys()) - required_keys\n+        bad_fields = list(missing) + list(extra)\n+        raise ValueError(f\"Invalid keys: {bad_fields!r}\")\n+    \n+    def normalize_speed(key, value):\n+        if type(value) not in (int, float):\n+            raise ValueError(f\"{key!r} must be int or float, got {type(value).__name__!r}\")\n+        try:\n+            result = float(value)\n+        except OverflowError:\n+            raise ValueError(f\"{key!r} is too large to convert\")\n+        if not math.isfinite(result) or result <= 0:\n+            raise ValueError(f\"{key!r} must be a positive finite number\")\n+        return result\n+    \n+    def normalize_flag(key, value):\n+        if type(value) is not bool:\n+            raise ValueError(f\"{key!r} must be bool, got {type(value).__name__!r}\")\n+        return value\n+    \n+    normalized = PetConfig(\n+        animation_speed=normalize_speed(\"animation_speed\", values[\"animation_speed\"]),\n+        movement_speed=normalize_speed(\"movement_speed\", values[\"movement_speed\"]),\n+        roaming_enabled=normalize_flag(\"roaming_enabled\", values[\"roaming_enabled\"]),\n+        reduced_motion=normalize_flag(\"reduced_motion\", values[\"reduced_motion\"]),\n+        interaction_enabled=normalize_flag(\"interaction_enabled\", values[\"interaction_enabled\"]),\n+    )\n+    return normalized\n # END task A: defaults and validation\n \n \n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "pet_config.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 39
+  }
+}

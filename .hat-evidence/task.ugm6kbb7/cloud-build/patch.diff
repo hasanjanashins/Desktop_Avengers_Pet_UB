@@ -1,0 +1,76 @@
+--- a/main.py
++++ b/main.py
+@@ -74,7 +74,7 @@
+     return os.path.dirname(os.path.abspath(__file__))
+ 
+ 
+-def check_assets():
++def check_assets(*, json_output=False):
+     """Validate the bundled sprites without starting a desktop pet."""
+     from PIL import Image, ImageSequence
+ 
+@@ -83,7 +83,7 @@
+     sprites.append((POKEBALL_FILE, "PNG"))
+     # Pillow may decode an image without checking its complete end marker.
+     trailers = {"GIF": b";", "PNG": b"\x00\x00\x00\x00IEND\xaeB`\x82"}
+-    invalid = False
++    errors = []
+     for filename, image_format in sprites:
+         path = os.path.join(assets_dir, filename)
+         try:
+@@ -105,13 +105,24 @@
+             OSError, SyntaxError, ValueError, EOFError, IndexError, struct.error,
+             Image.DecompressionBombError,
+         ) as exc:
+-            invalid = True
+-            print(f"{filename}: {exc}", file=sys.stderr)
+-
+-    if invalid:
+-        return 1
+-    print(f"All {len(sprites)} bundled assets are valid.")
+-    return 0
++            errors.append({"asset": filename, "error": str(exc)})
++            if not json_output:
++                print(f"{filename}: {exc}", file=sys.stderr)
++
++    if json_output:
++        import json
++
++        total = len(sprites)
++        invalid = len(errors)
++        print(json.dumps({
++            "total": total,
++            "invalid": invalid,
++            "valid": total - invalid,
++            "errors": sorted(errors, key=lambda error: error["asset"]),
++        }))
++    elif not errors:
++        print(f"All {len(sprites)} bundled assets are valid.")
++    return 1 if errors else 0
+ 
+ 
+ def get_pid_dir():
+@@ -711,11 +722,11 @@
+     parser.add_argument(
+         "--json",
+         action="store_true",
+-        help="output the --list-pets catalog as a JSON array",
++        help="output the --list-pets catalog as a JSON array or the --check-assets report as a JSON object",
+     )
+     args = parser.parse_args()
+-    if args.json and not args.list_pets:
+-        parser.error("--json requires --list-pets")
++    if args.json and not (args.list_pets or args.check_assets):
++        parser.error("--json requires --list-pets or --check-assets")
+     if args.list_pets and (
+         args.pokemon or args.all or args.interactive or args.stop or args.check_assets
+     ):
+@@ -749,7 +760,7 @@
+                 print(pokemon_name)
+         sys.exit(0)
+     if args.check_assets:
+-        sys.exit(check_assets())
++        sys.exit(check_assets(json_output=args.json))
+     if args.stop:
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)

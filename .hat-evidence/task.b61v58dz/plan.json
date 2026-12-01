@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "route": "LOCAL_BOUNDED",
+    "risk": "routine",
+    "validation": "unittest",
+    "target": "main.py",
+    "start": "def _apply_gdk_empty_input_region(gdk_win):",
+    "end": "def parse_args():",
+    "signature": "def run_pet_window(pokemon_name, interactive=False, *, config=None):",
+    "requirement": "Only wire runtime settings inside run_pet_window. Preserve all GTK/UI code and callback schedules. Extend signature with keyword-only `config=None`. Import default_config from pet_config locally and advance_sprite_frames in the local pet_animations import. Set settings=default_config() if config is None else config and set interactive=interactive and settings[\"interaction_enabled\"] before any interactive-dependent code. Pass config=settings to BehaviorDirector. On passive hover poll, require both not interactive and settings[\"interaction_enabled\"] (else no tracker polling). In main_loop_tick replace the legacy GIF elapsed/frame loop with `state[\"frame_idx\"], state[\"frame_elapsed_ms\"] = advance_sprite_frames(frames, state[\"frame_idx\"], state[\"frame_elapsed_ms\"], TICK_MS, pose.frame_speed, settings[\"animation_speed\"])`. Keep frames selection, rendering, and actual 50ms timing unchanged. No CLI or PID changes.\nExact source excerpt:\ndef run_pet_window(pokemon_name, interactive=False):\n    # Force XWayland/X11 when DISPLAY is set (even if the session exports\n    # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes\n    # click-through, and passive cursor-hover reactions work reliably.\n    if (\n        sys.platform.startswith(\"linux\")\n        and os.environ.get(\"DISPLAY\")\n        and not os.environ.get(\"POKEDESKBUDDY_ALLOW_WAYLAND\")\n    ):\n        os.environ[\"GDK_BACKEND\"] = \"x11\"\n\n    import gi\n    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale\n    from x11_overlay import PointerTracker, apply_overlay_hints\n\n    gi.require_version(\"Gtk\", \"3.0\")\n    gi.require_version(\"Gdk\", \"3.0\")\n    gi.require_version(\"GdkPixbuf\", \"2.0\")\n    from gi.repository import Gdk, GdkPixbuf, GLib, Gtk\n\nExact source excerpt:\n    ctx = MotionContext(\n        x=random.uniform(min_x, max_x),\n        y=random.uniform(min_y, max_y),\n        min_x=min_x,\n        min_y=min_y,\n        max_x=max_x,\n        max_y=max_y,\n    )\n    director = BehaviorDirector(pokemon_name, ctx)\n    pointer_tracker = PointerTracker()\n\nExact source excerpt:\n        # Passively check if cursor hovered over the pet every 150ms.\n        state[\"hover_poll_counter\"] += 1\n        if state[\"hover_poll_counter\"] >= 3:\n            state[\"hover_poll_counter\"] = 0\n            if not interactive:\n                check_passive_cursor_hover()\n\n        if state[\"paused_by_interactive\"]:\n            # While hovered in interactive mode, still play the hover animation in place!\n            pose = director.step()\n            # Keep position pinned while user may click the close button or drag.\n        else:\n            prev_x, prev_y = round(ctx.x), round(ctx.y)\n            pose = director.step()\n            new_x, new_y = round(ctx.x), round(ctx.y)\n            if new_x != prev_x or new_y != prev_y:\n                window.move(new_x, new_y)\n\n        state[\"pose\"] = pose\n\n        # Advance GIF frame proportional to current behavior's playback speed.\n        frames = back_frames if pose.view == \"back\" else front_frames\n        _, duration_ms = frames[state[\"frame_idx\"] % len(frames)]\n        state[\"frame_elapsed_ms\"] += TICK_MS * pose.frame_speed\n        while state[\"frame_elapsed_ms\"] >= duration_ms:\n            state[\"frame_elapsed_ms\"] -= duration_ms\n            state[\"frame_idx\"] = (state[\"frame_idx\"] + 1) % len(frames)\n            _, duration_ms = frames[state[\"frame_idx\"] % len(frames)]\n\n        render_current_frame(pose)\n        return True\n\nUse the edit tool on exactly main.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.",
+    "acceptance": "3 Linux mocked-runtime tests plus 70 previous pass. Default retains passive hover/passthrough and timing, nondefaults reach actual tick and director, interaction disabled overrides --interactive and blocks passive poll.",
+    "min_tests": 73,
+    "model": "ollama/qwen3.5:9b",
+    "initial_seconds": 120,
+    "local_seconds": 180
+  },
+  "route": "LOCAL_BOUNDED",
+  "local_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "cloud_model": "openai/gpt-6.2-sol#high",
+  "validation": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "scope": [
+    "main.py"
+  ],
+  "syntax": [
+    "/usr/bin/python3",
+    "-m",
+    "compileall",
+    "-q",
+    "main.py"
+  ],
+  "cloud_seconds": 240,
+  "review_seconds": 90
+}

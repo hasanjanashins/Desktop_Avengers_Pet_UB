@@ -1,0 +1,158 @@
+HAT evidence: /home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task._y_a0cnc
+{
+  "accepted": true,
+  "attempts": [
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 20.783,
+      "timeout_reason": null,
+      "first_tool_seconds": 18.241,
+      "first_source_edit_seconds": 18.278,
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "requests": [
+        {
+          "request_id": 1,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 17999,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 6.776,
+          "first_data_seconds": 6.776,
+          "response_seconds": 17.642,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 4736,
+          "completion_tokens": 403,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 2,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 19871,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.117,
+          "first_data_seconds": 0.118,
+          "response_seconds": 2.406,
+          "provider_error": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 5161,
+          "completion_tokens": 84,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        }
+      ],
+      "usage_records": 2,
+      "provider_requests": 2,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "provider_usage": {
+        "prompt_tokens": 9897,
+        "completion_tokens": 487
+      },
+      "selected_model": "ollama/qwen3.5:9b",
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 4736,
+          "output": 403,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 23,
+          "output": 84,
+          "reasoning": 0,
+          "cache": {
+            "read": 5138,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "gates": {
+        "ok": true,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 0,
+        "test_count": 84,
+        "failures": [],
+        "timeout_reason": null
+      }
+    },
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 9.456,
+      "timeout_reason": null,
+      "first_tool_seconds": null,
+      "first_source_edit_seconds": null,
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 812,
+          "output": 8,
+          "reasoning": 41,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "cloud-review",
+      "gates": null
+    }
+  ],
+  "escalated": false,
+  "reviewed": true,
+  "selected_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "corrective_attempts": 0,
+  "baseline_tests": {
+    "returncode": 1,
+    "test_count": 84,
+    "timed_out": false
+  },
+  "timeout_reason": null,
+  "fallback_outcome": "not_needed",
+  "promoted": true,
+  "permission_requests_observed": 0,
+  "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task._y_a0cnc",
+  "path": "main.py",
+  "seconds": 43.189
+}

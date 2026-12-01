@@ -1,0 +1,26 @@
+--- a/pet_config.py
++++ b/pet_config.py
+@@ -91,5 +91,22 @@
+ # BEGIN task C: saving
+ def save_config(path: str | os.PathLike[str], values: object) -> None:
+     """Validate settings and atomically replace the destination with UTF-8 JSON."""
+-    raise NotImplementedError
++    validate_config(values)
++    temp_path: str | None = None
++    try:
++        destination = Path(path)
++        normalized = json.dumps(values, ensure_ascii=False, default=str)
++        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) as stream:
++            temp_path = stream.name
++            json.dump(normalized, stream, allow_nan=False)
++            stream.flush()
++            os.fsync(stream.fileno())
++    except BaseException:
++        if temp_path is not None and os.path.exists(temp_path):
++            try:
++                os.unlink(temp_path)
++            except OSError:
++                pass
++        raise
++    os.replace(temp_path, destination)
+ # END task C: saving

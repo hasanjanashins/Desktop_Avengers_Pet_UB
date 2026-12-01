@@ -1,0 +1,54 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 21218, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 1.305, "event": "headers", "request_id": 1}
+{"seconds": 1.305, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 5436, "completion_tokens": 103, "event": "usage", "request_id": 1}
+{"seconds": 4.037, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 21926, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 0.14, "event": "headers", "request_id": 2}
+{"seconds": 0.14, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"reason": "tool_calls", "event": "finish", "request_id": 2}
+{"prompt_tokens": 5596, "completion_tokens": 75, "event": "usage", "request_id": 2}
+{"seconds": 2.11, "event": "response_end", "request_id": 2}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 38994, "event": "request", "request_id": 3}
+{"status": 200, "seconds": 4.454, "event": "headers", "request_id": 3}
+{"seconds": 4.455, "event": "first_data", "request_id": 3}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 3}
+{"reason": "tool_calls", "event": "finish", "request_id": 3}
+{"prompt_tokens": 10780, "completion_tokens": 758, "event": "usage", "request_id": 3}
+{"seconds": 25.325, "event": "response_end", "request_id": 3}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 42169, "event": "request", "request_id": 4}
+{"status": 200, "seconds": 0.797, "event": "headers", "request_id": 4}
+{"seconds": 0.797, "event": "first_data", "request_id": 4}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 4}
+{"reason": "tool_calls", "event": "finish", "request_id": 4}
+{"prompt_tokens": 11562, "completion_tokens": 224, "event": "usage", "request_id": 4}
+{"seconds": 7.271, "event": "response_end", "request_id": 4}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 43122, "event": "request", "request_id": 5}
+{"status": 200, "seconds": 0.132, "event": "headers", "request_id": 5}
+{"seconds": 0.132, "event": "first_data", "request_id": 5}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 5}
+{"reason": "tool_calls", "event": "finish", "request_id": 5}
+{"prompt_tokens": 11809, "completion_tokens": 240, "event": "usage", "request_id": 5}
+{"seconds": 7.089, "event": "response_end", "request_id": 5}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 44393, "event": "request", "request_id": 6}
+{"status": 200, "seconds": 0.138, "event": "headers", "request_id": 6}
+{"seconds": 0.139, "event": "first_data", "request_id": 6}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 6}
+{"reason": "tool_calls", "event": "finish", "request_id": 6}
+{"prompt_tokens": 12072, "completion_tokens": 274, "event": "usage", "request_id": 6}
+{"seconds": 8.067, "event": "response_end", "request_id": 6}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 45544, "event": "request", "request_id": 7}
+{"status": 200, "seconds": 0.138, "event": "headers", "request_id": 7}
+{"seconds": 0.138, "event": "first_data", "request_id": 7}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 7}
+{"reason": "tool_calls", "event": "finish", "request_id": 7}
+{"prompt_tokens": 12369, "completion_tokens": 1283, "event": "usage", "request_id": 7}
+{"seconds": 37.678, "event": "response_end", "request_id": 7}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 52302, "event": "request", "request_id": 8}
+{"status": 200, "seconds": 0.139, "event": "headers", "request_id": 8}
+{"seconds": 0.14, "event": "first_data", "request_id": 8}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 8}
+{"detail": "[Errno 32] Broken pipe", "event": "transport", "request_id": 8}

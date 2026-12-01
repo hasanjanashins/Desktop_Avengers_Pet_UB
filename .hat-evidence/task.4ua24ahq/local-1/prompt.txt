@@ -1,0 +1,86 @@
+Edit only mac_overlay.py between checkpoint lines 21–399, preserving both anchors:
+START: from pet_animations import (
+END: EOF
+Required signature or interface:     config=None,
+Behavior: Only wire runtime settings into existing macOS backend. In the current top-level pet_animations import list add advance_sprite_frames; local import default_config from pet_config inside run_mac_pet_window. Extend keyword options with config=None after composite_pose_image (all old calls unchanged). Set settings=default_config() if config is None else config and interactive=interactive and settings["interaction_enabled"] before any interactive-dependent setup. Pass config=settings to BehaviorDirector. In active phase passive polling condition use `if not interactive and settings["interaction_enabled"]:`. Replace legacy GIF duration/elapsed block after frames selection with assignment to state frame_idx and frame_elapsed_ms via advance_sprite_frames(frames, old frame_idx, old frame_elapsed_ms, TICK_INTERVAL_SEC * 1000.0, pose.frame_speed, settings["animation_speed"]). Keep all native panel, callbacks, conditions and 50ms real NSTimer schedule otherwise exactly. No new module imports of native libs.
+Exact source excerpt:
+from pet_animations import (
+    BehaviorDirector,
+    MotionContext,
+    Pose,
+    compute_depth_scale,
+)
+
+Exact source excerpt:
+def run_mac_pet_window(
+    pokemon_name: str,
+    *,
+    interactive: bool,
+    assets_dir: str,
+    pokemon_map: dict,
+    canvas_size: int,
+    base_sprite_size: int,
+    pokeball_size: int,
+    load_pil_frames,
+    composite_pose_image,
+):
+    """Launch a transparent animated Pokemon overlay on macOS via AppKit."""
+    import AppKit
+    import Foundation
+    import objc
+
+Exact source excerpt:
+    ctx = MotionContext(
+        x=random.uniform(min_x, max_x),
+        y=random.uniform(min_y, max_y),
+        min_x=min_x,
+        min_y=min_y,
+        max_x=max_x,
+        max_y=max_y,
+    )
+    director = BehaviorDirector(pokemon_name, ctx)
+
+Exact source excerpt:
+            # Active animation & roaming phase
+            if not interactive:
+                state["hover_poll_counter"] += 1
+                if state["hover_poll_counter"] >= 3:
+                    state["hover_poll_counter"] = 0
+                    mouse_pt = AppKit.NSEvent.mouseLocation()
+                    px = float(mouse_pt.x)
+                    py = screen_h - float(mouse_pt.y)
+                    margin = 16.0
+                    inside = (
+                        ctx.x + margin <= px <= ctx.x + canvas_size - margin
+                        and ctx.y + margin <= py <= ctx.y + canvas_size - margin
+                    )
+                    if inside and not state["cursor_was_inside"]:
+                        director.trigger_hover_play()
+                    state["cursor_was_inside"] = inside
+
+            if interactive and state["hovered"]:
+                pose = director.step()
+            else:
+                prev_x, prev_y = round(ctx.x), round(ctx.y)
+                pose = director.step()
+                new_x, new_y = round(ctx.x), round(ctx.y)
+                if new_x != prev_x or new_y != prev_y:
+                    panel.setFrameOrigin_((new_x, round(topdown_to_cocoa_y(new_y))))
+
+            state["pose"] = pose
+
+            frames = back_frames if pose.view == "back" else front_frames
+            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+            state["frame_elapsed_ms"] += TICK_INTERVAL_SEC * 1000.0 * pose.frame_speed
+            while state["frame_elapsed_ms"] >= duration_ms:
+                state["frame_elapsed_ms"] -= duration_ms
+                state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+                _, duration_ms = frames[state["frame_idx"] % len(frames)]
+
+            render_current_frame(pose)
+            view.setNeedsDisplay_(True)
+
+Use the edit tool on exactly mac_overlay.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.
+Acceptance criteria: 3 AppKit-timer stub tests plus 73 previous pass. Same config and timing policy as Linux, disabled interaction click-through/no poll, defaults preserve UI.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+Read mac_overlay.py starting at line 21 (one-based), at most 379 lines total. Prefer small windows around relevant code; do not repeatedly read the full file.

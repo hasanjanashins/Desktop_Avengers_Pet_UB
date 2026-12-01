@@ -1,0 +1,14 @@
+--- a8963de/main.py
++++ main.py
+@@ -649,6 +649,11 @@
+         help="enable mouse dragging, hover-pause, double-click Poke Ball toggle, and close button (disables click-through)",
+     )
+     parser.add_argument(
++        "--check-assets",
++        action="store_true",
++        help="verify that all sprite asset files exist in the assets directory before launching",
++    )
++    parser.add_argument(
+         "--stop",
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",

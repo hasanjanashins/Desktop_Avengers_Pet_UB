@@ -1,0 +1,33 @@
+{
+  "target": "pet_config.py",
+  "signature": "def save_config(path: str | os.PathLike[str], values: object) -> None:",
+  "requirement": "Implement atomic save to an explicit str or PathLike path. Validate values first via validate_config(), then destination=Path(path). In one try block open tempfile.NamedTemporaryFile(mode=\"w\", encoding=\"utf-8\", dir=destination.parent, delete=False) in with, remember stream.name immediately, json.dump(normalized, stream, allow_nan=False), flush, and os.fsync(stream.fileno()). Only after successful close, os.replace(temp_path, destination). Initialize temp_path=None before the try. Use except BaseException: attempt os.unlink(temp_path) if created; ignore only cleanup OSError and bare raise the original exception. No writes to destination until os.replace; no postcommit operations that can fail. No directory creation, locks or global paths. json, os, tempfile, Path and validate_config are already available. Use the edit tool on the literal repository-root relative path pet_config.py (no src/ path), using the inline exact excerpt, then end with a short final response. Do not reread or run tools after a successful edit; the runner verifies it.",
+  "acceptance": "8 fixed saving tests plus all 47 earlier tests pass. Successful round trip and same-directory atomic replacement; invalid input and temp creation/write/fsync/replace failures preserve old bytes and clean up the staged file when possible.",
+  "actual_diff": "--- a/pet_config.py\n+++ b/pet_config.py\n@@ -91,5 +91,23 @@\n # BEGIN task C: saving\n def save_config(path: str | os.PathLike[str], values: object) -> None:\n     \"\"\"Validate settings and atomically replace the destination with UTF-8 JSON.\"\"\"\n-    raise NotImplementedError\n+    normalized = validate_config(values)\n+    destination = Path(path)\n+    temp_path = None\n+    try:\n+        with tempfile.NamedTemporaryFile(\n+            mode=\"w\", encoding=\"utf-8\", dir=destination.parent, delete=False\n+        ) as stream:\n+            temp_path = stream.name\n+            json.dump(normalized, stream, allow_nan=False)\n+            stream.flush()\n+            os.fsync(stream.fileno())\n+        os.replace(temp_path, destination)\n+    except BaseException:\n+        if temp_path is not None:\n+            try:\n+                os.unlink(temp_path)\n+            except OSError:\n+                pass\n+        raise\n # END task C: saving\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "pet_config.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 55
+  }
+}

@@ -1,0 +1,21 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 21339, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 1.511, "event": "headers", "request_id": 1}
+{"seconds": 1.511, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 5472, "completion_tokens": 737, "event": "usage", "request_id": 1}
+{"seconds": 21.209, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 24650, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 0.725, "event": "headers", "request_id": 2}
+{"seconds": 0.725, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"reason": "tool_calls", "event": "finish", "request_id": 2}
+{"prompt_tokens": 6232, "completion_tokens": 1460, "event": "usage", "request_id": 2}
+{"seconds": 42.1, "event": "response_end", "request_id": 2}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 31014, "event": "request", "request_id": 3}
+{"status": 200, "seconds": 1.397, "event": "headers", "request_id": 3}
+{"seconds": 1.398, "event": "first_data", "request_id": 3}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 3}
+{"reason": "stop", "event": "finish", "request_id": 3}
+{"prompt_tokens": 7714, "completion_tokens": 185, "event": "usage", "request_id": 3}
+{"seconds": 6.642, "event": "response_end", "request_id": 3}

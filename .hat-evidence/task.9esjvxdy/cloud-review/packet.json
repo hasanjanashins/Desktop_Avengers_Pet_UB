@@ -1,0 +1,33 @@
+{
+  "target": "main.py",
+  "signature": "def parse_args():",
+  "requirement": "DR-02: Extend existing parse_args() (argparse.Namespace) and the nearby __main__ if args.list_pets: branch only. The --json option is an optional store_true format modifier, defaults to False, and should be documented in parser help. After parse_args() parses arguments, reject args.json when not args.list_pets with parser.error(\"--json requires --list-pets\") (exit 2; no action). With --list-pets and a conflicting original action, keep the current --list-pets parser error unchanged, including when --json is present. Either flag order works. In the existing list-pets dispatch (before the end anchor), if JSON is requested use a local import of the Python standard-library json module and print one json.dumps(sorted(POKEMON)) array followed by newline. Otherwise keep the existing one-name-per-line listing with identical output. Retain sys.exit(0) for both formats. POKEMON is defined earlier and is the only authoritative source. Use minimal changes; preserve the existing launch_all() and command resolution verbatim, the --check-assets check, and everything outside the marked lines.",
+  "acceptance": "Keep fixed tests immutable. All 20 unittest cases must pass, including four test_list_pets_json tests and the previous 16. Actual headless --list-pets --json must exit 0 with no stderr, exactly the sorted catalog as a JSON array, and no state creation or modification. It works with no Pillow/assets/desktop libraries and from unrelated cwd. Unsupported --json exits 2 with the specified error before any desktop init, pet spawning, asset checks, or PID operations. Keep all existing plain listing, --check-assets, stop and launch behavior. Do not edit tests, assets, other files, or anchors.",
+  "actual_diff": "--- a/main.py\n+++ b/main.py\n@@ -708,7 +708,14 @@\n         action=\"store_true\",\n         help=\"list available Pokemon names and exit\",\n     )\n+    parser.add_argument(\n+        \"--json\",\n+        action=\"store_true\",\n+        help=\"output the --list-pets catalog as a JSON array\",\n+    )\n     args = parser.parse_args()\n+    if args.json and not args.list_pets:\n+        parser.error(\"--json requires --list-pets\")\n     if args.list_pets and (\n         args.pokemon or args.all or args.interactive or args.stop or args.check_assets\n     ):\n@@ -733,8 +740,13 @@\n if __name__ == \"__main__\":\n     args = parse_args()\n     if args.list_pets:\n-        for pokemon_name in sorted(POKEMON):\n-            print(pokemon_name)\n+        if args.json:\n+            import json\n+\n+            print(json.dumps(sorted(POKEMON)))\n+        else:\n+            for pokemon_name in sorted(POKEMON):\n+                print(pokemon_name)\n         sys.exit(0)\n     if args.check_assets:\n         sys.exit(check_assets())\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 20
+  }
+}

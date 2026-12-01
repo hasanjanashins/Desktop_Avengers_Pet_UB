@@ -1,0 +1,6 @@
+Route: CLOUD_DIRECT. This task requires modifying existing main.py and adding a separate regression test module, outside the LOCAL_BOUNDED one-existing-file contract.
+Approved paths and expected changes: modify main.py to expose and safely dispatch --list-pets from POKEMON; add tests/test_list_pets.py for headless, foreign-cwd, sorted/complete/unique output and no PID or pet state changes. Preserve existing CLI and preexisting main.py edits, tests/test_check_assets.py and assets. No README/config/other source changes, push or deployment.
+Syntax: python3 -m compileall -q main.py tests/test_list_pets.py
+Suite: python3 -B -m unittest discover -s tests -v (expect >=14: existing suite plus at least 3 new cases)
+Additional probes: invoke list-pets by absolute path from a temporary cwd with no display and isolated state; verify asset checker still succeeds.
+Interpreter discovery: PATH python3 (3.10.12) has no Pillow and baseline unittest returns 1 on import; /usr/bin/python3 (3.14.4, Pillow 12.1.1) runs all 11 existing tests with exit 0. Use /usr/bin/python3 for syntax, full suite and --check-assets checks. Also verify the exact python3 --list-pets invocation (headless and without Pillow) and separate foreign-cwd check.

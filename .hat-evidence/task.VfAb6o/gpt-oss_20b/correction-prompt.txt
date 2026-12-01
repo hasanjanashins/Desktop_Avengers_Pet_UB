@@ -1,0 +1,34 @@
+CORRECTIVE ATTEMPT: Keep the original scope and requirements. Fix the actual independent failures below in main.py only. Do not modify tests.
+
+HAT scope/acceptance: {"changes": {"added": [], "modified": ["main.py"], "deleted": [], "violations": []}, "missing": {"modified": [], "changed": []}, "failures": ["validation_failed", "insufficient_tests"]}
+Syntax exit 1: 
+CLI exit 1:   File "/workspace/main.py", line 238
+    """Composite a sprite frame with 3D depth scaling, walk bounce, tilt & emotes.
+                                     ^
+SyntaxError: invalid decimal literal
+
+Unittest stderr:
+test_check_assets (unittest.loader._FailedTest.test_check_assets) ... ERROR
+
+======================================================================
+ERROR: test_check_assets (unittest.loader._FailedTest.test_check_assets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_check_assets
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/workspace/tests/test_check_assets.py", line 14, in <module>
+    import main
+  File "/workspace/main.py", line 238
+    """Composite a sprite frame with 3D depth scaling, walk bounce, tilt & emotes.
+                                     ^
+SyntaxError: invalid decimal literal
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

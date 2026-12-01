@@ -1,0 +1,12 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 24048, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 1.5, "event": "headers", "request_id": 1}
+{"seconds": 1.5, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 6047, "completion_tokens": 220, "event": "usage", "request_id": 1}
+{"seconds": 7.847, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 30152, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 1.444, "event": "headers", "request_id": 2}
+{"seconds": 1.445, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"detail": "[Errno 32] Broken pipe", "event": "transport", "request_id": 2}

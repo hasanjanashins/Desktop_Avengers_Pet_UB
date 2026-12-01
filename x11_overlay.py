@@ -87,6 +87,12 @@ def _load_x11_libs():
     x11.XCloseDisplay.restype = c_int
     x11.XDefaultRootWindow.argtypes = [c_void_p]
     x11.XDefaultRootWindow.restype = c_ulong
+    x11.XDefaultScreen.argtypes = [c_void_p]
+    x11.XDefaultScreen.restype = c_int
+    x11.XDisplayWidth.argtypes = [c_void_p, c_int]
+    x11.XDisplayWidth.restype = c_int
+    x11.XDisplayHeight.argtypes = [c_void_p, c_int]
+    x11.XDisplayHeight.restype = c_int
     x11.XInternAtom.argtypes = [c_void_p, c_char_p, c_int]
     x11.XInternAtom.restype = c_ulong
     x11.XGetWindowProperty.argtypes = [
@@ -305,6 +311,7 @@ def apply_overlay_hints(
     window_title,
     *,
     click_through=True,
+    restore_input_shape=False,
     no_focus=True,
     always_on_top=True,
     skip_taskbar=True,
@@ -359,6 +366,8 @@ def apply_overlay_hints(
             for win in matched:
                 if click_through and empty_region:
                     _set_click_through_recursive(x11, xfixes, dpy, win, empty_region)
+                elif restore_input_shape:
+                    _set_click_through_recursive(x11, xfixes, dpy, win, 0)
                 if no_focus:
                     _set_no_focus(x11, dpy, win, atom_wm_protocols, atom_take_focus)
                 if always_on_top:
@@ -396,6 +405,16 @@ class PointerTracker:
                 self._x11 = x11
                 self._dpy = dpy
                 self._root = x11.XDefaultRootWindow(dpy)
+
+    def get_screen_size(self):
+        if not self._dpy or not self._x11:
+            return None
+        scr = self._x11.XDefaultScreen(self._dpy)
+        w = self._x11.XDisplayWidth(self._dpy, scr)
+        h = self._x11.XDisplayHeight(self._dpy, scr)
+        if w > 0 and h > 0:
+            return w, h
+        return None
 
     def get_position(self):
         if not self._dpy:

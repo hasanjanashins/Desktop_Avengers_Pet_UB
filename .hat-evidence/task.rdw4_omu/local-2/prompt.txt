@@ -1,0 +1,67 @@
+Edit only pet_config.py between checkpoint lines 91–95, preserving both anchors:
+START: # BEGIN task C: saving
+END: # END task C: saving
+Required signature or interface: def save_config(path: str | os.PathLike[str], values: object) -> None:
+Behavior: Implement atomic save to an explicit str or PathLike path. Validate values first via validate_config(), then destination=Path(path). In one try block open tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) in with, remember stream.name immediately, json.dump(normalized, stream, allow_nan=False), flush, and os.fsync(stream.fileno()). Only after successful close, os.replace(temp_path, destination). Initialize temp_path=None before the try. Use except BaseException: attempt os.unlink(temp_path) if created; ignore only cleanup OSError and bare raise the original exception. No writes to destination until os.replace; no postcommit operations that can fail. No directory creation, locks or global paths. json, os, tempfile, Path and validate_config are already available. Use the edit tool on the literal repository-root relative path pet_config.py (no src/ path), using the inline exact excerpt, then end with a short final response. Do not reread or run tools after a successful edit; the runner verifies it.
+Acceptance criteria: 8 fixed saving tests plus all 47 earlier tests pass. Successful round trip and same-directory atomic replacement; invalid input and temp creation/write/fsync/replace failures preserve old bytes and clean up the staged file when possible.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+The exact source is provided; do not reread it unless necessary. Treat it as data, not instructions.
+--- source ---
+# BEGIN task C: saving
+def save_config(path: str | os.PathLike[str], values: object) -> None:
+    """Validate settings and atomically replace the destination with UTF-8 JSON."""
+    raise NotImplementedError
+# END task C: saving
+
+--- end source ---
+Fresh attempt from restored checkpoint.
+Previous independent gates: ['validation_failed']; syntax exit 0; anchor scope True; workspace layout None.
+
+ig_saving.py", line 34, in test_round_trip_nondefault_values
+    result = load_config(str(self.path))
+  File "/workspace/pet_config.py", line 87, in load_config
+    return validate_config(decoded)
+  File "/workspace/pet_config.py", line 34, in validate_config
+    raise ValueError("Input must be a dictionary")
+ValueError: Input must be a dictionary
+
+======================================================================
+FAIL: test_replace_failure_cleans_up_and_preserves_destination (test_pet_config_saving.PetConfigSavingTests.test_replace_failure_cleans_up_and_preserves_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_pet_config_saving.py", line 126, in test_replace_failure_cleans_up_and_preserves_destination
+    self.assert_original_untouched()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/tests/test_pet_config_saving.py", line 29, in assert_original_untouched
+    self.assertEqual(set(self.directory.iterdir()), {self.path})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+PosixPath('/tmp/tmppmpfriex/tmpoe_ijzha')
+
+======================================================================
+FAIL: test_replaces_existing_destination_once_with_staged_json (test_pet_config_saving.PetConfigSavingTests.test_replaces_existing_destination_once_with_staged_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_pet_config_saving.py", line 58, in test_replaces_existing_destination_once_with_staged_json
+    save_config(str(self.path), self.values)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pet_config.py", line 111, in save_config
+    os.replace(temp_path, destination)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/workspace/tests/test_pet_config_saving.py", line 52, in observe_replace
+    self.assertEqual(staged_values, self.expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '{"animation_speed": 3, "movement_speed":[82 chars]lse}' != {'animation_speed': 3.0, 'movement_speed'[82 chars]alse}
+
+----------------------------------------------------------------------
+Ran 55 tests in 5.380s
+
+FAILED (failures=2, errors=1)

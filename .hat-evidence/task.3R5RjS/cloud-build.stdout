@@ -1,0 +1,1 @@
+Added `tests/test_list_pets_count.py` with five stdlib-only tests covering both flag orders, headless execution and state preservation, and the required argument errors. No other files were edited, and no commands or tests were run.

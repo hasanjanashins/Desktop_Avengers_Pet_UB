@@ -1,0 +1,469 @@
+2026-11-30T18:25:38+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:55:38 | 200 |   2.94ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:25:38+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:55:38 | 200 | 523.672µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:55:39 | 200 |   2.22ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:55:39 | 200 |   1.01ms |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.884+05:30 level=INFO source=server.go:108 msg="using llama-server for model" model=/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.884+05:30 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807 --port 36095 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj /usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807 --load-mode dio --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.885+05:30 level=INFO source=sched.go:656 msg="system memory" total="14.8 GiB" free="9.7 GiB" free_swap="7.9 GiB"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.885+05:30 level=INFO source=sched.go:663 msg="gpu memory" id=0 library=ROCm available="15.4 GiB" free="15.8 GiB" minimum="457.0 MiB" overhead="0 B"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.885+05:30 level=INFO source=llama_server.go:1147 msg="loading model via llama-server" model=/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.885+05:30 level=INFO source=llama_server.go:1400 msg="waiting for llama-server to start responding"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:39.885+05:30 level=INFO source=llama_server.go:1455 msg="waiting for llama-server to become available" status="llm server not responding"
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  llama_server: initializing ...
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-zen4.so
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16384 MiB):
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:   Device 0: AMD Radeon Graphics, gfx1151 (0x1151), VMM: no, Wave Size: 32, VRAM: 16384 MiB
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_backend: loaded ROCm backend from /usr/local/lib/ollama/rocm_v7_2/libggml-hip.so
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param: common_params_print_info: build 1 (52f6e0247) with GNU 13.3.1 for Linux x86_64
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param: device_info:
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param:   - CPU     : AMD RYZEN AI MAX+ 392 w/ Radeon 8060S (15108 MiB, 15108 MiB free)
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param:   - ROCm0   : AMD Radeon Graphics (16384 MiB, 16210 MiB free)
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | REPACK = 1 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 |
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  init_listene: The UI is disabled
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          init: using 23 threads for HTTP server
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: handle_mistral3_clip: detected Ollama-format mistral3 GGUF used as mmproj; translating
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: model name:
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: description:
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: GGUF version: 3
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: alignment:    32
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: n_tensors:    585
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: n_kv:         67
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: has vision encoder
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: loading model '/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807'
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: local path '/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807'
+2026-11-30T18:25:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: handle_mistral3_clip: detected Ollama-format mistral3 GGUF used as mmproj; translating
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 880.24 MiB (took 35.95 ms)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_fit_a: fitting params to device memory ...
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: getting device memory data for initial parameters:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - ROCm0 (Graphics)   | 16384 = 16064 + (16107 = 13299 +    2560 +     248) +      -15787 |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - Host               |                    416 =   360 +       0 +      56                |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: projected to use 16107 MiB of device memory vs. 16064 MiB of free device memory
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: cannot meet free memory target of 1839 MiB, need to reduce device memory by 1882 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: context size set by user to 16384 -> no change
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: id=0, target=14224 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:40.137+05:30 level=INFO source=llama_server.go:1455 msg="waiting for llama-server to become available" status="llm server loading model"
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - ROCm0 (Graphics)   | 16384 = 16064 + (  323 =     0 +       0 +     323) +          -3 |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - Host               |                  16275 = 13659 +    2560 +      56                |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: memory for test allocation by device:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: id=0, n_layer= 0, n_part= 0, overflow_type=4, mem=   323 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: filling dense layers back-to-front:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - ROCm0 (Graphics)   | 16384 = 16064 + (16107 = 13299 +    2560 +     248) +      -15787 |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - Host               |                    416 =   360 +       0 +      56                |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: memory for test allocation by device:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: id=0, n_layer=41, n_part= 0, overflow_type=4, mem= 16107 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: start filling device 0, delta=41
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - ROCm0 (Graphics)   | 16384 = 16064 + (14159 = 11596 +    2240 +     323) +      -13839 |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - Host               |                   2439 =  2063 +     320 +      56                |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: memory for test allocation by device:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: id=0, n_layer=36, n_part= 0, overflow_type=4, mem= 14159 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: set ngl_per_device[0].n_layer=36
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - ROCm0 (Graphics)   | 16384 = 16048 + (14564 = 11936 +    2304 +     323) +      -14228 |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_memory_breakdown_print: |   - Host               |                   2034 =  1722 +     256 +      56                |
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: memory for test allocation by device:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: id=0, n_layer=37, n_part= 0, overflow_type=4, mem= 14564 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl: set ngl_per_device_high[0].n_layer=37
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_params_fit_impl:   - ROCm0 (AMD Radeon Graphics): 36 layers,  14159 MiB used,   1904 MiB free
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_fit_params: successfully fit params to free device memory
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: common_fit_params: fitting params to free memory took 0.54 seconds
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: handle_mistral3: detected Ollama-format mistral3 GGUF; applying compatibility fixes
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: impl: file '/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807' opened with direct I/O (alignment: 4096 bytes)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: loaded meta data with 55 key-value pairs and 363 tensors from /usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807 (version GGUF V3 (latest))
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   0:                       general.architecture str              = mistral3
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   1:                          general.file_type u32              = 15
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   2:                    general.parameter_count u64              = 24011361280
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   4:              mistral3.attention.head_count u32              = 32
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   5:           mistral3.attention.head_count_kv u32              = 8
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   6:              mistral3.attention.key_length u32              = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   7:  mistral3.attention.layer_norm_rms_epsilon f32              = 0.000010
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   8:            mistral3.attention.value_length u32              = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv   9:                       mistral3.block_count u32              = 40
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  10:                    mistral3.context_length u32              = 393216
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  11:                  mistral3.embedding_length u32              = 5120
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  12:               mistral3.feed_forward_length u32              = 32768
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  13:                 mistral3.image_token_index u32              = 10
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  14:                 mistral3.mm.projector_bias bool             = false
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  15:           mistral3.mm.projector_hidden_act str              = gelu
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  16:              mistral3.rope.dimension_count u32              = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  17:                    mistral3.rope.freq_base f32              = 100000000.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  18:            mistral3.rope.scaling.beta_fast f32              = 32.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  19:            mistral3.rope.scaling.beta_slow f32              = 1.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  20:               mistral3.rope.scaling.factor f32              = 48.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  21:               mistral3.rope.scaling.mscale f32              = 1.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  22:       mistral3.rope.scaling.mscale_all_dim f32              = 1.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  23: mistral3.rope.scaling.original_context_length u32              = 8192
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  24:                 mistral3.rope.scaling.type str              = yarn
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  25:                 mistral3.rope.scaling_beta f32              = 0.100000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  26:                mistral3.spatial_merge_size u32              = 2
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  27:       mistral3.vision.attention.head_count u32              = 16
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  28:       mistral3.vision.attention.key_length u32              = 64
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  29:                mistral3.vision.block_count u32              = 24
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  30:           mistral3.vision.embedding_length u32              = 1024
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  31:        mistral3.vision.feed_forward_length u32              = 4096
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  32:                 mistral3.vision.image_size u32              = 1540
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  33:               mistral3.vision.num_channels u32              = 3
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  34:                 mistral3.vision.patch_size u32              = 14
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  35:             mistral3.vision.rope.freq_base f32              = 10000.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  36:                        mistral3.vocab_size u32              = 131072
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  37:               tokenizer.ggml.add_bos_token bool             = true
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  38:               tokenizer.ggml.add_eos_token bool             = false
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  39:           tokenizer.ggml.add_padding_token bool             = false
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  40:           tokenizer.ggml.add_unknown_token bool             = false
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  41:                tokenizer.ggml.bos_token_id u32              = 1
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  42:                tokenizer.ggml.eos_token_id u32              = 2
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [132B blob data]
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  44:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  45:            tokenizer.ggml.padding_token_id u32              = 11
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  46:                      tokenizer.ggml.scores arr[f32,131072]  = [0.000000, 1.000000, 2.000000, 3.0000...
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  47:                  tokenizer.ggml.token_type arr[i32,131072]  = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  48:                      tokenizer.ggml.tokens arr[str,131072]  = ["<unk>", "<s>", "</s>", "[INST]", "[...
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  49:            tokenizer.ggml.unknown_token_id u32              = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  50:       mistral3.rope.scaling.yarn_beta_fast f32              = 32.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  51:       mistral3.rope.scaling.yarn_beta_slow f32              = 1.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  52:  mistral3.rope.scaling.yarn_log_multiplier f32              = 1.000000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  53:       mistral3.attention.temperature_scale f32              = 0.100000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - kv  54:                         tokenizer.ggml.pre str              = tekken
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - type  f32:   81 tensors
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - type q4_K:  243 tensors
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_model_loader: - type q6_K:   39 tensors
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: file format = GGUF V3 (latest)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: file type   = Q4_K - Medium
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: file size   = 13.34 GiB (4.86 BPW)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_prepare_model_devices: using device ROCm0 (AMD Radeon Graphics) (0000:64:00.0) - 16064 MiB free
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load: 0 unused tokens
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load: printing all EOG tokens:
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load:   - 2 ('</s>')
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load: special tokens cache size = 1000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load: token to piece cache size = 0.8498 MB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: arch                  = mistral3
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: vocab_only            = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: no_alloc              = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_ctx_train           = 393216
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_inp            = 5120
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd                = 5120
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_out            = 5120
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_layer               = 40
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_layer_all           = 40
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_head                = 32
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_head_kv             = 8
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_rot                 = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_swa                 = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: is_swa_any            = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: non_causal_type       = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_head_k         = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_head_v         = 128
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_gqa                 = 4
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_k_gqa          = 1024
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_embd_v_gqa          = 1024
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_norm_eps            = 0.0e+00
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_norm_rms_eps        = 1.0e-05
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_clamp_kqv           = 0.0e+00
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_max_alibi_bias      = 0.0e+00
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_logit_scale         = 0.0e+00
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_attn_scale          = 0.0e+00
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: f_attn_value_scale    = 0.0000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_ff                  = 32768
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_expert              = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_expert_used         = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_expert_groups       = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_group_used          = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: causal attn           = 1
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: pooling type          = -1
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: rope type             = 0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: rope scaling          = yarn
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: freq_base_train       = 100000000.0
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: freq_scale_train      = 0.0208333
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_ctx_orig_yarn       = 8192
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: rope_yarn_log_mul     = 1.0000
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: rope_finetuned        = unknown
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: model type            = 14B
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: model params          = 23.57 B
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: general.name          = n/a
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: vocab type            = BPE
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_vocab               = 131072
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: n_merges              = 269443
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: BOS token             = 1 '<s>'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: EOS token             = 2 '</s>'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: UNK token             = 0 '<unk>'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: PAD token             = 11 '<pad>'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: LF token              = 1010 'Ċ'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: EOG token             = 2 '</s>'
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: print_info: max token length      = 150
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors: loading model tensors, this can take a while... (load_mode = dio)
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors: offloading output layer to GPU
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors: offloading 35 repeating layers to GPU
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors: offloaded 36/41 layers to GPU
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors:        ROCm0 model buffer size = 11596.27 MiB
+2026-11-30T18:25:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_tensors:    ROCm_Host model buffer size =  2063.52 MiB
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_init_: added </s> logit bias = -inf
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: constructing llama_context
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_seq_max             = 1
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_ctx                 = 16384
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_ctx_seq             = 16384
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_batch               = 512
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_ubatch              = 512
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: causal_attn           = 1
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: flash_attn            = auto
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: kv_unified            = false
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: freq_base             = 100000000.0
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: freq_scale            = 0.0208333
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_rs_seq              = 0
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: rs_replay             = false
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_outputs_max         = 1
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_outputs_max_per_seq = 1
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context: n_ctx_seq (16384) < n_ctx_train (393216) -- the full capacity of the model will not be utilized
+2026-11-30T18:25:43+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_context:  ROCm_Host  output buffer size =     0.50 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_kv_cache:        CPU KV buffer size =   320.00 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_kv_cache:      ROCm0 KV buffer size =  2240.00 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_kv_cache: size = 2560.00 MiB ( 16384 cells,  40 layers,  1/1 seqs), K (f16): 1280.00 MiB, V (f16): 1280.00 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_reserve: reserving ...
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: resolve_fused_ops: Flash Attention enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: resolve_fused_ops: fused DeepSeek V4 HC post enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_reserve:      ROCm0 compute buffer size =   323.25 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_reserve:  ROCm_Host compute buffer size =    56.02 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_reserve: graph (pp bs=512, tg bs=1): nodes = 1289 / 1289, splits = 57 / 2, input objects = 5 / 5, input tensors = 10 / 10
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_reserve: reserve took 6.30 ms, sched copies = 1
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn          init: llama threadpool init, n_threads = 12
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: handle_mistral3_clip: detected Ollama-format mistral3 GGUF used as mmproj; translating
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: model name:
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: description:
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: GGUF version: 3
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: alignment:    32
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: n_tensors:    585
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: n_kv:         67
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_model_loader: has vision encoder
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: projector:          pixtral
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_embd:             1024
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_head:             16
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_ff:               4096
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_layer:            24
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: ffn_op:             silu
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: projection_dim:     5120
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: --- vision hparams ---
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: image_size:         1540
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: patch_size:         14
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: has_llava_proj:     0
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: minicpmv_version:   0
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_merge:            2
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: n_wa_pattern: 0
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: image_min_pixels:   6272
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: image_max_pixels:   802816
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: model size:         14467.39 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: load_hparams: metadata size:      0.21 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=F16->F32 promote tensor=v.patch_embd.weight bytes=2408448 duration_ms=1.325 total_ops=1 total_bytes=2408448 total_ms=1.325
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.0.attn_k.weight bytes=2097152 duration_ms=0.280 total_ops=2 total_bytes=4505600 total_ms=1.606
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.0.attn_q.weight bytes=2097152 duration_ms=0.402 total_ops=3 total_bytes=6602752 total_ms=2.008
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.1.attn_k.weight bytes=2097152 duration_ms=0.345 total_ops=4 total_bytes=8699904 total_ms=2.353
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.1.attn_q.weight bytes=2097152 duration_ms=0.347 total_ops=5 total_bytes=10797056 total_ms=2.700
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.2.attn_k.weight bytes=2097152 duration_ms=0.265 total_ops=6 total_bytes=12894208 total_ms=2.965
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.2.attn_q.weight bytes=2097152 duration_ms=0.245 total_ops=7 total_bytes=14991360 total_ms=3.209
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.3.attn_k.weight bytes=2097152 duration_ms=0.266 total_ops=8 total_bytes=17088512 total_ms=3.476
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.3.attn_q.weight bytes=2097152 duration_ms=0.246 total_ops=9 total_bytes=19185664 total_ms=3.721
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.4.attn_k.weight bytes=2097152 duration_ms=0.269 total_ops=10 total_bytes=21282816 total_ms=3.990
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.4.attn_q.weight bytes=2097152 duration_ms=0.253 total_ops=11 total_bytes=23379968 total_ms=4.243
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.5.attn_k.weight bytes=2097152 duration_ms=0.254 total_ops=12 total_bytes=25477120 total_ms=4.497
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.5.attn_q.weight bytes=2097152 duration_ms=0.247 total_ops=13 total_bytes=27574272 total_ms=4.744
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.6.attn_k.weight bytes=2097152 duration_ms=0.275 total_ops=14 total_bytes=29671424 total_ms=5.019
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.6.attn_q.weight bytes=2097152 duration_ms=0.236 total_ops=15 total_bytes=31768576 total_ms=5.255
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.7.attn_k.weight bytes=2097152 duration_ms=0.262 total_ops=16 total_bytes=33865728 total_ms=5.517
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.7.attn_q.weight bytes=2097152 duration_ms=0.245 total_ops=17 total_bytes=35962880 total_ms=5.762
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.8.attn_k.weight bytes=2097152 duration_ms=0.250 total_ops=18 total_bytes=38060032 total_ms=6.012
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.8.attn_q.weight bytes=2097152 duration_ms=0.234 total_ops=19 total_bytes=40157184 total_ms=6.246
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.9.attn_k.weight bytes=2097152 duration_ms=0.256 total_ops=20 total_bytes=42254336 total_ms=6.502
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.9.attn_q.weight bytes=2097152 duration_ms=0.266 total_ops=21 total_bytes=44351488 total_ms=6.768
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.10.attn_k.weight bytes=2097152 duration_ms=0.256 total_ops=22 total_bytes=46448640 total_ms=7.024
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.10.attn_q.weight bytes=2097152 duration_ms=0.239 total_ops=23 total_bytes=48545792 total_ms=7.264
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.11.attn_k.weight bytes=2097152 duration_ms=0.248 total_ops=24 total_bytes=50642944 total_ms=7.512
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.11.attn_q.weight bytes=2097152 duration_ms=0.238 total_ops=25 total_bytes=52740096 total_ms=7.749
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.12.attn_k.weight bytes=2097152 duration_ms=0.250 total_ops=26 total_bytes=54837248 total_ms=8.000
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.12.attn_q.weight bytes=2097152 duration_ms=0.239 total_ops=27 total_bytes=56934400 total_ms=8.238
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.13.attn_k.weight bytes=2097152 duration_ms=0.251 total_ops=28 total_bytes=59031552 total_ms=8.490
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.13.attn_q.weight bytes=2097152 duration_ms=0.238 total_ops=29 total_bytes=61128704 total_ms=8.728
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.14.attn_k.weight bytes=2097152 duration_ms=0.439 total_ops=30 total_bytes=63225856 total_ms=9.167
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.14.attn_q.weight bytes=2097152 duration_ms=0.337 total_ops=31 total_bytes=65323008 total_ms=9.504
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.15.attn_k.weight bytes=2097152 duration_ms=0.273 total_ops=32 total_bytes=67420160 total_ms=9.778
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.15.attn_q.weight bytes=2097152 duration_ms=0.339 total_ops=33 total_bytes=69517312 total_ms=10.117
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.16.attn_k.weight bytes=2097152 duration_ms=0.294 total_ops=34 total_bytes=71614464 total_ms=10.411
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.16.attn_q.weight bytes=2097152 duration_ms=0.227 total_ops=35 total_bytes=73711616 total_ms=10.637
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.17.attn_k.weight bytes=2097152 duration_ms=0.233 total_ops=36 total_bytes=75808768 total_ms=10.871
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.17.attn_q.weight bytes=2097152 duration_ms=0.230 total_ops=37 total_bytes=77905920 total_ms=11.100
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.18.attn_k.weight bytes=2097152 duration_ms=0.230 total_ops=38 total_bytes=80003072 total_ms=11.330
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.18.attn_q.weight bytes=2097152 duration_ms=0.226 total_ops=39 total_bytes=82100224 total_ms=11.556
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.19.attn_k.weight bytes=2097152 duration_ms=0.234 total_ops=40 total_bytes=84197376 total_ms=11.790
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.19.attn_q.weight bytes=2097152 duration_ms=0.361 total_ops=41 total_bytes=86294528 total_ms=12.150
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.20.attn_k.weight bytes=2097152 duration_ms=0.245 total_ops=42 total_bytes=88391680 total_ms=12.396
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.20.attn_q.weight bytes=2097152 duration_ms=0.226 total_ops=43 total_bytes=90488832 total_ms=12.622
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.21.attn_k.weight bytes=2097152 duration_ms=0.249 total_ops=44 total_bytes=92585984 total_ms=12.871
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.21.attn_q.weight bytes=2097152 duration_ms=0.236 total_ops=45 total_bytes=94683136 total_ms=13.106
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.22.attn_k.weight bytes=2097152 duration_ms=0.259 total_ops=46 total_bytes=96780288 total_ms=13.366
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.22.attn_q.weight bytes=2097152 duration_ms=0.256 total_ops=47 total_bytes=98877440 total_ms=13.621
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.23.attn_k.weight bytes=2097152 duration_ms=0.250 total_ops=48 total_bytes=100974592 total_ms=13.871
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=vision Q/K LLaMA permute tensor=v.blk.23.attn_q.weight bytes=2097152 duration_ms=0.244 total_ops=49 total_bytes=103071744 total_ms=14.116
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: compat tensor transform: op=img_break zero-fill tensor=v.token_embd.img_break bytes=20480 duration_ms=0.021 total_ops=50 total_bytes=103092224 total_ms=14.137
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_backends: using ROCm0 backend
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: get_dummy_batch: warmup with image size = 448 x 448
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: reserve_compute_meta: graph splits = 3, nodes = 703
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: flash attention is enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: *****************************************************************
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: WARNING: the mmproj graph uses unsupported operators by the backend
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup:          the performance will be suboptimal
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup:          list of unsupported ops (backend=ROCm0):
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup:           IM2COL: type = f32, ne = [4096 16 16 1]
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: flash attention is enabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: please report this on github as an issue
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: ref: https://github.com/ggml-org/llama.cpp/pull/16837#issuecomment-3461676118
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: warmup: *****************************************************************
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_context:      ROCm0 compute buffer size =    64.62 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: mtmd_context:        CPU compute buffer size =     8.00 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: loaded multimodal model, '/usr/share/ollama/.ollama/models/blobs/sha256-c580819bed79c92d01a42227bd6d8fd66b9ec60d5329f5eb73f812f156af7807'
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: ctx_shift is not supported by multimodal, it will be disabled
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: spec common_specu: no implementations specified for speculative decoding
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          init: idle slots will be saved to prompt cache upon starting a new task
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          init: init: chat template, example_format: '<|im_start|>system
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: You are a helpful assistant<|im_end|>
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: <|im_start|>user
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: Hello<|im_end|>
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: <|im_start|>assistant
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: Hi there<|im_end|>
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: <|im_start|>user
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: How are you?<|im_end|>
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: <|im_start|>assistant
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: '
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          init: init: chat template, thinking = 0
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          init: preserve_reasoning kwarg: not supported by template
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_run_i: model loaded
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_on_li: listening on http://127.0.0.1:36095
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_slots: all slots are idle
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:44.685+05:30 level=INFO source=llama_server.go:1467 msg="llama-server started in 4.80 seconds"
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:44.685+05:30 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/devstral-small-2:24b selected=go_template renderer="" parser="" go_template="[completion vision tools]" chat_template=null harmony=null renderer_parser=null
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:44.685+05:30 level=INFO source=sched.go:779 msg="loaded runners" count=1
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:44.685+05:30 level=INFO source=llama_server.go:1400 msg="waiting for llama-server to start responding"
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: time=2026-11-30T23:55:44.685+05:30 level=INFO source=llama_server.go:1467 msg="llama-server started in 4.80 seconds"
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_strea: conv_id= (empty=1)
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 |  - skipping, slot is empty
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_promp: updating prompt cache
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 16384 tokens, 8589934592 est)
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_promp: prompt cache update took 0.01 ms
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler params:
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 4193
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 512, memory_seq_rm [512, end)
+2026-11-30T18:25:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 1, n_diff = 0
+2026-11-30T18:25:46+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+2026-11-30T18:25:46+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 2, n_diff = 0
+2026-11-30T18:25:47+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1536, progress = 0.37, t =   3.08 s / 498.58 tokens per second
+2026-11-30T18:25:47+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 1536, memory_seq_rm [1536, end)
+2026-11-30T18:25:47+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 3, n_diff = 0
+2026-11-30T18:25:49+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.49, t =   4.47 s / 458.29 tokens per second
+2026-11-30T18:25:49+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+2026-11-30T18:25:49+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 4, n_diff = 0
+2026-11-30T18:25:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2560, progress = 0.61, t =   5.95 s / 430.56 tokens per second
+2026-11-30T18:25:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 2560, memory_seq_rm [2560, end)
+2026-11-30T18:25:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 5, n_diff = 0
+2026-11-30T18:25:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:55:50 | 200 |   3.16ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:25:52+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3072, progress = 0.73, t =   7.45 s / 412.17 tokens per second
+2026-11-30T18:25:52+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 3072, memory_seq_rm [3072, end)
+2026-11-30T18:25:52+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 6, n_diff = 0
+2026-11-30T18:25:53+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3584, progress = 0.85, t =   8.96 s / 399.98 tokens per second
+2026-11-30T18:25:53+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 3584, memory_seq_rm [3584, end)
+2026-11-30T18:25:53+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 7, n_diff = 0
+2026-11-30T18:25:55+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.98, t =  10.52 s / 389.32 tokens per second
+2026-11-30T18:25:55+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 0 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+2026-11-30T18:25:55+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot init_sampler: id  0 | task 0 | init sampler, took 0.38 ms, tokens: text = 4193, total = 4193
+2026-11-30T18:25:55+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 8, n_diff = 0
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 | prompt eval time =   12363.87 ms /  4193 tokens (    2.95 ms per token,   339.13 tokens per second)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 |        eval time =    8417.79 ms /    99 tokens (   85.90 ms per token,    11.64 tokens per second)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 |       total time =   20781.66 ms /  4292 tokens
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 |    graphs reused =          0
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 0 |   graph reallocs =          8    /     0        (same size) / (changed size)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot      release: id  0 | task 0 | stop processing: n_tokens = 4291, truncated = 0
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_slots: all slots are idle
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:56:05 | 200 |    25.8s |       127.0.0.1 | POST     "/v1/chat/completions"
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  server_strea: conv_id= (empty=1)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 |  - checking sim = 0.844 (4223/5001) > 0.100
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.844 (> 0.100 thold), f_keep = 0.984
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv   find_better:  - looking for better prompt, base f_keep = 0.984, f_sim = 0.844
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task -1 | sampler params:
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.150
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]:         mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot launch_slot_: id  0 | task 108 | processing task, is_child = 0
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 108 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 5001
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 108 | cached n_tokens = 4223, memory_seq_rm [4223, end)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot   operator(): id  0 | task 108 | cached n_tokens = 4735, memory_seq_rm [4735, end)
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot init_sampler: id  0 | task 108 | init sampler, took 0.46 ms, tokens: text = 5001, total = 5001
+2026-11-30T18:26:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1439 (changed = 0), splits = 57, n_same = 9, n_diff = 0
+2026-11-30T18:26:09+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:56:09 | 200 |   3.62ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:26:16+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    100, tg =  11.48 t/s, tg_3s =  11.60 t/s
+2026-11-30T18:26:18+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 10, n_diff = 0
+2026-11-30T18:26:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    135, tg =  11.52 t/s, tg_3s =  11.61 t/s
+2026-11-30T18:26:20+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:56:20 | 200 |   4.85ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:26:22+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    170, tg =  11.53 t/s, tg_3s =  11.56 t/s
+2026-11-30T18:26:25+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    205, tg =  11.52 t/s, tg_3s =  11.50 t/s
+2026-11-30T18:26:28+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    240, tg =  11.53 t/s, tg_3s =  11.56 t/s
+2026-11-30T18:26:31+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    275, tg =  11.52 t/s, tg_3s =  11.51 t/s
+2026-11-30T18:26:35+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    310, tg =  11.53 t/s, tg_3s =  11.57 t/s
+2026-11-30T18:26:38+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    345, tg =  11.53 t/s, tg_3s =  11.54 t/s
+2026-11-30T18:26:39+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:56:39 | 200 |   3.81ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:26:40+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 11, n_diff = 0
+2026-11-30T18:26:41+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    380, tg =  11.53 t/s, tg_3s =  11.50 t/s
+2026-11-30T18:26:44+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    415, tg =  11.52 t/s, tg_3s =  11.44 t/s
+2026-11-30T18:26:47+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    450, tg =  11.52 t/s, tg_3s =  11.48 t/s
+2026-11-30T18:26:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    485, tg =  11.51 t/s, tg_3s =  11.48 t/s
+2026-11-30T18:26:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:56:50 | 200 |   3.39ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:26:53+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    520, tg =  11.51 t/s, tg_3s =  11.45 t/s
+2026-11-30T18:26:56+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    555, tg =  11.51 t/s, tg_3s =  11.44 t/s
+2026-11-30T18:26:59+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    590, tg =  11.50 t/s, tg_3s =  11.45 t/s
+2026-11-30T18:27:02+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    625, tg =  11.50 t/s, tg_3s =  11.49 t/s
+2026-11-30T18:27:03+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: sched_graph_realloc: graph reallocation: nodes = 1305 (changed = 0), splits = 2, n_same = 12, n_diff = 0
+2026-11-30T18:27:05+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    660, tg =  11.50 t/s, tg_3s =  11.47 t/s
+2026-11-30T18:27:08+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    695, tg =  11.50 t/s, tg_3s =  11.43 t/s
+2026-11-30T18:27:09+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:09 | 200 |   3.35ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:27:11+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    730, tg =  11.50 t/s, tg_3s =  11.48 t/s
+2026-11-30T18:27:14+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    765, tg =  11.49 t/s, tg_3s =  11.46 t/s
+2026-11-30T18:27:17+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot print_timing: id  0 | task 108 | n_gen =    800, tg =  11.49 t/s, tg_3s =  11.50 t/s
+2026-11-30T18:27:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:19 | 200 |    1m10s |       127.0.0.1 | POST     "/v1/chat/completions"
+2026-11-30T18:27:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv          stop: cancel task, id_task = 108
+2026-11-30T18:27:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: slot      release: id  0 | task 108 | stop processing: n_tokens = 5819, truncated = 0
+2026-11-30T18:27:19+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: srv  update_slots: all slots are idle
+2026-11-30T18:27:20+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:20 | 200 |   2.55ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 |   3.11ms |       127.0.0.1 | GET      "/api/tags"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 | 581.209µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 | 852.809µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 |   1.08ms |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 |   1.17ms |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:27:24+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:24 | 200 | 477.595µs |       127.0.0.1 | POST     "/api/show"
+2026-11-30T18:27:50+00:00 dum-e-TUF-Gaming-A14-FA401EA ollama[2084]: [GIN] 2026/11/30 - 23:57:50 | 200 |   2.51ms |       127.0.0.1 | GET      "/api/tags"

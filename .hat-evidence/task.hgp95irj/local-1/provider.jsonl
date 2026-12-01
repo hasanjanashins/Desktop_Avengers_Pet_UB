@@ -1,0 +1,28 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 20967, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 9.108, "event": "headers", "request_id": 1}
+{"seconds": 9.109, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 5431, "completion_tokens": 1370, "event": "usage", "request_id": 1}
+{"seconds": 50.345, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 26974, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 0.191, "event": "headers", "request_id": 2}
+{"seconds": 0.191, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"reason": "tool_calls", "event": "finish", "request_id": 2}
+{"prompt_tokens": 6823, "completion_tokens": 378, "event": "usage", "request_id": 2}
+{"seconds": 11.418, "event": "response_end", "request_id": 2}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 28562, "event": "request", "request_id": 3}
+{"status": 200, "seconds": 0.169, "event": "headers", "request_id": 3}
+{"seconds": 0.169, "event": "first_data", "request_id": 3}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 3}
+{"reason": "tool_calls", "event": "finish", "request_id": 3}
+{"prompt_tokens": 7223, "completion_tokens": 149, "event": "usage", "request_id": 3}
+{"seconds": 4.593, "event": "response_end", "request_id": 3}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 33617, "event": "request", "request_id": 4}
+{"status": 200, "seconds": 1.521, "event": "headers", "request_id": 4}
+{"seconds": 1.521, "event": "first_data", "request_id": 4}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 4}
+{"reason": "stop", "event": "finish", "request_id": 4}
+{"prompt_tokens": 8703, "completion_tokens": 594, "event": "usage", "request_id": 4}
+{"seconds": 19.396, "event": "response_end", "request_id": 4}

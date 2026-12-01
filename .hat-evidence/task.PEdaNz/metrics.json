@@ -1,0 +1,98 @@
+{
+  "cloud": {
+    "task_a_cloud_build": {
+      "id": "ses_dd2635dadffe2vgd2A53UKDUsu",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "time_created": 1796061569823,
+      "idle_outcome": "succeeded",
+      "tokens_input": 30512,
+      "tokens_output": 3903,
+      "tokens_reasoning": 2433,
+      "tokens_cache_read": 275200,
+      "tokens_cache_write": 0,
+      "permission_events_during_dr02": {}
+    },
+    "cloud-build": {
+      "id": "ses_dd25e0e56ffelyQJhGwaBzSv47",
+      "agent": "build",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "time_created": 1796061917701,
+      "idle_outcome": "succeeded",
+      "tokens_input": 15462,
+      "tokens_output": 493,
+      "tokens_reasoning": 0,
+      "tokens_cache_read": 13312,
+      "tokens_cache_write": 0,
+      "permission_events_during_dr02": {}
+    },
+    "cloud-review": {
+      "id": "ses_dd25db121ffeilAH7cWJtK48nE",
+      "agent": "reviewer",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "time_created": 1796061941559,
+      "idle_outcome": "succeeded",
+      "tokens_input": 1193,
+      "tokens_output": 8,
+      "tokens_reasoning": 18,
+      "tokens_cache_read": 0,
+      "tokens_cache_write": 0,
+      "permission_events_during_dr02": {}
+    },
+    "orchestrator_partial": {
+      "id": "ses_dd28113f0ffejK4M65ymv1y1ze",
+      "agent": "architect",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "xhigh"
+      },
+      "time_created": 1796059622422,
+      "idle_outcome": "succeeded",
+      "tokens_input": 34110,
+      "tokens_output": 8872,
+      "tokens_reasoning": 3548,
+      "tokens_cache_read": 978688,
+      "tokens_cache_write": 0,
+      "permission_events_during_dr02": {},
+      "session_spans_multiple_tasks": true,
+      "task_only_step_count": 0,
+      "observed_part_types": {
+        "reasoning": 25,
+        "text": 3,
+        "tool": 18
+      },
+      "task_only_assistant_messages_with_tokens": 15
+    }
+  },
+  "local": {
+    "runtime_models": [
+      "devstral-small-2:24b"
+    ],
+    "exit": -9,
+    "halt": "timeout",
+    "seconds": 100.102,
+    "provider_usage": {
+      "prompt_tokens": 32521,
+      "completion_tokens": 216
+    },
+    "usage_records": 3,
+    "provider_requests": 4,
+    "permission_requests_observed": 0
+  },
+  "task_a_cloud_duration_seconds": 184.48222387399983,
+  "adaptive_duration_seconds": 142.135,
+  "elapsed_seconds_to_final_checkpoint": 630.425
+}

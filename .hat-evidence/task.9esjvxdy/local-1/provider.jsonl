@@ -1,0 +1,18 @@
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 18732}
+{"event": "headers", "status": 200, "seconds": 16.922}
+{"event": "model", "model": "devstral-small-2:24b"}
+{"event": "finish", "reason": "tool_calls"}
+{"event": "usage", "prompt_tokens": 4141, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 51, "total_tokens": 4192}
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 50344}
+{"event": "headers", "status": 200, "seconds": 28.029}
+{"event": "model", "model": "devstral-small-2:24b"}
+{"event": "finish", "reason": "tool_calls"}
+{"event": "usage", "prompt_tokens": 14134, "prompt_tokens_details": {"cached_tokens": 4186}, "completion_tokens": 84, "total_tokens": 14218}
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 51063}
+{"event": "headers", "status": 200, "seconds": 6.437}
+{"event": "model", "model": "devstral-small-2:24b"}
+{"event": "finish", "reason": "tool_calls"}
+{"event": "usage", "prompt_tokens": 14246, "prompt_tokens_details": {"cached_tokens": 14175}, "completion_tokens": 81, "total_tokens": 14327}
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 54259}
+{"event": "headers", "status": 200, "seconds": 3.432}
+{"event": "model", "model": "devstral-small-2:24b"}

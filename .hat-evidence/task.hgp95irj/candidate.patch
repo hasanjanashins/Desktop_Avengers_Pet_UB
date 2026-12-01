@@ -1,0 +1,28 @@
+--- a/main.py
++++ b/main.py
+@@ -724,7 +724,16 @@
+         action="store_true",
+         help="output the --list-pets catalog or --check-assets report as JSON",
+     )
++    parser.add_argument(
++        "--count",
++        action="store_true",
++        help="print the number of available pets with --list-pets",
++    )
+     args = parser.parse_args()
++    if args.count and not args.list_pets:
++        parser.error("--count requires --list-pets")
++    if args.count and args.json:
++        parser.error("--count cannot be combined with --json")
+     if args.json and not (args.list_pets or args.check_assets):
+         parser.error("--json requires --list-pets or --check-assets")
+     if args.list_pets and (
+@@ -755,6 +764,8 @@
+             import json
+ 
+             print(json.dumps(sorted(POKEMON)))
++        elif args.count:
++            print(len(POKEMON))
+         else:
+             for pokemon_name in sorted(POKEMON):
+                 print(pokemon_name)

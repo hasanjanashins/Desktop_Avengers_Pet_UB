@@ -59,6 +59,9 @@ ALIASES=(
     spawn-charmander spwan-charmander spwan-charmender
     spawn-psyduck spwan-psyduck
     spawn-snorlax spwan-snorlax spawn-snoarlax spwan-snoarlax
+    spawn-meowth spwan-meowth
+    spawn-mew spwan-mew
+    spawn-squirtle spwan-squirtle
     spawn-all spwan-all
     stop-pokemon stop-all
 )
@@ -71,6 +74,9 @@ SPRITE_SPECS=(
     jigglypuff:39
     psyduck:54
     snorlax:143
+    meowth:52
+    mew:151
+    squirtle:7
 )
 
 log()  { printf '[PokeDeskBuddy] %s\n' "$*"; }
@@ -429,6 +435,9 @@ case "$cmd" in
     spawn-charmander|spwan-charmander|spwan-charmender) pokemon=charmander ;;
     spawn-psyduck|spwan-psyduck) pokemon=psyduck ;;
     spawn-snorlax|spwan-snorlax|spawn-snoarlax|spwan-snoarlax) pokemon=snorlax ;;
+    spawn-meowth|spwan-meowth) pokemon=meowth ;;
+    spawn-mew|spwan-mew) pokemon=mew ;;
+    spawn-squirtle|spwan-squirtle) pokemon=squirtle ;;
     spawn-all|spwan-all) pokemon=--all ;;
     launch.sh) pokemon="${1:-pikachu}"; [[ $# -eq 0 ]] || shift ;;
     *) echo "Unknown Pokemon command: $cmd" >&2; exit 2 ;;
@@ -519,7 +528,8 @@ Reload your shell PATH (first time only):
 Available commands:
   spawn-pikachu     spawn-bulbasaur   spawn-charmander
   spawn-jigglypuff  spawn-psyduck     spawn-snorlax
-  spawn-all         (launches all 6 buddies at once)
+  spawn-meowth      spawn-mew         spawn-squirtle
+  spawn-all         (launches all 9 buddies at once)
   stop-pokemon      (stops all running buddies, or 'stop-pokemon psyduck')
   stop-all          (stops all running buddies)
 

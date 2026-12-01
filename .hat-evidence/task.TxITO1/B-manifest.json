@@ -1,0 +1,15 @@
+{
+  "route": "LOCAL_BOUNDED",
+  "risk": "routine",
+  "validation": "unittest",
+  "target": "pet_animations.py",
+  "start": "def _advance_position_with_bounce(ctx: MotionContext) -> None:",
+  "end": "def animate_walk(ctx: MotionContext) -> Tuple[Pose, bool]:",
+  "signature": "def advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed):",
+  "requirement": "Two edits in this small block. In bounce, get movement multiplier from ctx.extra.get(\"movement_speed\",1.0) if ctx.extra is not None else 1.0. Apply only to displacement nx/ny, not to stored dx/dy; retain reflection, clamping and orientation exactly. Add advance_sprite_frames before the Movement Animation Functions separator; returns (frame_idx, elapsed_ms). Frame durations are positive. If frame_speed==0 return unchanged. delta=tick_ms*frame_speed. For animation_speed != 1.0 calculate cycle_ms=sum of all durations and scaled=delta*animation_speed. If scaled nonfinite, use scaled=delta*(animation_speed % (cycle_ms/delta)) instead. Use scaled % cycle_ms as delta to avoid unbounded loops for large finite inputs. For factor 1.0 keep exact legacy elapsed increment. Add delta to elapsed_ms and advance/wrap one frame at a time exactly like legacy, starting duration from frames[frame_idx % len(frames)][1]; update idx modulo and subtract old durations until remaining elapsed is less than current duration. math is already imported. No timer or animation function changes.\nUse the edit tool on the literal repo-root path pet_animations.py (no src/). Use the exact inline source or excerpts below; never reread the whole file. After the necessary edits, send a one-sentence final response and stop. HAT runs tests.",
+  "acceptance": "5 new pure timing/movement tests plus 59 previous pass. Mixed-duration wraps, extreme finite speed stops, zero frame speed freezes. Depth sway scales through common bounce without modifying depth-walk.",
+  "min_tests": 64,
+  "model": "ollama/qwen3.5:9b",
+  "initial_seconds": 120,
+  "local_seconds": 180
+}

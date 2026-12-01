@@ -1,0 +1,33 @@
+{
+  "target": "pet_animations.py",
+  "signature": "def advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed):",
+  "requirement": "Two edits in this small block. In bounce, get movement multiplier from ctx.extra.get(\"movement_speed\",1.0) if ctx.extra is not None else 1.0. Apply only to displacement nx/ny, not to stored dx/dy; retain reflection, clamping and orientation exactly. Add advance_sprite_frames before the Movement Animation Functions separator; returns (frame_idx, elapsed_ms). Frame durations are positive. If frame_speed==0 return unchanged. delta=tick_ms*frame_speed. For animation_speed != 1.0 calculate cycle_ms=sum of all durations and scaled=delta*animation_speed. If scaled nonfinite, use scaled=delta*(animation_speed % (cycle_ms/delta)) instead. Use scaled % cycle_ms as delta to avoid unbounded loops for large finite inputs. For factor 1.0 keep exact legacy elapsed increment. Add delta to elapsed_ms and advance/wrap one frame at a time exactly like legacy, starting duration from frames[frame_idx % len(frames)][1]; update idx modulo and subtract old durations until remaining elapsed is less than current duration. math is already imported. No timer or animation function changes.\nUse the edit tool on the literal repo-root path pet_animations.py (no src/). Use the exact inline source or excerpts below; never reread the whole file. After the necessary edits, send a one-sentence final response and stop. HAT runs tests.",
+  "acceptance": "5 new pure timing/movement tests plus 59 previous pass. Mixed-duration wraps, extreme finite speed stops, zero frame speed freezes. Depth sway scales through common bounce without modifying depth-walk.",
+  "actual_diff": "--- a/pet_animations.py\n+++ b/pet_animations.py\n@@ -93,8 +93,9 @@\n \n def _advance_position_with_bounce(ctx: MotionContext) -> None:\n     \"\"\"Advance (x, y) by (dx, dy), bouncing smoothly off screen boundaries.\"\"\"\n-    nx = ctx.x + ctx.dx\n-    ny = ctx.y + ctx.dy\n+    movement_speed = ctx.extra.get(\"movement_speed\", 1.0) if ctx.extra is not None else 1.0\n+    nx = ctx.x + ctx.dx * movement_speed\n+    ny = ctx.y + ctx.dy * movement_speed\n     if nx < ctx.min_x or nx > ctx.max_x:\n         ctx.dx = -ctx.dx\n         nx = min(max(nx, ctx.min_x), ctx.max_x)\n@@ -104,6 +105,28 @@\n     ctx.x = nx\n     ctx.y = ny\n     _update_3d_orientation(ctx)\n+\n+\n+def advance_sprite_frames(frames, frame_idx, elapsed_ms, tick_ms, frame_speed, animation_speed):\n+    if frame_speed == 0:\n+        return frame_idx, elapsed_ms\n+\n+    delta = tick_ms * frame_speed\n+    if animation_speed != 1.0:\n+        cycle_ms = sum(frame[1] for frame in frames)\n+        scaled = delta * animation_speed\n+        if not math.isfinite(scaled):\n+            scaled = delta * (animation_speed % (cycle_ms / delta))\n+        delta = scaled % cycle_ms\n+\n+    elapsed_ms += delta\n+    frame_count = len(frames)\n+    duration = frames[frame_idx % frame_count][1]\n+    while elapsed_ms >= duration:\n+        elapsed_ms -= duration\n+        frame_idx = (frame_idx + 1) % frame_count\n+        duration = frames[frame_idx][1]\n+    return frame_idx, elapsed_ms\n \n \n # ---------------------------------------------------------------------------\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "pet_animations.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 64
+  }
+}

@@ -1,0 +1,67 @@
+--- a/mac_overlay.py
++++ b/mac_overlay.py
+@@ -22,6 +22,7 @@
+     BehaviorDirector,
+     MotionContext,
+     Pose,
++    advance_sprite_frames,
+     compute_depth_scale,
+ )
+ 
+@@ -48,11 +49,17 @@
+     pokeball_size: int,
+     load_pil_frames,
+     composite_pose_image,
++    config=None,
+ ):
+     """Launch a transparent animated Pokemon overlay on macOS via AppKit."""
+     import AppKit
+     import Foundation
+     import objc
++
++    from pet_config import default_config
++
++    settings = default_config() if config is None else config
++    interactive = interactive and settings["interaction_enabled"]
+ 
+     front_file, back_file = pokemon_map[pokemon_name]
+     front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
+@@ -94,7 +101,7 @@
+         max_x=max_x,
+         max_y=max_y,
+     )
+-    director = BehaviorDirector(pokemon_name, ctx)
++    director = BehaviorDirector(pokemon_name, ctx, config=settings)
+ 
+     ball_canvas = composite_pose_image(
+         ball_frames[0][0],
+@@ -344,7 +351,7 @@
+                 return
+ 
+             # Active animation & roaming phase
+-            if not interactive:
++            if not interactive and settings["interaction_enabled"]:
+                 state["hover_poll_counter"] += 1
+                 if state["hover_poll_counter"] >= 3:
+                     state["hover_poll_counter"] = 0
+@@ -372,12 +379,14 @@
+             state["pose"] = pose
+ 
+             frames = back_frames if pose.view == "back" else front_frames
+-            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+-            state["frame_elapsed_ms"] += TICK_INTERVAL_SEC * 1000.0 * pose.frame_speed
+-            while state["frame_elapsed_ms"] >= duration_ms:
+-                state["frame_elapsed_ms"] -= duration_ms
+-                state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+-                _, duration_ms = frames[state["frame_idx"] % len(frames)]
++            state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
++                frames,
++                state["frame_idx"],
++                state["frame_elapsed_ms"],
++                TICK_INTERVAL_SEC * 1000.0,
++                pose.frame_speed,
++                settings["animation_speed"],
++            )
+ 
+             render_current_frame(pose)
+             view.setNeedsDisplay_(True)

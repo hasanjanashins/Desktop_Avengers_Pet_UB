@@ -1,0 +1,54 @@
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 21199, "event": "request", "request_id": 1}
+{"status": 200, "seconds": 1.323, "event": "headers", "request_id": 1}
+{"seconds": 1.324, "event": "first_data", "request_id": 1}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 1}
+{"reason": "tool_calls", "event": "finish", "request_id": 1}
+{"prompt_tokens": 5474, "completion_tokens": 384, "event": "usage", "request_id": 1}
+{"seconds": 11.711, "event": "response_end", "request_id": 1}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 29372, "event": "request", "request_id": 2}
+{"status": 200, "seconds": 1.867, "event": "headers", "request_id": 2}
+{"seconds": 1.867, "event": "first_data", "request_id": 2}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 2}
+{"reason": "tool_calls", "event": "finish", "request_id": 2}
+{"prompt_tokens": 7931, "completion_tokens": 382, "event": "usage", "request_id": 2}
+{"seconds": 13.099, "event": "response_end", "request_id": 2}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 31140, "event": "request", "request_id": 3}
+{"status": 200, "seconds": 0.122, "event": "headers", "request_id": 3}
+{"seconds": 0.122, "event": "first_data", "request_id": 3}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 3}
+{"reason": "tool_calls", "event": "finish", "request_id": 3}
+{"prompt_tokens": 8333, "completion_tokens": 49, "event": "usage", "request_id": 3}
+{"seconds": 1.534, "event": "response_end", "request_id": 3}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 36764, "event": "request", "request_id": 4}
+{"status": 200, "seconds": 1.462, "event": "headers", "request_id": 4}
+{"seconds": 1.462, "event": "first_data", "request_id": 4}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 4}
+{"reason": "tool_calls", "event": "finish", "request_id": 4}
+{"prompt_tokens": 9895, "completion_tokens": 1112, "event": "usage", "request_id": 4}
+{"seconds": 34.206, "event": "response_end", "request_id": 4}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 41695, "event": "request", "request_id": 5}
+{"status": 200, "seconds": 0.135, "event": "headers", "request_id": 5}
+{"seconds": 0.135, "event": "first_data", "request_id": 5}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 5}
+{"reason": "tool_calls", "event": "finish", "request_id": 5}
+{"prompt_tokens": 11031, "completion_tokens": 243, "event": "usage", "request_id": 5}
+{"seconds": 7.229, "event": "response_end", "request_id": 5}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 42814, "event": "request", "request_id": 6}
+{"status": 200, "seconds": 0.141, "event": "headers", "request_id": 6}
+{"seconds": 0.141, "event": "first_data", "request_id": 6}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 6}
+{"reason": "tool_calls", "event": "finish", "request_id": 6}
+{"prompt_tokens": 11298, "completion_tokens": 1360, "event": "usage", "request_id": 6}
+{"seconds": 39.851, "event": "response_end", "request_id": 6}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 49201, "event": "request", "request_id": 7}
+{"status": 200, "seconds": 0.144, "event": "headers", "request_id": 7}
+{"seconds": 0.144, "event": "first_data", "request_id": 7}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 7}
+{"reason": "tool_calls", "event": "finish", "request_id": 7}
+{"prompt_tokens": 12682, "completion_tokens": 356, "event": "usage", "request_id": 7}
+{"seconds": 10.534, "event": "response_end", "request_id": 7}
+{"model": "qwen3.5:9b", "tools": 19, "max_tokens": null, "bytes": 50869, "event": "request", "request_id": 8}
+{"status": 200, "seconds": 0.141, "event": "headers", "request_id": 8}
+{"seconds": 0.141, "event": "first_data", "request_id": 8}
+{"model": "qwen3.5:9b", "event": "model", "request_id": 8}
+{"seconds": 0.251, "event": "response_end", "request_id": 8}

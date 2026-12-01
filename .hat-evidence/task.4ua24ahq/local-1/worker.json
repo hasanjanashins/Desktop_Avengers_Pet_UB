@@ -1,0 +1,279 @@
+{
+  "exit": -9,
+  "halt": "timeout",
+  "seconds": 119.259,
+  "timeout_reason": "initial_attempt_budget",
+  "first_tool_seconds": 4.603,
+  "first_source_edit_seconds": 32.14,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21218,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 1.305,
+      "first_data_seconds": 1.305,
+      "response_seconds": 4.037,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 5436,
+      "completion_tokens": 103,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21926,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.14,
+      "first_data_seconds": 0.14,
+      "response_seconds": 2.11,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 5596,
+      "completion_tokens": 75,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 3,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 38994,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 4.454,
+      "first_data_seconds": 4.455,
+      "response_seconds": 25.325,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 10780,
+      "completion_tokens": 758,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 4,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 42169,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.797,
+      "first_data_seconds": 0.797,
+      "response_seconds": 7.271,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 11562,
+      "completion_tokens": 224,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 5,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 43122,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.132,
+      "first_data_seconds": 0.132,
+      "response_seconds": 7.089,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 11809,
+      "completion_tokens": 240,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 6,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 44393,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.138,
+      "first_data_seconds": 0.139,
+      "response_seconds": 8.067,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 12072,
+      "completion_tokens": 274,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 7,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 45544,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.138,
+      "first_data_seconds": 0.138,
+      "response_seconds": 37.678,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 12369,
+      "completion_tokens": 1283,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 8,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 52302,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.139,
+      "first_data_seconds": 0.14,
+      "response_seconds": null,
+      "provider_error": "[Errno 32] Broken pipe",
+      "finish_reasons": [],
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 7,
+  "provider_requests": 8,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+  ],
+  "provider_usage": {
+    "prompt_tokens": null,
+    "completion_tokens": null
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [
+    {
+      "tool": "read",
+      "error": "File not found: workspace/mac_overlay.py\n\nThe folder /workspace/workspace does not exist. The nearest folder that does is /workspace."
+    }
+  ],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 1364,
+      "output": 103,
+      "reasoning": 0,
+      "cache": {
+        "read": 4072,
+        "write": 0
+      }
+    },
+    {
+      "input": 58,
+      "output": 75,
+      "reasoning": 0,
+      "cache": {
+        "read": 5538,
+        "write": 0
+      }
+    },
+    {
+      "input": 5110,
+      "output": 758,
+      "reasoning": 0,
+      "cache": {
+        "read": 5670,
+        "write": 0
+      }
+    },
+    {
+      "input": 786,
+      "output": 224,
+      "reasoning": 0,
+      "cache": {
+        "read": 10776,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 240,
+      "reasoning": 0,
+      "cache": {
+        "read": 11785,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 274,
+      "reasoning": 0,
+      "cache": {
+        "read": 12048,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 1283,
+      "reasoning": 0,
+      "cache": {
+        "read": 12345,
+        "write": 0
+      }
+    }
+  ]
+}

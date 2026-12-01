@@ -1,0 +1,50 @@
+{
+  "local_model_invocations": 0,
+  "interactive_permission_requests_observed": 0,
+  "cloud_build": {
+    "agent": "build",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "high"
+    },
+    "idle_outcome": "succeeded",
+    "tokens_input": 51709,
+    "tokens_output": 3882,
+    "tokens_reasoning": 2150,
+    "tokens_cache_read": 234496,
+    "tokens_cache_write": 0,
+    "persisted_permission_events": {}
+  },
+  "independent_review": {
+    "agent": "reviewer",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "high"
+    },
+    "idle_outcome": "succeeded",
+    "tokens_input": 50359,
+    "tokens_output": 906,
+    "tokens_reasoning": 543,
+    "tokens_cache_read": 113408,
+    "tokens_cache_write": 0,
+    "persisted_permission_events": {}
+  },
+  "orchestrator_partial": {
+    "agent": "architect",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "xhigh"
+    },
+    "idle_outcome": null,
+    "tokens_input": 56316,
+    "tokens_output": 4683,
+    "tokens_reasoning": 1688,
+    "tokens_cache_read": 536320,
+    "tokens_cache_write": 0,
+    "persisted_permission_events": {}
+  },
+  "elapsed_seconds_to_final_checkpoint": 357.535
+}

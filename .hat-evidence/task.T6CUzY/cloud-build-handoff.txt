@@ -1,0 +1,55 @@
+Primary Cloud Build — high reasoning, direct implementation only. No child worker
+or supervisor. Continue the original user benchmark without repeating preflight.
+Repository: /home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet
+
+Preflight complete (Architect, read-only for tracked paths):
+- HEAD and index are clean baseline a8963de68ba93f755c06c193719000138433d835;
+  only unstaged tracked change is main.py. Its binary diff matches the saved
+  .hat-evidence/task.fY5UIn/failed-working.diff byte for byte. A separate
+  recoverable copy is .hat-evidence/task.T6CUzY/failed-working.diff (SHA-256
+  967dbc705d733552c4e5703b93efb75c495be2ca00b3fb149a0f0272ebe28b41).
+- Archive of a8963de only differed from the original working snapshot in
+  main.py; actual assets were not modified. Before/after preflight snapshots
+  are equal; verify.json exit 0 is a no-change check, NOT feature validation.
+- Working syntax and real --check-assets both exited 1 with IndentationError
+  (line 639). Archived baseline compile, --help, --stop and pikachu --stop
+  exited 0; invalid positional exited 2 as expected; no isolated state was
+  created. Baseline unittest discovery exited 5, 0 tests. JSON records actual
+  streams, durations and exit codes. /usr/bin/python3 has Pillow 12.1.1.
+- Original hybrid .hat-evidence/task.fY5UIn/ is untouched. workflow.json gives
+  elapsed 2346.495 s and Architect cloud tokens: 48898 input, 7046 output,
+  18017 reasoning, 2690560 cache-read (recorded usage). Two corrective attempts,
+  0 tests executed. Source changed: main.py only; edit operation count unknown.
+
+Next: recheck the live unstaged diff still matches the saved patch and the index
+is unchanged, then restore only main.py from a8963de. Immediately run the HAT
+syntax gate using /usr/bin/python3 -m compileall -q main.py, directing pycache
+into the new evidence directory. Re-run existing CLI smoke against the restored
+working tree with isolated XDG_STATE_HOME and no DISPLAY/WAYLAND_DISPLAY.
+Capture a post-recovery HAT baseline and keep it immutable for feature gates.
+Scope: modify main.py, add tests/test_check_assets.py, nothing else tracked.
+Ignore: .hat-evidence,.venv,*.pyc,*.egg-info,__pycache__,venv,build-env,mac-env,build,dist,launch.sh,launch.sh.pre-setup,*.spec
+
+Use POKEMON (six front/back pairs) and the same Poké Ball filename used by the
+loader. get_project_dir() already handles source/frozen resource paths. Test
+Pillow integrity and image/frame decoding, including corrupt payloads that can
+pass Image.open; distinguish/report failures by filename and keep checking the
+remaining catalog. Run check mode before stop/launch/PID registration and any
+GUI initialization. The saved acceptance plan expects exit 0 for all valid, 1
+for any invalid, and 2 for conflicts with launch/stop options. Preserve existing
+CLI behavior when the check flag is absent.
+
+Independent unittest coverage (at least 8 cases per original plan): actual CLI
+with both display variables unset from a temporary unrelated cwd; no state
+creation or modification, all 13 catalog entries included, temporary missing
+and corrupt GIF/PNG fixtures (including a later GIF frame if possible), unreadable
+fixture (mock PermissionError when chmod cannot reliably deny the runner), and
+existing help/stop behavior plus conflicts. Never mutate bundled asset files.
+Compile after each source edit. HAT run --timeout 60 for compile; HAT verify
+--timeout 120 --expect-modified main.py --expect-changed tests/test_check_assets.py
+--scope main.py,tests/test_check_assets.py --min-tests 8 -- /usr/bin/python3 -B -m
+unittest discover -s tests -v. Give the outer tool a longer timeout. Also run the
+actual CLI separately via HAT from an unrelated cwd with isolated state; assert
+no state/PIDs are written. Record test counts, streams, exit codes, durations,
+unchanged assets, and available usage; distinguish this preflight from Cloud Build
+implementation. No configuration modifications, installs, push or deployment.

@@ -1,0 +1,5 @@
+{
+  "model": "devstral-small-2:24b",
+  "error": "RuntimeError('isolated OpenCode model discovery failed for devstral-small-2:24b')",
+  "time": "2026-11-30T15:26:01.064457+00:00"
+}

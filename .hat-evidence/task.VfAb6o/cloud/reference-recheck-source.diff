@@ -1,0 +1,96 @@
+--- a8963de/main.py
++++ main.py
+@@ -23,6 +23,7 @@
+ import random
+ import re
+ import signal
++import struct
+ import subprocess
+ import sys
+ 
+@@ -55,6 +56,7 @@
+     "psyduck": ("psyduck.gif", "psyduck_back.gif"),
+     "snorlax": ("snorlax.gif", "snorlax_back.gif"),
+ }
++POKEBALL_FILE = "poke-ball.png"
+ 
+ # Keep these command names as requested, including their spelling.
+ COMMAND_POKEMON = {
+@@ -88,6 +90,44 @@
+     return os.path.dirname(os.path.abspath(__file__))
+ 
+ 
++def check_assets():
++    """Validate the bundled sprites without starting a desktop pet."""
++    assets_dir = os.path.join(get_project_dir(), "assets")
++    sprites = [(filename, "GIF") for pair in POKEMON.values() for filename in pair]
++    sprites.append((POKEBALL_FILE, "PNG"))
++    # Pillow may decode an image without checking its complete end marker.
++    trailers = {"GIF": b";", "PNG": b"\x00\x00\x00\x00IEND\xaeB`\x82"}
++    invalid = False
++    for filename, image_format in sprites:
++        path = os.path.join(assets_dir, filename)
++        try:
++            with open(path, "rb") as asset:
++                trailer = trailers[image_format]
++                asset.seek(-len(trailer), os.SEEK_END)
++                if asset.read(len(trailer)) != trailer:
++                    raise ValueError(f"missing or invalid {image_format} trailer")
++                asset.seek(0)
++                if image_format == "PNG":
++                    # Check chunk integrity before reopening to decode the pixels.
++                    with Image.open(asset, formats=["PNG"]) as image:
++                        image.verify()
++                    asset.seek(0)
++                with Image.open(asset, formats=[image_format]) as image:
++                    for frame in ImageSequence.Iterator(image):
++                        frame.load()
++        except (
++            OSError, SyntaxError, ValueError, EOFError, IndexError, struct.error,
++            Image.DecompressionBombError,
++        ) as exc:
++            invalid = True
++            print(f"{filename}: {exc}", file=sys.stderr)
++
++    if invalid:
++        return 1
++    print(f"All {len(sprites)} bundled assets are valid.")
++    return 0
++
++
+ def get_pid_dir():
+     state_home = os.environ.get("XDG_STATE_HOME") or os.path.join(
+         os.path.expanduser("~"), ".local", "state"
+@@ -266,7 +306,7 @@
+     back_frames = (
+         load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
+     )
+-    ball_frames = load_pil_frames(os.path.join(assets_dir, "poke-ball.png"))
++    ball_frames = load_pil_frames(os.path.join(assets_dir, POKEBALL_FILE))
+ 
+     # Clear GTK theme background, borders, and drop shadows completely.
+     css = b"""
+@@ -653,7 +693,14 @@
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+     )
++    parser.add_argument(
++        "--check-assets",
++        action="store_true",
++        help="validate the bundled GIF and PNG files and exit without launching a pet",
++    )
+     args = parser.parse_args()
++    if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
++        parser.error("--check-assets cannot be combined with a Pokemon name, --all, --interactive, or --stop")
+     args.command_pokemon = command_pokemon
+     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+     return args
+@@ -668,6 +715,8 @@
+ 
+ if __name__ == "__main__":
+     args = parse_args()
++    if args.check_assets:
++        sys.exit(check_assets())
+     if args.stop:
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)

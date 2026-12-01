@@ -1,0 +1,8 @@
+local-1 {'ok': True, 'changes': {'added': [], 'modified': ['main.py'], 'deleted': [], 'violations': []}, 'missing': {'modified': [], 'changed': []}, 'validation_changes': {'added': [], 'modified': [], 'deleted': [], 'violations': []}, 'failures': [], 'anchor_scope_ok': True, 'syntax_exit': 0} {'returncode': 0, 'test_count': 29}
+cloud-build {'ok': True, 'changes': {'added': [], 'modified': ['main.py'], 'deleted': [], 'violations': []}, 'missing': {'modified': [], 'changed': []}, 'validation_changes': {'added': [], 'modified': [], 'deleted': [], 'violations': []}, 'failures': [], 'anchor_scope_ok': True, 'syntax_exit': 0} {'returncode': 0, 'test_count': 29}
+cloud-build runtime: ('build', '{"id":"gpt-6.2-sol","providerID":"openai","variant":"high"}')
+Metrics: {'input': 11608, 'output': 374, 'reasoning': 0} cache read: 8960
+cloud-review runtime: ('reviewer', '{"id":"gpt-6.2-sol","providerID":"openai","variant":"high"}')
+Verdict: ACCEPT
+Metrics: {'input': 1189, 'output': 8, 'reasoning': 106} cache read: 0
+Timed-out retry prompt/completion tokens (recorded): 51427 3386

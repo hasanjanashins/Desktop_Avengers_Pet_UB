@@ -1,0 +1,121 @@
+{
+  "task_start_ms": 1796032740085,
+  "captured_at_ms": 1796035086580,
+  "elapsed_seconds": 2346.495,
+  "sessions": {
+    "architect": {
+      "runtime_models": [
+        [
+          "architect",
+          "openai",
+          "gpt-6.2-sol"
+        ]
+      ],
+      "assistant_messages": 39,
+      "messages_with_token_usage": 38,
+      "tokens": {
+        "input": 48898,
+        "output": 7046,
+        "reasoning": 18017,
+        "cache_read": 2690560,
+        "cache_write": 0
+      },
+      "assistant_finishes": {
+        "unset": 1,
+        "tool-calls": 35,
+        "stop": 3
+      },
+      "provider_errors": {},
+      "tool_error_types": {}
+    },
+    "developer": {
+      "runtime_models": [
+        [
+          "developer",
+          "ollama",
+          "gpt-oss:20b"
+        ]
+      ],
+      "assistant_messages": 62,
+      "messages_with_token_usage": 41,
+      "tokens": {
+        "input": 119866,
+        "output": 19424,
+        "reasoning": 0,
+        "cache_read": 474516,
+        "cache_write": 0
+      },
+      "assistant_finishes": {
+        "length": 14,
+        "tool-calls": 27,
+        "error": 21
+      },
+      "provider_errors": {
+        "provider.invalid-output": 21
+      },
+      "tool_error_types": {
+        "tool.execution": 8
+      }
+    },
+    "debugger1": {
+      "runtime_models": [
+        [
+          "debugger",
+          "ollama",
+          "gpt-oss:20b"
+        ]
+      ],
+      "assistant_messages": 40,
+      "messages_with_token_usage": 35,
+      "tokens": {
+        "input": 119458,
+        "output": 11074,
+        "reasoning": 0,
+        "cache_read": 353210,
+        "cache_write": 0
+      },
+      "assistant_finishes": {
+        "stop": 1,
+        "tool-calls": 29,
+        "length": 5,
+        "error": 5
+      },
+      "provider_errors": {
+        "provider.invalid-output": 5
+      },
+      "tool_error_types": {
+        "tool.execution": 9
+      }
+    },
+    "debugger2": {
+      "runtime_models": [
+        [
+          "debugger",
+          "ollama",
+          "gpt-oss:20b"
+        ]
+      ],
+      "assistant_messages": 20,
+      "messages_with_token_usage": 17,
+      "tokens": {
+        "input": 40759,
+        "output": 8594,
+        "reasoning": 0,
+        "cache_read": 197239,
+        "cache_write": 0
+      },
+      "assistant_finishes": {
+        "stop": 1,
+        "length": 4,
+        "error": 3,
+        "tool-calls": 12
+      },
+      "provider_errors": {
+        "provider.invalid-output": 3
+      },
+      "tool_error_types": {
+        "tool.execution": 4
+      }
+    }
+  }
+}

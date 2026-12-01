@@ -1,0 +1,94 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 22.352,
+  "timeout_reason": null,
+  "first_tool_seconds": 17.732,
+  "first_source_edit_seconds": 17.767,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 18630,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.5,
+      "first_data_seconds": 0.501,
+      "response_seconds": 17.136,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 4882,
+      "completion_tokens": 624,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21464,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.11,
+      "first_data_seconds": 0.111,
+      "response_seconds": 4.471,
+      "provider_error": null,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 5529,
+      "completion_tokens": 164,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 2,
+  "provider_requests": 2,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "stop"
+  ],
+  "provider_usage": {
+    "prompt_tokens": 10411,
+    "completion_tokens": 788
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 491,
+      "output": 624,
+      "reasoning": 0,
+      "cache": {
+        "read": 4391,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 164,
+      "reasoning": 0,
+      "cache": {
+        "read": 5505,
+        "write": 0
+      }
+    }
+  ]
+}

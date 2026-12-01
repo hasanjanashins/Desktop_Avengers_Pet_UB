@@ -1,0 +1,295 @@
+{
+  "accepted": true,
+  "attempts": [
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 30.525,
+      "timeout_reason": null,
+      "first_tool_seconds": 28.373,
+      "first_source_edit_seconds": 28.409,
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "requests": [
+        {
+          "request_id": 1,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 18340,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 6.85,
+          "first_data_seconds": 6.85,
+          "response_seconds": 27.773,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 4820,
+          "completion_tokens": 780,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 2,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 21949,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.117,
+          "first_data_seconds": 0.117,
+          "response_seconds": 2.011,
+          "provider_error": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 5623,
+          "completion_tokens": 68,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        }
+      ],
+      "usage_records": 2,
+      "provider_requests": 2,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "provider_usage": {
+        "prompt_tokens": 10443,
+        "completion_tokens": 848
+      },
+      "selected_model": "ollama/qwen3.5:9b",
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 4820,
+          "output": 780,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 24,
+          "output": 68,
+          "reasoning": 0,
+          "cache": {
+            "read": 5599,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "gates": {
+        "ok": false,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 1,
+        "test_count": 59,
+        "failures": [
+          "validation_failed"
+        ],
+        "timeout_reason": null
+      }
+    },
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 70.7,
+      "timeout_reason": null,
+      "first_tool_seconds": 21.806,
+      "first_source_edit_seconds": 21.842,
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "requests": [
+        {
+          "request_id": 1,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 21339,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 1.511,
+          "first_data_seconds": 1.511,
+          "response_seconds": 21.209,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 5472,
+          "completion_tokens": 737,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 2,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 24650,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.725,
+          "first_data_seconds": 0.725,
+          "response_seconds": 42.1,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 6232,
+          "completion_tokens": 1460,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 3,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 31014,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 1.397,
+          "first_data_seconds": 1.398,
+          "response_seconds": 6.642,
+          "provider_error": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 7714,
+          "completion_tokens": 185,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        }
+      ],
+      "usage_records": 3,
+      "provider_requests": 3,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "provider_usage": {
+        "prompt_tokens": 19418,
+        "completion_tokens": 2382
+      },
+      "selected_model": "ollama/qwen3.5:9b",
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 1676,
+          "output": 737,
+          "reasoning": 0,
+          "cache": {
+            "read": 3796,
+            "write": 0
+          }
+        },
+        {
+          "input": 764,
+          "output": 1460,
+          "reasoning": 0,
+          "cache": {
+            "read": 5468,
+            "write": 0
+          }
+        },
+        {
+          "input": 1486,
+          "output": 185,
+          "reasoning": 0,
+          "cache": {
+            "read": 6228,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "gates": {
+        "ok": true,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 0,
+        "test_count": 59,
+        "failures": [],
+        "timeout_reason": null
+      }
+    },
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 11.642,
+      "timeout_reason": null,
+      "first_tool_seconds": null,
+      "first_source_edit_seconds": null,
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 1023,
+          "output": 8,
+          "reasoning": 131,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "cloud-review",
+      "gates": null
+    }
+  ],
+  "escalated": false,
+  "reviewed": true,
+  "selected_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "corrective_attempts": 1,
+  "baseline_tests": {
+    "returncode": 1,
+    "test_count": 59,
+    "timed_out": false
+  },
+  "timeout_reason": null,
+  "fallback_outcome": "not_needed",
+  "promoted": true,
+  "permission_requests_observed": 0,
+  "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.urvfhsec",
+  "path": "pet_config.py",
+  "seconds": 131.805
+}

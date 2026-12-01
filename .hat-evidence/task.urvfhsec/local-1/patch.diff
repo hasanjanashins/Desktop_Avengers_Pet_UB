@@ -1,0 +1,28 @@
+--- a/pet_config.py
++++ b/pet_config.py
+@@ -1,11 +1,25 @@
+ """Defaults, validation, and JSON persistence for caller-supplied pet settings."""
+ 
++from __future__ import annotations
+ import json
+ import math
+ import os
++import sys
+ import tempfile
+ from pathlib import Path
+ from typing import TypedDict
++
++
++def default_config_path() -> str:
++    """Return the absolute path to the pet config file."""
++    if sys.platform == "darwin":
++        return os.path.join(os.path.expanduser("~"), "Library", "Application Support", "poke-deskbuddy", "config.json")
++    
++    xdg_home = os.environ.get("XDG_CONFIG_HOME", "")
++    if not xdg_home:
++        xdg_home = os.path.join(os.path.expanduser("~"), ".config")
++    
++    return os.path.join(xdg_home, "poke-deskbuddy", "config.json")
+ 
+ 
+ class PetConfig(TypedDict):

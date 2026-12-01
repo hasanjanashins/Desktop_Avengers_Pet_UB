@@ -1,0 +1,33 @@
+{
+  "target": "main.py",
+  "signature": "    parser.add_argument(\"--co\", dest=\"count\", action=\"store_true\", help=argparse.SUPPRESS)",
+  "requirement": "Independent review found legacy --list-pets --co worked before --config was added, now argparse reports ambiguous option. Insert exactly the single Required signature line between the two preserved anchors. This explicitly aliases --co to the count destination without showing a new help flag. Do not modify either original option, any other code, or tests. Use one edit on literal main.py then one-sentence final response, no extra tools.",
+  "acceptance": "--list-pets --co exits 0 with the canonical count and newline, no config or PID state; --count and --config behavior unchanged; all 84 fixed tests pass.",
+  "actual_diff": "--- a/main.py\n+++ b/main.py\n@@ -742,6 +742,7 @@\n         help=\"output the --list-pets catalog or --check-assets report as JSON\",\n     )\n     parser.add_argument(\"--config\", metavar=\"PATH\", default=None, help=\"path to the pet configuration file\")\n+    parser.add_argument(\"--co\", dest=\"count\", action=\"store_true\", help=argparse.SUPPRESS)\n     args = parser.parse_args()\n     if args.count and args.json:\n         parser.error(\"--count cannot be combined with --json\")\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 84
+  }
+}

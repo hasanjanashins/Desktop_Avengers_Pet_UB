@@ -1,0 +1,15 @@
+{
+  "animation_speed": 1.0,
+  "movement_speed": 1.0,
+  "roaming_enabled": true,
+  "reduced_motion": false,
+  "interaction_enabled": true,
+  "fall_enabled": true,
+  "fall_change_threshold": 6,
+  "fall_window_seconds": 5.0,
+  "fall_lay_seconds": 3.5,
+  "idle_timeout_seconds": 60.0,
+  "active_border_band_cm": 5.0,
+  "pointer_avoid_enabled": true,
+  "pointer_avoid_radius": 115.0
+}

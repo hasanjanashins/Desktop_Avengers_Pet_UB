@@ -1,0 +1,75 @@
+Edit only main.py between checkpoint lines 287–687, preserving both anchors:
+START: def _apply_gdk_empty_input_region(gdk_win):
+END: def parse_args():
+Required signature or interface: def run_pet_window(pokemon_name, interactive=False, *, config=None):
+Behavior: Only wire runtime settings inside run_pet_window. Preserve all GTK/UI code and callback schedules. Extend signature with keyword-only `config=None`. Import default_config from pet_config locally and advance_sprite_frames in the local pet_animations import. Set settings=default_config() if config is None else config and set interactive=interactive and settings["interaction_enabled"] before any interactive-dependent code. Pass config=settings to BehaviorDirector. On passive hover poll, require both not interactive and settings["interaction_enabled"] (else no tracker polling). In main_loop_tick replace the legacy GIF elapsed/frame loop with `state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(frames, state["frame_idx"], state["frame_elapsed_ms"], TICK_MS, pose.frame_speed, settings["animation_speed"])`. Keep frames selection, rendering, and actual 50ms timing unchanged. No CLI or PID changes.
+Exact source excerpt:
+def run_pet_window(pokemon_name, interactive=False):
+    # Force XWayland/X11 when DISPLAY is set (even if the session exports
+    # GDK_BACKEND=wayland) so roaming coordinates, always-on-top, XFixes
+    # click-through, and passive cursor-hover reactions work reliably.
+    if (
+        sys.platform.startswith("linux")
+        and os.environ.get("DISPLAY")
+        and not os.environ.get("POKEDESKBUDDY_ALLOW_WAYLAND")
+    ):
+        os.environ["GDK_BACKEND"] = "x11"
+
+    import gi
+    from pet_animations import BehaviorDirector, MotionContext, Pose, compute_depth_scale
+    from x11_overlay import PointerTracker, apply_overlay_hints
+
+    gi.require_version("Gtk", "3.0")
+    gi.require_version("Gdk", "3.0")
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+
+Exact source excerpt:
+    ctx = MotionContext(
+        x=random.uniform(min_x, max_x),
+        y=random.uniform(min_y, max_y),
+        min_x=min_x,
+        min_y=min_y,
+        max_x=max_x,
+        max_y=max_y,
+    )
+    director = BehaviorDirector(pokemon_name, ctx)
+    pointer_tracker = PointerTracker()
+
+Exact source excerpt:
+        # Passively check if cursor hovered over the pet every 150ms.
+        state["hover_poll_counter"] += 1
+        if state["hover_poll_counter"] >= 3:
+            state["hover_poll_counter"] = 0
+            if not interactive:
+                check_passive_cursor_hover()
+
+        if state["paused_by_interactive"]:
+            # While hovered in interactive mode, still play the hover animation in place!
+            pose = director.step()
+            # Keep position pinned while user may click the close button or drag.
+        else:
+            prev_x, prev_y = round(ctx.x), round(ctx.y)
+            pose = director.step()
+            new_x, new_y = round(ctx.x), round(ctx.y)
+            if new_x != prev_x or new_y != prev_y:
+                window.move(new_x, new_y)
+
+        state["pose"] = pose
+
+        # Advance GIF frame proportional to current behavior's playback speed.
+        frames = back_frames if pose.view == "back" else front_frames
+        _, duration_ms = frames[state["frame_idx"] % len(frames)]
+        state["frame_elapsed_ms"] += TICK_MS * pose.frame_speed
+        while state["frame_elapsed_ms"] >= duration_ms:
+            state["frame_elapsed_ms"] -= duration_ms
+            state["frame_idx"] = (state["frame_idx"] + 1) % len(frames)
+            _, duration_ms = frames[state["frame_idx"] % len(frames)]
+
+        render_current_frame(pose)
+        return True
+
+Use the edit tool on exactly main.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.
+Acceptance criteria: 3 Linux mocked-runtime tests plus 70 previous pass. Default retains passive hover/passthrough and timing, nondefaults reach actual tick and director, interaction disabled overrides --interactive and blocks passive poll.
+Apply minimal edits and finish. Do not change tests, run shell, or delegate. HAT runs syntax and unittest checks independently.
+Read main.py starting at line 287 (one-based), at most 401 lines total. Prefer small windows around relevant code; do not repeatedly read the full file.

@@ -1,0 +1,114 @@
+{
+  "measurement": "Wall clock from original user request; includes server restart and cloud preflight. OpenCode assistant usage recorded at capture, excluding unfinished/final response generation.",
+  "task_started_utc": "2026-11-30T15:09:13.641000+00:00",
+  "verified_utc": "2026-11-30T15:16:13.214957+00:00",
+  "captured_utc": "2026-11-30T15:16:43.231754+00:00",
+  "elapsed_through_verification_seconds": 419.574,
+  "elapsed_through_metrics_capture_seconds": 449.591,
+  "faster_than_hybrid_through_metrics_capture_seconds": 1896.904,
+  "cloud_usage": {
+    "input": 149488,
+    "output": 21340,
+    "reasoning": 8712,
+    "cache_read": 2313216,
+    "cache_write": 0
+  },
+  "usage_by_agent": {
+    "build": {
+      "input": 99183,
+      "output": 13722,
+      "reasoning": 5045,
+      "cache_read": 1825280,
+      "cache_write": 0,
+      "assistant_messages": 33,
+      "messages_with_usage": 31
+    },
+    "architect": {
+      "input": 50305,
+      "output": 7618,
+      "reasoning": 3667,
+      "cache_read": 487936,
+      "cache_write": 0,
+      "assistant_messages": 17,
+      "messages_with_usage": 17
+    }
+  },
+  "runtime_models": [
+    [
+      "architect",
+      "openai",
+      "gpt-6.2-sol",
+      "xhigh"
+    ],
+    [
+      "build",
+      "openai",
+      "gpt-6.2-sol",
+      "high"
+    ]
+  ],
+  "usage_delta_vs_hybrid_cloud": {
+    "input": 100590,
+    "output": 14294,
+    "reasoning": -9305,
+    "cache_read": -377344,
+    "cache_write": 0
+  },
+  "worktree_file_edit_operations": 5,
+  "feature_edit_operations": 4,
+  "recovery_edit_operations": 1,
+  "corrective_iterations": 2,
+  "corrective_iterations_detail": [
+    "Failed edge probe: incomplete PNG IEND accepted and malformed GIF raised IndexError; same probe passed after fix.",
+    "Test portability follow-up: replaced Python 3.11+ TestCase.enterContext with addCleanup; full suite reverified."
+  ],
+  "failed_formal_implementation_gates": 0,
+  "permissions": {
+    "pending_at_capture": 0,
+    "observed_interactive_requests": 0,
+    "observed_denials": 0
+  },
+  "local_agent_invocations": 0,
+  "verification": {
+    "test_count": 11,
+    "suite_exit": 0,
+    "suite_seconds": 0.9975797920001241,
+    "recovery_syntax_exit": 0,
+    "recovery_smoke_exit": 0,
+    "syntax_exit": 0,
+    "syntax_seconds": 0.12864021199993658,
+    "cli_exit": 0,
+    "cli_seconds": 0.06982270700018489,
+    "changed": {
+      "added": [
+        "tests/test_check_assets.py"
+      ],
+      "modified": [
+        "main.py"
+      ],
+      "deleted": [],
+      "violations": []
+    }
+  },
+  "hybrid": {
+    "elapsed_seconds": 2346.495,
+    "cloud_usage": {
+      "input": 48898,
+      "output": 7046,
+      "reasoning": 18017,
+      "cache_read": 2690560,
+      "cache_write": 0
+    },
+    "local_usage": {
+      "input": 280083,
+      "output": 39092,
+      "reasoning": 0,
+      "cache_read": 1024965,
+      "cache_write": 0
+    },
+    "tests_executed": 0,
+    "corrective_iterations": 2,
+    "status": "failed; IndentationError line 639"
+  },
+  "status": "passed"
+}

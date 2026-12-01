@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "route": "LOCAL_BOUNDED",
+    "risk": "routine",
+    "validation": "unittest",
+    "target": "pet_animations.py",
+    "start": "class BehaviorDirector:",
+    "end": "def draw_pixel_emote(",
+    "signature": "def __init__(self, pokemon_name: str, ctx: MotionContext, *, config=None):",
+    "requirement": "BehaviorDirector(pokemon_name, ctx, *, config=None) takes validated config. In __init__, when config is None import default_config locally from pet_config and call it. Store self.movement_speed, self.roaming_enabled, self.reduced_motion, self.interaction_enabled before the existing first pick_next_behavior(). In _configure_behavior, just after `ctx.extra = {}`, add movement_speed to ctx.extra only when multiplier differs from 1.0 (the shared bounce consumes it). Do not rewrite the random behavior implementations. In pick_next_behavior, if reduced motion, set ctx.behavior=\"still\", ctx.dx and ctx.dy to 0.0 and return before any random scheduling. Otherwise if not roaming_enabled start with pool=PLAYFUL_BEHAVIORS, not alternating into movement even after consecutive plays; use existing pool logic for roaming-enabled. Keep anti-repeat weighting. Add early false to trigger_hover_play if reduced motion or not interaction_enabled. At start of step, if reduced_motion, return a front Pose with current facing/compute_depth_scale, frame_speed=0.0, and normal transform/emote defaults. Do not move or advance ctx. Otherwise keep step unchanged. Defaults preserve exact random sequences. The type aliases/engine constants already exist.\nExact source excerpt:\n    def __init__(self, pokemon_name: str, ctx: MotionContext):\n        self.pokemon_name = pokemon_name\n        self.ctx = ctx\n        self.weights = PERSONALITY_WEIGHTS.get(\n            pokemon_name, PERSONALITY_WEIGHTS[\"pikachu\"]\n        )\n        self.last_behavior: Optional[str] = None\n        self.consecutive_category: int = 0\n        self.last_category: Optional[str] = None\n        self.hover_cooldown_ticks: int = 0\n        self.pick_next_behavior()\n\n    def _configure_behavior(self, behavior: str) -> None:\n        ctx = self.ctx\n        ctx.behavior = behavior\n        ctx.tick = 0\n        ctx.curve_rate = 0.0\n        ctx.emote_kind = None\n        ctx.extra = {}\n\nExact source excerpt:\n    def pick_next_behavior(self) -> None:\n        # Keep transitions unpredictable: disallow repeating the exact same behavior,\n        # and avoid more than 2 consecutive moves or 2 consecutive stationary plays.\n        if self.consecutive_category >= 2:\n            pool = (\n                PLAYFUL_BEHAVIORS\n                if self.last_category == \"move\"\n                else MOVEMENT_BEHAVIORS\n            )\n        else:\n            pool = MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS\n\n        candidates = [b for b in pool if b != self.last_behavior]\n        weights = [self.weights.get(b, 1.0) for b in candidates]\n        chosen = random.choices(candidates, weights=weights, k=1)[0]\n        self._configure_behavior(chosen)\n\n    def trigger_hover_play(self) -> bool:\n        \"\"\"Immediately trigger a playful hover reaction (respecting cooldown).\"\"\"\n        if self.hover_cooldown_ticks > 0:\n            return False\n        if self.ctx.behavior in HOVER_REACTIONS:\n            return False\n        candidates = [b for b in HOVER_REACTIONS if b != self.last_behavior]\n        chosen = random.choice(candidates or list(HOVER_REACTIONS))\n        self._configure_behavior(chosen)\n        self.hover_cooldown_ticks = 75  # ~3.75s cooldown before re-triggering\n        return True\n\n    def step(self) -> Pose:\n        if self.hover_cooldown_ticks > 0:\n            self.hover_cooldown_ticks -= 1\n        handler = ANIMATION_HANDLERS.get(self.ctx.behavior, animate_walk)\n        pose, finished = handler(self.ctx)\n        if finished:\n            self.pick_next_behavior()\n        return pose\n\nUse the edit tool on exactly pet_animations.py, no src/. The exact excerpts above are sufficient; do not reread the whole file. After the edits, immediately send one final sentence and stop.",
+    "acceptance": "6 new director tests plus 64 earlier pass. Default behavior/cadence unchanged; roam off filters all autonomous travel, reduced freezes autonomous motion and GIF and blocks hover; interaction disabled blocks hover.",
+    "min_tests": 70,
+    "model": "ollama/qwen3.5:9b",
+    "initial_seconds": 120,
+    "local_seconds": 180
+  },
+  "route": "LOCAL_BOUNDED",
+  "local_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "cloud_model": "openai/gpt-6.2-sol#high",
+  "validation": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "scope": [
+    "pet_animations.py"
+  ],
+  "syntax": [
+    "/usr/bin/python3",
+    "-m",
+    "compileall",
+    "-q",
+    "pet_animations.py"
+  ],
+  "cloud_seconds": 240,
+  "review_seconds": 90
+}

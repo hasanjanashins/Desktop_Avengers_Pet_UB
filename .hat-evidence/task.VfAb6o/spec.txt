@@ -1,0 +1,41 @@
+Implement one targeted feature in this Desktop-PokemonPet checkout. Edit only
+main.py. Use localized edits; do not replace or refactor the whole application.
+Read the relevant parts of main.py and, if useful, tests/test_check_assets.py.
+Do not explore unrelated source or use external resources or other agents.
+
+- Add a callable main.check_assets() with no arguments, returning integer 0 or
+  1. Use get_project_dir() (which already handles a frozen build), then its
+  assets/ subdirectory, never the current working directory.
+- The existing POKEMON dict maps six names to pairs of front/back GIF filenames.
+  Check both filenames from every pair and the one PNG, poke-ball.png: 13 files
+  in total. Do not discover requirements by listing the files on disk.
+- Open each file read-only with the built-in open(path, "rb"), so open failures
+  are observable by the acceptance-test mock. Use the existing Pillow
+  dependency. Enforce each expected format, actually decode every GIF frame and
+  the PNG pixels, and reject malformed or truncated files. Pillow can accept a
+  missing/incomplete GIF terminator or PNG IEND; validate end-of-file integrity
+  as well as decoding. Check PNG chunk integrity. Do not enable permissive
+  truncation, add dependencies, or change the runtime sprite loader's behavior.
+- Missing, unreadable (including permission denied), corrupt, truncated,
+  malformed, and wrong-format assets are per-file failures. Decoder errors
+  may include OSError, EOFError, SyntaxError, ValueError, IndexError and binary
+  parsing errors. Report each bad file once as `<filename>: <reason>` on stderr,
+  with no traceback, and continue through the entire catalog. If any failed,
+  return 1 and print nothing to stdout. On success print exactly
+  `All 13 bundled assets are valid.` followed by a newline to stdout, with no
+  stderr, and return 0.
+- Add --check-assets to parse_args(), including help. It must run headlessly
+  from an unrelated cwd and dispatch immediately after parsing, before any
+  launch, stop, GUI or PID-state operations. Exit with check_assets()'s code.
+- Reject --check-assets with an explicit positional Pokemon name, --all,
+  --interactive, or --stop via argparse usage error (exit 2). The diagnostic
+  must contain `--check-assets cannot be combined`. An inferred/default name
+  is not an explicit positional name. Preserve help, choices, alias/default
+  resolution, normal launch, --all, and --stop behaviour otherwise.
+- Do not alter tests, assets, other files, environment/settings, or state.
+  Never start or stop a desktop pet. No commits. The evaluator runs these
+  read-only gates independently; optionally run them yourself:
+  /usr/bin/python3 -m compileall -q main.py
+  /usr/bin/python3 -B -m unittest discover -s tests -v
+  /usr/bin/python3 -B main.py --check-assets
+  Apply the edit in the workspace, then briefly report what changed.

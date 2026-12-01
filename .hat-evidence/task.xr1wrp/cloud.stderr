@@ -1,0 +1,2 @@
+usage: oc-cloud [-h] [--check] [--mini] [-c | -s SESSION_ID] [prompt]
+oc-cloud: error: OPENCODE_CONFIG_CONTENT is already set; refusing to replace an existing inline configuration

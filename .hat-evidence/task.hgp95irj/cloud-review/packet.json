@@ -1,0 +1,33 @@
+{
+  "target": "main.py",
+  "signature": "def parse_args():",
+  "requirement": "Add argparse boolean --count (help: print the number of available pets with --list-pets). Reject --count and --json together via parser.error('--count cannot be combined with --json'); reject --count without --list-pets via parser.error('--count requires --list-pets'). In the existing __main__ list-pets branch, if --count print(len(POKEMON)); otherwise leave the existing JSON and plain list paths as-is. POKEMON is the existing authoritative mapping: one entry per canonical pet, distinct from spawn aliases. Preserve both anchors, everything outside them, and all other CLI behavior.",
+  "acceptance": "--list-pets --count (either order) exits 0, stdout only the number of canonical pets plus one newline, empty stderr, from any cwd without assets, Pillow, desktop imports, or state touches. Standalone --count and --count with --check-assets exit 2 with the requires diagnostic; --count with --json exits 2 with the conflict diagnostic. Existing plain and JSON list and check-assets behavior unchanged. All 29 fixed unittest tests pass; only main.py changes.",
+  "actual_diff": "--- a/main.py\n+++ b/main.py\n@@ -724,7 +724,16 @@\n         action=\"store_true\",\n         help=\"output the --list-pets catalog or --check-assets report as JSON\",\n     )\n+    parser.add_argument(\n+        \"--count\",\n+        action=\"store_true\",\n+        help=\"print the number of available pets with --list-pets\",\n+    )\n     args = parser.parse_args()\n+    if args.count and not args.list_pets:\n+        parser.error(\"--count requires --list-pets\")\n+    if args.count and args.json:\n+        parser.error(\"--count cannot be combined with --json\")\n     if args.json and not (args.list_pets or args.check_assets):\n         parser.error(\"--json requires --list-pets or --check-assets\")\n     if args.list_pets and (\n@@ -755,6 +764,8 @@\n             import json\n \n             print(json.dumps(sorted(POKEMON)))\n+        elif args.count:\n+            print(len(POKEMON))\n         else:\n             for pokemon_name in sorted(POKEMON):\n                 print(pokemon_name)\n",
+  "syntax_exit": 0,
+  "anchor_scope_ok": true,
+  "structure_error": null,
+  "changes": {
+    "added": [],
+    "modified": [
+      "main.py"
+    ],
+    "deleted": [],
+    "violations": []
+  },
+  "missing": {
+    "modified": [],
+    "changed": []
+  },
+  "validation_changes": {
+    "added": [],
+    "modified": [],
+    "deleted": [],
+    "violations": []
+  },
+  "failures": [],
+  "validation": {
+    "returncode": 0,
+    "test_count": 29
+  }
+}

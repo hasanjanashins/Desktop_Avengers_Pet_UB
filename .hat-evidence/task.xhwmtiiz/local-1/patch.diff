@@ -1,0 +1,34 @@
+--- a/main.py
++++ b/main.py
+@@ -720,11 +720,20 @@
+         help="list available Pokemon names and exit",
+     )
+     parser.add_argument(
++        "--count",
++        action="store_true",
++        help="print the number of available pets with --list-pets",
++    )
++    parser.add_argument(
+         "--json",
+         action="store_true",
+         help="output the --list-pets catalog or --check-assets report as JSON",
+     )
+     args = parser.parse_args()
++    if args.count and args.json:
++        parser.error("--count cannot be combined with --json")
++    if args.count and not args.list_pets:
++        parser.error("--count requires --list-pets")
+     if args.json and not (args.list_pets or args.check_assets):
+         parser.error("--json requires --list-pets or --check-assets")
+     if args.list_pets and (
+@@ -751,7 +760,9 @@
+ if __name__ == "__main__":
+     args = parse_args()
+     if args.list_pets:
+-        if args.json:
++        if args.count:
++            print(len(POKEMON))
++        elif args.json:
+             import json
+ 
+             print(json.dumps(sorted(POKEMON)))

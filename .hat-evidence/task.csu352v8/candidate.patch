@@ -1,0 +1,26 @@
+--- a/pet_config.py
++++ b/pet_config.py
+@@ -70,7 +70,22 @@
+ # BEGIN task B: loading
+ def load_config(path: str | os.PathLike[str]) -> PetConfig:
+     """Load and validate UTF-8 JSON, returning defaults only if the file is missing."""
+-    raise NotImplementedError
++    def _obj_hook(pairs):
++        seen = set()
++        result = {}
++        for k, v in pairs:
++            if k in seen:
++                raise ValueError(f"Duplicate key: {k}")
++            seen.add(k)
++            result[k] = v
++        return result
++    
++    try:
++        with open(path, encoding="utf-8") as stream:
++            decoded = json.load(stream, object_pairs_hook=_obj_hook)
++            return validate_config(decoded)
++    except FileNotFoundError:
++        return default_config()
+ # END task B: loading
+ 
+ 

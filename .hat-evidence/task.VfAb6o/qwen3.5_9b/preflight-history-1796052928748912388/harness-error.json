@@ -1,0 +1,5 @@
+{
+  "model": "qwen3.5:9b",
+  "error": "RuntimeError('isolated OpenCode model discovery failed for qwen3.5:9b')",
+  "time": "2026-11-30T15:25:59.992953+00:00"
+}

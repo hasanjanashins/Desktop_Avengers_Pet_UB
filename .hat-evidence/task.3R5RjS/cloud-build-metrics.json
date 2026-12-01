@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ses_dcfa93f21ffeLE8QZcnpYSVRAV",
+    "agent": "build",
+    "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+    "time_created": 1796107321902,
+    "time_updated": 1796107388795,
+    "tokens_input": 8588,
+    "tokens_output": 1237,
+    "tokens_reasoning": 1457,
+    "tokens_cache_read": 15616,
+    "tokens_cache_write": 0,
+    "permission_events": 0
+  }
+]

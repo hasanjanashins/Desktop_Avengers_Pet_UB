@@ -1,0 +1,121 @@
+{"time": "2026-11-30T15:39:33.969884+00:00", "id": 0, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:39:33.972826+00:00", "id": 0, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:39:33.974332+00:00", "id": 1, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:39:33.974368+00:00", "id": 1, "stage": "model_request", "model": "qwen3:14b", "route": "/api/show"}
+{"time": "2026-11-30T15:39:33.975162+00:00", "id": 1, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:39:34.650431+00:00", "id": 2, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:39:34.653967+00:00", "id": 2, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.003}
+{"time": "2026-11-30T15:39:34.656459+00:00", "id": 3, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:39:34.656505+00:00", "id": 3, "stage": "model_request", "model": "qwen3:14b", "route": "/api/show"}
+{"time": "2026-11-30T15:39:34.657158+00:00", "id": 3, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:39:34.768283+00:00", "id": 4, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:39:34.768612+00:00", "id": 4, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:39:48.182953+00:00", "id": 4, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 13.414}
+{"time": "2026-11-30T15:39:48.183227+00:00", "id": 4, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:40:04.660503+00:00", "id": 5, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:40:04.666424+00:00", "id": 5, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:40:34.669685+00:00", "id": 6, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:40:34.675795+00:00", "id": 6, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:41:04.679876+00:00", "id": 7, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:41:04.685272+00:00", "id": 7, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:41:21.865997+00:00", "id": 4, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:41:21.866184+00:00", "id": 4, "stage": "usage", "usage": {"prompt_tokens": 6074, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens": 1821, "total_tokens": 7895}}
+{"time": "2026-11-30T15:41:21.948554+00:00", "id": 8, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:41:21.948914+00:00", "id": 8, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:41:25.855258+00:00", "id": 8, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.906}
+{"time": "2026-11-30T15:41:25.855621+00:00", "id": 8, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:41:34.688458+00:00", "id": 9, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:41:34.695572+00:00", "id": 9, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:41:48.566265+00:00", "id": 8, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:41:48.566465+00:00", "id": 8, "stage": "usage", "usage": {"prompt_tokens": 8026, "prompt_tokens_details": {"cached_tokens": 6075}, "completion_tokens": 427, "total_tokens": 8453}}
+{"time": "2026-11-30T15:41:48.624775+00:00", "id": 10, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:41:48.625227+00:00", "id": 10, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:42:04.698399+00:00", "id": 11, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:42:04.703703+00:00", "id": 11, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:42:13.495879+00:00", "id": 10, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 24.871}
+{"time": "2026-11-30T15:42:13.496160+00:00", "id": 10, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:42:34.707657+00:00", "id": 12, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:42:34.712991+00:00", "id": 12, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:43:04.716153+00:00", "id": 13, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:43:04.723699+00:00", "id": 13, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:43:06.572711+00:00", "id": 10, "stage": "finish", "reason": "stop"}
+{"time": "2026-11-30T15:43:06.572881+00:00", "id": 10, "stage": "usage", "usage": {"prompt_tokens": 16335, "prompt_tokens_details": {"cached_tokens": 5419}, "completion_tokens": 749, "total_tokens": 17084}}
+{"time": "2026-11-30T15:43:06.598505+00:00", "id": 14, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:06.599076+00:00", "id": 14, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:15.312553+00:00", "id": 15, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:43:15.318216+00:00", "id": 15, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:43:15.324693+00:00", "id": 16, "stage": "request", "method": "POST", "route": "/api/show"}
+{"time": "2026-11-30T15:43:15.324773+00:00", "id": 16, "stage": "model_request", "model": "qwen3:14b", "route": "/api/show"}
+{"time": "2026-11-30T15:43:15.325968+00:00", "id": 16, "stage": "headers", "status": 200, "route": "/api/show", "seconds": 0.001}
+{"time": "2026-11-30T15:43:15.564785+00:00", "id": 17, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:15.565503+00:00", "id": 17, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:15.587335+00:00", "id": 18, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:15.587852+00:00", "id": 18, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:39.903419+00:00", "id": 14, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 33.304}
+{"time": "2026-11-30T15:43:39.903667+00:00", "id": 14, "stage": "connection_ended", "detail": "[Errno 32] Broken pipe", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:43:40.263495+00:00", "id": 18, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 24.675}
+{"time": "2026-11-30T15:43:40.263776+00:00", "id": 18, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:43:45.330034+00:00", "id": 19, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:43:45.338534+00:00", "id": 19, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.008}
+{"time": "2026-11-30T15:44:15.341965+00:00", "id": 20, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:44:15.347283+00:00", "id": 20, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:44:19.394072+00:00", "id": 18, "stage": "finish", "reason": "stop"}
+{"time": "2026-11-30T15:44:19.394283+00:00", "id": 18, "stage": "usage", "usage": {"prompt_tokens": 16302, "prompt_tokens_details": {"cached_tokens": 16301}, "completion_tokens": 552, "total_tokens": 16854}}
+{"time": "2026-11-30T15:44:32.624736+00:00", "id": 17, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 77.059}
+{"time": "2026-11-30T15:44:32.625059+00:00", "id": 17, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:44:45.350898+00:00", "id": 21, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:44:45.356871+00:00", "id": 21, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:45:15.360295+00:00", "id": 22, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:45:15.364823+00:00", "id": 22, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.004}
+{"time": "2026-11-30T15:45:27.802043+00:00", "id": 17, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:45:27.802223+00:00", "id": 17, "stage": "usage", "usage": {"prompt_tokens": 7853, "prompt_tokens_details": {"cached_tokens": 4}, "completion_tokens": 1029, "total_tokens": 8882}}
+{"time": "2026-11-30T15:45:27.846806+00:00", "id": 23, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:45:27.847155+00:00", "id": 23, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:45:30.579276+00:00", "id": 23, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.732}
+{"time": "2026-11-30T15:45:30.579571+00:00", "id": 23, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:45:45.368525+00:00", "id": 24, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:45:45.374098+00:00", "id": 24, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:46:08.660849+00:00", "id": 23, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:46:08.661036+00:00", "id": 23, "stage": "usage", "usage": {"prompt_tokens": 9028, "prompt_tokens_details": {"cached_tokens": 7854}, "completion_tokens": 689, "total_tokens": 9717}}
+{"time": "2026-11-30T15:46:08.694471+00:00", "id": 25, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:46:08.694936+00:00", "id": 25, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:46:12.122454+00:00", "id": 25, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.427}
+{"time": "2026-11-30T15:46:12.122754+00:00", "id": 25, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:46:15.377461+00:00", "id": 26, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:46:15.383520+00:00", "id": 26, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:46:45.386534+00:00", "id": 27, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:46:45.393369+00:00", "id": 27, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:47:15.396943+00:00", "id": 28, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:47:15.403346+00:00", "id": 28, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:47:17.714488+00:00", "id": 25, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:47:17.714700+00:00", "id": 25, "stage": "usage", "usage": {"prompt_tokens": 10448, "prompt_tokens_details": {"cached_tokens": 9029}, "completion_tokens": 1124, "total_tokens": 11572}}
+{"time": "2026-11-30T15:47:17.754487+00:00", "id": 29, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:47:17.755273+00:00", "id": 29, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:47:20.758117+00:00", "id": 29, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.003}
+{"time": "2026-11-30T15:47:20.758439+00:00", "id": 29, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:47:45.422383+00:00", "id": 30, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:47:45.429369+00:00", "id": 30, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:48:00.774598+00:00", "id": 29, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:48:00.774821+00:00", "id": 29, "stage": "usage", "usage": {"prompt_tokens": 11590, "prompt_tokens_details": {"cached_tokens": 10449}, "completion_tokens": 667, "total_tokens": 12257}}
+{"time": "2026-11-30T15:48:00.803821+00:00", "id": 31, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:48:00.804659+00:00", "id": 31, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:48:02.900566+00:00", "id": 31, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.096}
+{"time": "2026-11-30T15:48:02.900858+00:00", "id": 31, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:48:15.432491+00:00", "id": 32, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:48:15.437971+00:00", "id": 32, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.005}
+{"time": "2026-11-30T15:48:39.525524+00:00", "id": 31, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:48:39.525715+00:00", "id": 31, "stage": "usage", "usage": {"prompt_tokens": 12296, "prompt_tokens_details": {"cached_tokens": 11591}, "completion_tokens": 595, "total_tokens": 12891}}
+{"time": "2026-11-30T15:48:39.556592+00:00", "id": 33, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:48:39.557536+00:00", "id": 33, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:48:43.337028+00:00", "id": 33, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 3.779}
+{"time": "2026-11-30T15:48:43.337294+00:00", "id": 33, "stage": "runtime_model", "model": "qwen3:14b"}
+{"time": "2026-11-30T15:48:45.441615+00:00", "id": 34, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:48:45.447599+00:00", "id": 34, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.006}
+{"time": "2026-11-30T15:49:15.451305+00:00", "id": 35, "stage": "request", "method": "GET", "route": "/api/tags"}
+{"time": "2026-11-30T15:49:15.458460+00:00", "id": 35, "stage": "headers", "status": 200, "route": "/api/tags", "seconds": 0.007}
+{"time": "2026-11-30T15:49:22.047086+00:00", "id": 33, "stage": "finish", "reason": "tool_calls"}
+{"time": "2026-11-30T15:49:22.047279+00:00", "id": 33, "stage": "usage", "usage": {"prompt_tokens": 13690, "prompt_tokens_details": {"cached_tokens": 12297}, "completion_tokens": 598, "total_tokens": 14288}}
+{"time": "2026-11-30T15:49:22.077409+00:00", "id": 36, "stage": "request", "method": "POST", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:49:22.078280+00:00", "id": 36, "stage": "model_request", "model": "qwen3:14b", "route": "/v1/chat/completions"}
+{"time": "2026-11-30T15:49:24.236387+00:00", "id": 36, "stage": "headers", "status": 200, "route": "/v1/chat/completions", "seconds": 2.158}
+{"time": "2026-11-30T15:49:24.236608+00:00", "id": 36, "stage": "connection_ended", "detail": "[Errno 32] Broken pipe", "route": "/v1/chat/completions"}

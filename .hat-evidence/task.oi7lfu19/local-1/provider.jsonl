@@ -1,0 +1,8 @@
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 19124}
+{"event": "headers", "status": 200, "seconds": 0.743}
+{"event": "model", "model": "devstral-small-2:24b"}
+{"event": "finish", "reason": "tool_calls"}
+{"event": "usage", "prompt_tokens": 4240, "prompt_tokens_details": {"cached_tokens": 4048}, "completion_tokens": 101, "total_tokens": 4341}
+{"event": "request", "model": "devstral-small-2:24b", "tools": 19, "max_tokens": null, "bytes": 22452}
+{"event": "headers", "status": 200, "seconds": 2.601}
+{"event": "model", "model": "devstral-small-2:24b"}

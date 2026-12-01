@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "files": {
+    ".gitignore": {
+      "size": 213,
+      "sha256": "392f6ab48fe2ed86e61cf612ea44b93f589adc77d6ac76a345abc34126712bfb"
+    },
+    "README.md": {
+      "size": 18577,
+      "sha256": "761a8dfb1e7fa7856b2ff64900e977a55a08a9ab406e00e973d306b262856944"
+    },
+    "assets/bulbasaur.gif": {
+      "size": 19484,
+      "sha256": "354f4e74e6c3dfe5acfc0758707c07d0792ef592791d05a43dfddec13f34cb93"
+    },
+    "assets/bulbasaur_back.gif": {
+      "size": 14800,
+      "sha256": "5d812071e31c1dd12562f2f80b3e319deb3a48875fc644951548a599f9505aef"
+    },
+    "assets/charmander.gif": {
+      "size": 21300,
+      "sha256": "d5d898807fb61c5eadeecf71a023b543cc7740e72c833bec5491efbe1eecb0c2"
+    },
+    "assets/charmander_back.gif": {
+      "size": 19541,
+      "sha256": "38a8f061f7649cae75eddfc44b1391f358d320d6f6d29910a0afad6166188066"
+    },
+    "assets/jigglypuff.gif": {
+      "size": 20371,
+      "sha256": "1947a75df2196688cab284c712ef4cb940565ed646f5c1101844cde610de5614"
+    },
+    "assets/jigglypuff_back.gif": {
+      "size": 25773,
+      "sha256": "4f2c2f03d707dfea0269ac07ebed05c606919bd816dd8ad5a16cf5ef62b93a78"
+    },
+    "assets/pikachu.gif": {
+      "size": 25112,
+      "sha256": "a54378f414519cba2e409dce48d1d9510cbba0b6640e5b9f2ea337fd178858f1"
+    },
+    "assets/pikachu_back.gif": {
+      "size": 21063,
+      "sha256": "77887c71619da561ebdd50208892e1e323298c305f06c50c42a63c3e94b2152c"
+    },
+    "assets/poke-ball.png": {
+      "size": 256,
+      "sha256": "a4c7b9e8ff5727d10e6f679bcf16a963a95b2a36480d3bd9156d9808bdf54dff"
+    },
+    "assets/psyduck.gif": {
+      "size": 9253,
+      "sha256": "236d243cd1bbc26d11705f1ef410dea61da56241dcb15733bafc16825427835a"
+    },
+    "assets/psyduck_back.gif": {
+      "size": 5189,
+      "sha256": "e8fe74f1811115e038636ce825acb2a7960f067d00de9414a92cc1bd1d20fd6f"
+    },
+    "assets/snorlax.gif": {
+      "size": 74941,
+      "sha256": "e683340745db17b15a5c5d1844d0930e8103844ddf194bcc517a75b6d4f23991"
+    },
+    "assets/snorlax_back.gif": {
+      "size": 51957,
+      "sha256": "449fe3f8c15b85625b036763aceb7dc74dfa83bd4d822016b9998eca86ae4099"
+    },
+    "build.sh": {
+      "size": 134,
+      "sha256": "1b043e605facb3aed111ce79a677cc9e819a36efe7a2316cd38f31efe1b879d3"
+    },
+    "install.sh": {
+      "size": 18706,
+      "sha256": "91f8294d2741313ab365daac830049ea9d0dd92c333d5aa6788baf45c163678a"
+    },
+    "mac_overlay.py": {
+      "size": 15317,
+      "sha256": "344b683f78c01a21bda181614d0c313f1b544172b0dd1d424871523f1f8fc313"
+    },
+    "main.py": {
+      "size": 27676,
+      "sha256": "9bdf5dd24a24e96185a311fa4a398ed3f689d146938eec658b2080cda34a305d"
+    },
+    "pet_animations.py": {
+      "size": 23847,
+      "sha256": "2b1bf274583474f052c0469f011352a902fdccf41dbc2698062b7c8e3b575763"
+    },
+    "pet_config.py": {
+      "size": 4465,
+      "sha256": "2c68f534dcbf6bcc2950f26ba89c046c46f718483aa4ffbba52cef0417c7feb1"
+    },
+    "requirements-macos.txt": {
+      "size": 44,
+      "sha256": "a4899574e5af681325745635bd1d232467ce5f773e3e6fb55ac426c415fa8002"
+    },
+    "requirements.txt": {
+      "size": 33,
+      "sha256": "542f5d1d2d7d1b1aa96975367e4f8ab40e0f461882a30c7c4b070205b9735da5"
+    },
+    "tests/_staged_dr06/test_dr06_cli.py": {
+      "size": 10414,
+      "sha256": "4ffab6f8feb4d7e3cdf0fe82da17de8ee500f1e8e6a52243c6e2239062afab3b"
+    },
+    "tests/test_check_assets.py": {
+      "size": 7070,
+      "sha256": "07dc7f601f7394a509d931b9d9761614a6775d774641ca8987e2b9f740752b6a"
+    },
+    "tests/test_check_assets_json.py": {
+      "size": 6248,
+      "sha256": "4b60cbfe0afce66bf7a43bb8c5dece7d316338578cc9675e30a759cedfcb48e6"
+    },
+    "tests/test_dr06_director.py": {
+      "size": 5513,
+      "sha256": "a985643353080378c0c9b8307add94167ae577c1d511d2d6457eedb3795f7ff2"
+    },
+    "tests/test_dr06_linux.py": {
+      "size": 6078,
+      "sha256": "4a193b0e88bcdb7d321fde516c4d10bf2506864473361733db10d95485e89ca6"
+    },
+    "tests/test_dr06_mac.py": {
+      "size": 6184,
+      "sha256": "fdb85f77a7dc1fa4a3df0c3769fb0785e510c14b32657230bf1277d0df8c56a6"
+    },
+    "tests/test_dr06_paths.py": {
+      "size": 1976,
+      "sha256": "4cd6d7eafbcea9e364582271ef2d287e2516bab2e779c34c85b62ead55bff004"
+    },
+    "tests/test_dr06_primitives.py": {
+      "size": 4054,
+      "sha256": "0f00a6a02a31a3a8f3d7895cfc00e3782d19d992580afbf65c42f33504737adc"
+    },
+    "tests/test_list_pets.py": {
+      "size": 3667,
+      "sha256": "2129d4fb0cdad3c1c69b5de09d649b528af60fd6dabdf73c52c03ec7adc567cf"
+    },
+    "tests/test_list_pets_count.py": {
+      "size": 4334,
+      "sha256": "55e8eab622b6b07a37b480cb5c8352d4be5ef05ad2baf02e8783d66acc2505b4"
+    },
+    "tests/test_list_pets_json.py": {
+      "size": 4205,
+      "sha256": "3b81e3471532667d06d8183935342821ecc22fddcc2242565d3bc74a0bb64e1c"
+    },
+    "tests/test_pet_config_loading.py": {
+      "size": 4280,
+      "sha256": "c1cd9cbfdb1af3d2e04cb5a19abf54deb8c8ebd4f19521c7b421bf2d76745338"
+    },
+    "tests/test_pet_config_saving.py": {
+      "size": 5277,
+      "sha256": "aea09a4d28d14b3483a5e0ad662e00342ce9ba933fa5684a8b5bf6a48ee0139b"
+    },
+    "tests/test_pet_config_validation.py": {
+      "size": 5393,
+      "sha256": "c54e2fd2f048773bce32fee63ec8dcd8a2002186b5426286515a347dc7f78e17"
+    },
+    "x11_overlay.py": {
+      "size": 14316,
+      "sha256": "adac27e7f2940beeb76bfbe0df18253c85352ee41fbc57eec0ec291c4ee05645"
+    }
+  }
+}

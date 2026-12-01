@@ -1,0 +1,84 @@
+--- a8963de/main.py
++++ main.py
+@@ -183,6 +183,55 @@
+             duration = max(30, int(duration))
+             frames.append((rgba, duration))
+     return frames
++    """Decode an animated GIF or static PNG into a list of (RGBA Image, duration_ms)."
++
++
++def check_assets():
++    """Validate bundled asset files.
++
++    Returns 0 if all assets are valid, 1 otherwise.
++    Prints success message to stdout or error lines to stderr.
++    """
++    project_dir = get_project_dir()
++    assets_dir = os.path.join(project_dir, "assets")
++    # Gather expected asset filenames
++    expected_files = []
++    for front, back in POKEMON.values():
++        expected_files.append(front)
++        expected_files.append(back)
++    expected_files.append("poke-ball.png")
++    failures = []
++    for fname in expected_files:
++        path = os.path.join(assets_dir, fname)
++        expected_fmt = "GIF" if fname.lower().endswith(".gif") else "PNG"
++        try:
++            with open(path, "rb") as f:
++                im = Image.open(f)
++                im.load()  # force load to detect errors
++                if im.format != expected_fmt:
++                    raise ValueError(f"Expected format {expected_fmt}, got {im.format}")
++                if expected_fmt == "GIF":
++                    for frame in ImageSequence.Iterator(im):
++                        frame.convert("RGBA")
++                else:
++                    im.convert("RGBA")
++        except Exception as e:
++            failures.append(f"{fname}: {type(e).__name__}: {e}")
++    if failures:
++        for line in failures:
++            sys.stderr.write(line + "\n")
++        return 1
++    else:
++        sys.stdout.write("All 13 bundled assets are valid.\n")
++        return 0""
++    frames = []
++    with Image.open(path) as im:
++        for frame in ImageSequence.Iterator(im):
++            rgba = frame.convert("RGBA").copy()
++            duration = frame.info.get("duration") or 100
++            duration = max(30, int(duration))
++            frames.append((rgba, duration))
++    return frames
+ 
+ 
+ def composite_pose_image(frame_rgba, pose: Pose, target_base=BASE_SPRITE_SIZE):
+@@ -653,7 +702,15 @@
+         action="store_true",
+         help="stop running Pokemon buddies (pass a name to stop just one, or omit for all)",
+     )
++    parser.add_argument(
++        "--check-assets",
++        action="store_true",
++        help="Validate bundled asset files (headless) before running.",
++    )
+     args = parser.parse_args()
++    # --check-assets cannot be combined with other actions
++    if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
++        parser.error("--check-assets cannot be combined with other actions")
+     args.command_pokemon = command_pokemon
+     args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+     return args
+@@ -668,6 +725,9 @@
+ 
+ if __name__ == "__main__":
+     args = parse_args()
++    if args.check_assets:
++        # Validate assets and exit with status code
++        sys.exit(check_assets())
+     if args.stop:
+         target = None if args.all else (args.pokemon or args.command_pokemon)
+         count = stop_running_pets(target)

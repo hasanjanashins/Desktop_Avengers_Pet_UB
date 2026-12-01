@@ -1,0 +1,94 @@
+{
+  "exit": 0,
+  "halt": null,
+  "seconds": 79.8,
+  "timeout_reason": null,
+  "first_tool_seconds": 22.729,
+  "first_source_edit_seconds": 22.764,
+  "runtime_models": [
+    "qwen3.5:9b"
+  ],
+  "runtime_verified": true,
+  "requests": [
+    {
+      "request_id": 1,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 18242,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.461,
+      "first_data_seconds": 0.461,
+      "response_seconds": 22.126,
+      "provider_error": null,
+      "finish_reasons": [
+        "tool_calls"
+      ],
+      "prompt_tokens": 4785,
+      "completion_tokens": 809,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    },
+    {
+      "request_id": 2,
+      "requested_model": "qwen3.5:9b",
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "request_bytes": 21951,
+      "tools": 19,
+      "http_status": 200,
+      "headers_seconds": 0.112,
+      "first_data_seconds": 0.113,
+      "response_seconds": 56.923,
+      "provider_error": null,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 5617,
+      "completion_tokens": 2029,
+      "model_startup_seconds": null,
+      "prompt_eval_seconds": null,
+      "generation_seconds": null
+    }
+  ],
+  "usage_records": 2,
+  "provider_requests": 2,
+  "no_tool_requests": 0,
+  "finish_reasons": [
+    "tool_calls",
+    "stop"
+  ],
+  "provider_usage": {
+    "prompt_tokens": 10402,
+    "completion_tokens": 2838
+  },
+  "selected_model": "ollama/qwen3.5:9b",
+  "permission_requests_observed": 0,
+  "tool_errors": [],
+  "errors": [],
+  "denied": false,
+  "step_tokens": [
+    {
+      "input": 394,
+      "output": 809,
+      "reasoning": 0,
+      "cache": {
+        "read": 4391,
+        "write": 0
+      }
+    },
+    {
+      "input": 24,
+      "output": 2029,
+      "reasoning": 0,
+      "cache": {
+        "read": 5593,
+        "write": 0
+      }
+    }
+  ]
+}

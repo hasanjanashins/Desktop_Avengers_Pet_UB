@@ -1,0 +1,8 @@
+{
+  "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+  "input": 79210,
+  "output": 1808,
+  "reasoning": 1202,
+  "cache_read": 422400,
+  "cache_write": 0
+}

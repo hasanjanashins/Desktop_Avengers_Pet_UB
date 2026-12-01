@@ -1,0 +1,40 @@
+{
+  "manifest": {
+    "route": "LOCAL_BOUNDED",
+    "risk": "routine",
+    "validation": "unittest",
+    "target": "main.py",
+    "start": "def parse_args():",
+    "end": "    if args.check_assets:",
+    "signature": "def parse_args():",
+    "requirement": "DR-02: Extend existing parse_args() (argparse.Namespace) and the nearby __main__ if args.list_pets: branch only. The --json option is an optional store_true format modifier, defaults to False, and should be documented in parser help. After parse_args() parses arguments, reject args.json when not args.list_pets with parser.error(\"--json requires --list-pets\") (exit 2; no action). With --list-pets and a conflicting original action, keep the current --list-pets parser error unchanged, including when --json is present. Either flag order works. In the existing list-pets dispatch (before the end anchor), if JSON is requested use a local import of the Python standard-library json module and print one json.dumps(sorted(POKEMON)) array followed by newline. Otherwise keep the existing one-name-per-line listing with identical output. Retain sys.exit(0) for both formats. POKEMON is defined earlier and is the only authoritative source. Use minimal changes; preserve the existing launch_all() and command resolution verbatim, the --check-assets check, and everything outside the marked lines.",
+    "acceptance": "Keep fixed tests immutable. All 20 unittest cases must pass, including four test_list_pets_json tests and the previous 16. Actual headless --list-pets --json must exit 0 with no stderr, exactly the sorted catalog as a JSON array, and no state creation or modification. It works with no Pillow/assets/desktop libraries and from unrelated cwd. Unsupported --json exits 2 with the specified error before any desktop init, pet spawning, asset checks, or PID operations. Keep all existing plain listing, --check-assets, stop and launch behavior. Do not edit tests, assets, other files, or anchors.",
+    "min_tests": 20,
+    "seconds": 180
+  },
+  "route": "LOCAL_BOUNDED",
+  "local_model": "ollama/devstral-small-2:24b",
+  "cloud_model": "openai/gpt-6.2-sol#high",
+  "validation": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "scope": [
+    "main.py"
+  ],
+  "syntax": [
+    "/usr/bin/python3",
+    "-m",
+    "compileall",
+    "-q",
+    "main.py"
+  ],
+  "cloud_seconds": 240,
+  "review_seconds": 90
+}

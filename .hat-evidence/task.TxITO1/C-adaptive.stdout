@@ -1,0 +1,386 @@
+HAT evidence: /home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.ayefsk_p
+{
+  "accepted": false,
+  "attempts": [
+    {
+      "exit": -9,
+      "halt": "timeout",
+      "seconds": 119.257,
+      "timeout_reason": "initial_attempt_budget",
+      "first_tool_seconds": 12.331,
+      "first_source_edit_seconds": 61.294,
+      "runtime_models": [
+        "qwen3.5:9b"
+      ],
+      "runtime_verified": true,
+      "requests": [
+        {
+          "request_id": 1,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 21199,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 1.323,
+          "first_data_seconds": 1.324,
+          "response_seconds": 11.711,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 5474,
+          "completion_tokens": 384,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 2,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 29372,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 1.867,
+          "first_data_seconds": 1.867,
+          "response_seconds": 13.099,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 7931,
+          "completion_tokens": 382,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 3,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 31140,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.122,
+          "first_data_seconds": 0.122,
+          "response_seconds": 1.534,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 8333,
+          "completion_tokens": 49,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 4,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 36764,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 1.462,
+          "first_data_seconds": 1.462,
+          "response_seconds": 34.206,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 9895,
+          "completion_tokens": 1112,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 5,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 41695,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.135,
+          "first_data_seconds": 0.135,
+          "response_seconds": 7.229,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 11031,
+          "completion_tokens": 243,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 6,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 42814,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.141,
+          "first_data_seconds": 0.141,
+          "response_seconds": 39.851,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 11298,
+          "completion_tokens": 1360,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 7,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 49201,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.144,
+          "first_data_seconds": 0.144,
+          "response_seconds": 10.534,
+          "provider_error": null,
+          "finish_reasons": [
+            "tool_calls"
+          ],
+          "prompt_tokens": 12682,
+          "completion_tokens": 356,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        },
+        {
+          "request_id": 8,
+          "requested_model": "qwen3.5:9b",
+          "runtime_models": [
+            "qwen3.5:9b"
+          ],
+          "request_bytes": 50869,
+          "tools": 19,
+          "http_status": 200,
+          "headers_seconds": 0.141,
+          "first_data_seconds": 0.141,
+          "response_seconds": 0.251,
+          "provider_error": null,
+          "finish_reasons": [],
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "model_startup_seconds": null,
+          "prompt_eval_seconds": null,
+          "generation_seconds": null
+        }
+      ],
+      "usage_records": 7,
+      "provider_requests": 8,
+      "no_tool_requests": 0,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "provider_usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      "selected_model": "ollama/qwen3.5:9b",
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 1402,
+          "output": 384,
+          "reasoning": 0,
+          "cache": {
+            "read": 4072,
+            "write": 0
+          }
+        },
+        {
+          "input": 2074,
+          "output": 382,
+          "reasoning": 0,
+          "cache": {
+            "read": 5857,
+            "write": 0
+          }
+        },
+        {
+          "input": 21,
+          "output": 49,
+          "reasoning": 0,
+          "cache": {
+            "read": 8312,
+            "write": 0
+          }
+        },
+        {
+          "input": 1514,
+          "output": 1112,
+          "reasoning": 0,
+          "cache": {
+            "read": 8381,
+            "write": 0
+          }
+        },
+        {
+          "input": 25,
+          "output": 243,
+          "reasoning": 0,
+          "cache": {
+            "read": 11006,
+            "write": 0
+          }
+        },
+        {
+          "input": 25,
+          "output": 1360,
+          "reasoning": 0,
+          "cache": {
+            "read": 11273,
+            "write": 0
+          }
+        },
+        {
+          "input": 25,
+          "output": 356,
+          "reasoning": 0,
+          "cache": {
+            "read": 12657,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "local",
+      "gates": {
+        "ok": false,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 1,
+        "test_count": 70,
+        "failures": [
+          "validation_failed"
+        ],
+        "timeout_reason": null
+      }
+    },
+    {
+      "exit": 0,
+      "halt": null,
+      "seconds": 33.873,
+      "timeout_reason": null,
+      "first_tool_seconds": 2.219,
+      "first_source_edit_seconds": null,
+      "permission_requests_observed": 0,
+      "tool_errors": [],
+      "errors": [],
+      "denied": false,
+      "step_tokens": [
+        {
+          "input": 4527,
+          "output": 28,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 6225,
+          "output": 109,
+          "reasoning": 47,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 1131,
+          "output": 79,
+          "reasoning": 0,
+          "cache": {
+            "read": 5888,
+            "write": 0
+          }
+        },
+        {
+          "input": 686,
+          "output": 613,
+          "reasoning": 71,
+          "cache": {
+            "read": 6912,
+            "write": 0
+          }
+        },
+        {
+          "input": 3952,
+          "output": 42,
+          "reasoning": 0,
+          "cache": {
+            "read": 4352,
+            "write": 0
+          }
+        }
+      ],
+      "kind": "cloud-build",
+      "gates": {
+        "ok": false,
+        "syntax_exit": 0,
+        "anchor_scope_ok": true,
+        "test_exit": 1,
+        "test_count": 70,
+        "failures": [
+          "validation_failed"
+        ],
+        "timeout_reason": null
+      }
+    }
+  ],
+  "escalated": true,
+  "reviewed": false,
+  "selected_model": "ollama/qwen3.5:9b",
+  "local_budget": {
+    "initial_seconds": 120,
+    "local_seconds": 180,
+    "legacy": false,
+    "gate_reserve_seconds": 15,
+    "max_corrections": 1
+  },
+  "corrective_attempts": 0,
+  "baseline_tests": {
+    "returncode": 1,
+    "test_count": 70,
+    "timed_out": false
+  },
+  "timeout_reason": "initial_attempt_budget",
+  "fallback_outcome": "build_failed",
+  "promoted": false,
+  "permission_requests_observed": 0,
+  "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.ayefsk_p",
+  "error": "No candidate met the fixed gates",
+  "seconds": 171.706
+}

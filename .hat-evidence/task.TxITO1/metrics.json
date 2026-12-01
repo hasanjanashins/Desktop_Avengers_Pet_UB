@@ -1,0 +1,701 @@
+{
+  "phases": {
+    "A": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.urvfhsec",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 28.409,
+            "worker_seconds": 30.525,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 10443,
+              "completion_tokens": 848
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 59,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 21.842,
+            "worker_seconds": 70.7,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 19418,
+              "completion_tokens": 2382
+            },
+            "usage_requests": 3,
+            "provider_requests": 3,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 59,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 11.642,
+            "step_tokens": {
+              "input": 1023,
+              "output": 8,
+              "reasoning": 131,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 1,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 131.805
+      }
+    ],
+    "B": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.0n2z7nyg",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 35.514,
+            "worker_seconds": 40.058,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 11467,
+              "completion_tokens": 1404
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 64,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 44.397,
+            "worker_seconds": 54.164,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 13166,
+              "completion_tokens": 1849
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 64,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 15.282,
+            "step_tokens": {
+              "input": 4926,
+              "output": 414,
+              "reasoning": 78,
+              "cache_read": 3840,
+              "cache_write": 0
+            },
+            "verdict": null,
+            "exit": 0
+          },
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 7.993,
+            "step_tokens": {
+              "input": 1344,
+              "output": 8,
+              "reasoning": 58,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 1,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 142.712
+      }
+    ],
+    "C": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.ayefsk_p",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 61.294,
+            "worker_seconds": 119.257,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 66644,
+              "completion_tokens": 3886
+            },
+            "usage_requests": 7,
+            "provider_requests": 8,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": -9,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 70,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 33.873,
+            "step_tokens": {
+              "input": 16521,
+              "output": 871,
+              "reasoning": 118,
+              "cache_read": 17152,
+              "cache_write": 0
+            },
+            "verdict": null,
+            "exit": 0
+          }
+        ],
+        "accepted": false,
+        "promoted": false,
+        "corrections": 0,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 171.706
+      },
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.skkkgtqy",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 56.22,
+            "worker_seconds": 113.428,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 90945,
+              "completion_tokens": 3691
+            },
+            "usage_requests": 9,
+            "provider_requests": 9,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 70,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 10.445,
+            "step_tokens": {
+              "input": 2464,
+              "output": 8,
+              "reasoning": 22,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 0,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 136.662
+      }
+    ],
+    "D": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.b61v58dz",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 36.318,
+            "worker_seconds": 119.237,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 39999,
+              "completion_tokens": 1567
+            },
+            "usage_requests": 4,
+            "provider_requests": 5,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": -9,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 73,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 24.973,
+            "step_tokens": {
+              "input": 14018,
+              "output": 603,
+              "reasoning": 0,
+              "cache_read": 22528,
+              "cache_write": 0
+            },
+            "verdict": null,
+            "exit": 0
+          },
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 7.919,
+            "step_tokens": {
+              "input": 2222,
+              "output": 8,
+              "reasoning": 18,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 0,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 170.985
+      }
+    ],
+    "E": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.4ua24ahq",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 32.14,
+            "worker_seconds": 119.259,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 69624,
+              "completion_tokens": 2957
+            },
+            "usage_requests": 7,
+            "provider_requests": 8,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": -9,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 1,
+              "test_count": 76,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 19.318,
+            "step_tokens": {
+              "input": 10315,
+              "output": 485,
+              "reasoning": 0,
+              "cache_read": 13312,
+              "cache_write": 0
+            },
+            "verdict": null,
+            "exit": 0
+          },
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 6.229,
+            "step_tokens": {
+              "input": 2112,
+              "output": 8,
+              "reasoning": 18,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 0,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 163.465
+      }
+    ],
+    "F": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task.2ggxdo1x",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 65.693,
+            "worker_seconds": 99.505,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 122618,
+              "completion_tokens": 2428
+            },
+            "usage_requests": 11,
+            "provider_requests": 11,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": false,
+              "test_exit": 1,
+              "test_count": 83,
+              "failures": [
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          },
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": null,
+            "worker_seconds": 52.178,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 6047,
+              "completion_tokens": 220
+            },
+            "usage_requests": 1,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": -9,
+            "gates": {
+              "ok": false,
+              "syntax_exit": 0,
+              "anchor_scope_ok": false,
+              "test_exit": 1,
+              "test_count": 83,
+              "failures": [
+                "missing_expected_change",
+                "validation_failed"
+              ],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-build",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 28.304,
+            "step_tokens": {
+              "input": 7178,
+              "output": 939,
+              "reasoning": 71,
+              "cache_read": 9472,
+              "cache_write": 0
+            },
+            "verdict": null,
+            "exit": 0
+          },
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 10.268,
+            "step_tokens": {
+              "input": 2506,
+              "output": 8,
+              "reasoning": 98,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 1,
+        "cloud_fallbacks": 1,
+        "permission_requests": 0,
+        "elapsed": 215.668
+      }
+    ],
+    "G": [
+      {
+        "evidence": "/home/dum-e/Music/Utils/Shell_Scripts/Desktop-PokemonPet/.hat-evidence/task._y_a0cnc",
+        "route": "LOCAL_BOUNDED",
+        "selected_model": "ollama/qwen3.5:9b",
+        "local": [
+          {
+            "model": [
+              "qwen3.5:9b"
+            ],
+            "runtime_verified": true,
+            "first_edit": 18.278,
+            "worker_seconds": 20.783,
+            "provider_tokens_recorded": {
+              "prompt_tokens": 9897,
+              "completion_tokens": 487
+            },
+            "usage_requests": 2,
+            "provider_requests": 2,
+            "rejected_for_timeout_despite_green_gates": false,
+            "exit": 0,
+            "gates": {
+              "ok": true,
+              "syntax_exit": 0,
+              "anchor_scope_ok": true,
+              "test_exit": 0,
+              "test_count": 84,
+              "failures": [],
+              "timeout_reason": null
+            }
+          }
+        ],
+        "cloud": [
+          {
+            "kind": "cloud-review",
+            "runtime": [
+              {
+                "id": "gpt-6.2-sol",
+                "providerID": "openai",
+                "variant": "high"
+              }
+            ],
+            "seconds": 9.456,
+            "step_tokens": {
+              "input": 812,
+              "output": 8,
+              "reasoning": 41,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "verdict": "ACCEPT",
+            "exit": 0
+          }
+        ],
+        "accepted": true,
+        "promoted": true,
+        "corrections": 0,
+        "cloud_fallbacks": 0,
+        "permission_requests": 0,
+        "elapsed": 43.189
+      }
+    ]
+  },
+  "cloud_preparation": [
+    {
+      "id": "ses_dcf55c5baffeJdOGjfWe53Hoxl",
+      "agent": "build",
+      "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+      "time_created": 1796112792316,
+      "time_updated": 1796113257183,
+      "tokens_input": 91307,
+      "tokens_output": 14530,
+      "tokens_reasoning": 5842,
+      "tokens_cache_read": 339456,
+      "tokens_cache_write": 0,
+      "purpose": "prep",
+      "permission_events": 0
+    },
+    {
+      "id": "ses_dcf3862bfffeI90iiTwNJSy2x5",
+      "agent": "build",
+      "model": "{\"id\":\"gpt-6.2-sol\",\"providerID\":\"openai\",\"variant\":\"high\"}",
+      "time_created": 1796114718260,
+      "time_updated": 1796114779750,
+      "tokens_input": 33292,
+      "tokens_output": 1152,
+      "tokens_reasoning": 490,
+      "tokens_cache_read": 76800,
+      "tokens_cache_write": 0,
+      "purpose": "review-prep",
+      "permission_events": 0
+    }
+  ],
+  "measured_total_seconds": 2377
+}

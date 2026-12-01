@@ -1,0 +1,8 @@
+{
+  "agent": "build",
+  "model": {
+    "id": "gpt-6.2-sol",
+    "providerID": "openai",
+    "variant": "high"
+  }
+}
