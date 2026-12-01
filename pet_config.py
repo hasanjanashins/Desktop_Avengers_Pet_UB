@@ -40,6 +40,7 @@ class PetConfig(TypedDict, total=False):
     fall_change_threshold: int
     fall_window_seconds: float
     fall_lay_seconds: float
+    active_border_enabled: bool
     idle_timeout_seconds: float
     active_border_band_cm: float
     pointer_avoid_enabled: bool
@@ -59,6 +60,7 @@ OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "fall_change_threshold": 6,
     "fall_window_seconds": 5.0,
     "fall_lay_seconds": 3.5,
+    "active_border_enabled": False,
     "idle_timeout_seconds": 60.0,
     "active_border_band_cm": 5.0,
     "pointer_avoid_enabled": True,
@@ -66,7 +68,7 @@ OPTIONAL_DEFAULTS: Dict[str, Any] = {
 }
 
 OPTIONAL_KEYS = frozenset(OPTIONAL_DEFAULTS.keys())
-_OPTIONAL_BOOL_KEYS = frozenset({"fall_enabled", "pointer_avoid_enabled"})
+_OPTIONAL_BOOL_KEYS = frozenset({"fall_enabled", "active_border_enabled", "pointer_avoid_enabled"})
 _OPTIONAL_INT_KEYS = frozenset({"fall_change_threshold"})
 _OPTIONAL_FLOAT_KEYS = frozenset({
     "fall_window_seconds",

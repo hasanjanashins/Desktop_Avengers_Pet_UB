@@ -26,9 +26,7 @@ class CharacterWidgetSizingTests(unittest.TestCase):
         standard_pokemon = (
             "pikachu",
             "bulbasaur",
-            "charmander",
             "jigglypuff",
-            "psyduck",
             "meowth",
             "squirtle",
         )
@@ -36,11 +34,27 @@ class CharacterWidgetSizingTests(unittest.TestCase):
         self.assertEqual(std_sizes, {(main.CANVAS_SIZE, main.BASE_SPRITE_SIZE)})
 
         std_canvas, std_sprite = main.CANVAS_SIZE, main.BASE_SPRITE_SIZE
+        for smaller in ("psyduck", "charmander"):
+            with self.subTest(character=smaller):
+                c_size, s_size = main.get_widget_dimensions(smaller)
+                self.assertLess(c_size, std_canvas)
+                self.assertLess(s_size, std_sprite)
+
         for bigger in ("mario", "luigi", "snorlax"):
             with self.subTest(character=bigger):
                 c_size, s_size = main.get_widget_dimensions(bigger)
                 self.assertGreater(c_size, std_canvas)
                 self.assertGreater(s_size, std_sprite)
+
+        # Snorlax is bigger than Mario/Luigi, and Johnny Bravo remains the biggest widget overall.
+        self.assertGreater(
+            main.get_widget_dimensions("snorlax")[0],
+            main.get_widget_dimensions("mario")[0],
+        )
+        self.assertGreater(
+            main.get_widget_dimensions("snorlax")[1],
+            main.get_widget_dimensions("mario")[1],
+        )
 
         jb_canvas, jb_sprite = main.get_widget_dimensions("johnnybravo")
         for other in main.POKEMON:
@@ -52,6 +66,8 @@ class CharacterWidgetSizingTests(unittest.TestCase):
 
     def test_composite_pose_image_scales_to_character_canvas_with_cartoon_emotes(self):
         cases = (
+            ("psyduck", "psyduck_cry", 0.50),
+            ("charmander", "fireball", 0.52),
             ("pikachu", "lightning", 0.50),
             ("mario", "brick_mushroom", 0.85),
             ("luigi", "brick_1up", 0.85),
@@ -131,8 +147,8 @@ class WindowsCompatibilityTests(unittest.TestCase):
         fake_win_overlay.run_win_pet_window.assert_called_once()
         args, kwargs = fake_win_overlay.run_win_pet_window.call_args
         self.assertEqual(args[0], "johnnybravo")
-        self.assertEqual(kwargs["canvas_size"], 178)
-        self.assertEqual(kwargs["base_sprite_size"], 118)
+        self.assertEqual(kwargs["canvas_size"], 192)
+        self.assertEqual(kwargs["base_sprite_size"], 128)
         self.assertEqual(kwargs["config"], pet_config.default_config())
 
     def test_premultiplied_bgra_conversion_and_close_badge(self):

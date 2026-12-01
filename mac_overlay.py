@@ -119,17 +119,22 @@ def run_mac_pet_window(
         screen_h = 900.0
         min_x, min_y, max_x, max_y = 0.0, 28.0, 1440.0 - canvas_size, 900.0 - canvas_size
 
-    left_max_x, top_max_y = compute_active_border_limits(
-        min_x,
-        min_y,
-        max_x,
-        max_y,
-        canvas_size,
-        band_cm=float(get_config_value(settings, "active_border_band_cm")),
-        monitor_width_px=mon_w_px,
-        monitor_height_px=mon_h_px,
-        monitor_width_mm=mon_w_mm,
-        monitor_height_mm=mon_h_mm,
+    active_border_enabled = bool(get_config_value(settings, "active_border_enabled"))
+    left_max_x, top_max_y = (
+        compute_active_border_limits(
+            min_x,
+            min_y,
+            max_x,
+            max_y,
+            canvas_size,
+            band_cm=float(get_config_value(settings, "active_border_band_cm")),
+            monitor_width_px=mon_w_px,
+            monitor_height_px=mon_h_px,
+            monitor_width_mm=mon_w_mm,
+            monitor_height_mm=mon_h_mm,
+        )
+        if active_border_enabled
+        else (None, None)
     )
 
     def topdown_to_cocoa_y(td_y: float) -> float:
@@ -138,11 +143,17 @@ def run_mac_pet_window(
     def cocoa_to_topdown_y(cocoa_y: float) -> float:
         return screen_h - cocoa_y - canvas_size
 
-    activity_monitor = UserActivityMonitor(
-        idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+    activity_monitor = (
+        UserActivityMonitor(
+            idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+        )
+        if active_border_enabled
+        else None
     )
-    initial_active = activity_monitor.is_user_active()
-    if initial_active:
+    initial_active = (
+        activity_monitor.is_user_active() if activity_monitor is not None else False
+    )
+    if initial_active and left_max_x is not None and top_max_y is not None:
         start_x, start_y = pick_active_border_position(
             min_x, min_y, max_x, max_y, left_max_x, top_max_y
         )
@@ -426,13 +437,14 @@ def run_mac_pet_window(
                 return
 
             # Active animation & roaming phase
-            state["activity_poll_counter"] += 1
-            if state["activity_poll_counter"] >= 5:
-                state["activity_poll_counter"] = 0
-                is_active = activity_monitor.is_user_active()
-                if is_active != state["user_active"]:
-                    state["user_active"] = is_active
-                    director.set_user_active(is_active)
+            if activity_monitor is not None:
+                state["activity_poll_counter"] += 1
+                if state["activity_poll_counter"] >= 5:
+                    state["activity_poll_counter"] = 0
+                    is_active = activity_monitor.is_user_active()
+                    if is_active != state["user_active"]:
+                        state["user_active"] = is_active
+                        director.set_user_active(is_active)
 
             if not interactive and settings["interaction_enabled"]:
                 state["hover_poll_counter"] += 1
@@ -492,4 +504,5 @@ def run_mac_pet_window(
     try:
         app.run()
     finally:
-        activity_monitor.close()
+        if activity_monitor is not None:
+            activity_monitor.close()

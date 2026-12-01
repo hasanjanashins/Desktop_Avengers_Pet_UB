@@ -8,6 +8,7 @@
   "fall_change_threshold": 6,
   "fall_window_seconds": 5.0,
   "fall_lay_seconds": 3.5,
+  "active_border_enabled": false,
   "idle_timeout_seconds": 60.0,
   "active_border_band_cm": 5.0,
   "pointer_avoid_enabled": true,

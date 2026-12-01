@@ -90,12 +90,15 @@ POKEBALL_SIZE = 44
 TICK_MS = 50
 
 # Per-character (canvas_size, base_sprite_size) overrides.
-# Mario, Luigi, and Snorlax are larger than standard Pokemon; Johnny Bravo is the biggest widget.
+# Psyduck and Charmander are smaller; Mario, Luigi, and Snorlax are larger than standard Pokemon;
+# Johnny Bravo remains the biggest widget.
 CHARACTER_WIDGET_SIZES = {
+    "psyduck": (110, 62),
+    "charmander": (110, 62),
     "mario": (154, 94),
     "luigi": (154, 94),
-    "snorlax": (156, 98),
-    "johnnybravo": (178, 118),
+    "snorlax": (172, 114),
+    "johnnybravo": (192, 128),
 }
 
 
@@ -539,24 +542,35 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     min_y = float(area_y)
     max_x = float(max(area_x, area_x + area_w - canvas_size))
     max_y = float(max(area_y, area_y + area_h - canvas_size))
-    left_max_x, top_max_y = compute_active_border_limits(
-        min_x,
-        min_y,
-        max_x,
-        max_y,
-        canvas_size,
-        band_cm=float(get_config_value(settings, "active_border_band_cm")),
-        monitor_width_px=mon_w_px,
-        monitor_height_px=mon_h_px,
-        monitor_width_mm=mon_w_mm,
-        monitor_height_mm=mon_h_mm,
+    active_border_enabled = bool(get_config_value(settings, "active_border_enabled"))
+    left_max_x, top_max_y = (
+        compute_active_border_limits(
+            min_x,
+            min_y,
+            max_x,
+            max_y,
+            canvas_size,
+            band_cm=float(get_config_value(settings, "active_border_band_cm")),
+            monitor_width_px=mon_w_px,
+            monitor_height_px=mon_h_px,
+            monitor_width_mm=mon_w_mm,
+            monitor_height_mm=mon_h_mm,
+        )
+        if active_border_enabled
+        else (None, None)
     )
 
-    activity_monitor = UserActivityMonitor(
-        idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+    activity_monitor = (
+        UserActivityMonitor(
+            idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+        )
+        if active_border_enabled
+        else None
     )
-    initial_active = activity_monitor.is_user_active()
-    if initial_active:
+    initial_active = (
+        activity_monitor.is_user_active() if activity_monitor is not None else False
+    )
+    if initial_active and left_max_x is not None and top_max_y is not None:
         start_x, start_y = pick_active_border_position(
             min_x, min_y, max_x, max_y, left_max_x, top_max_y
         )
@@ -768,14 +782,15 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
             if not interactive and settings["interaction_enabled"]:
                 check_passive_cursor_hover()
 
-        # Check keyboard/mouse idle state every 250ms (idle > 60s unlocks full screen).
-        state["activity_poll_counter"] += 1
-        if state["activity_poll_counter"] >= 5:
-            state["activity_poll_counter"] = 0
-            is_active = activity_monitor.is_user_active()
-            if is_active != state["user_active"]:
-                state["user_active"] = is_active
-                director.set_user_active(is_active)
+        # Optional activity-aware border polling (disabled by default for full-screen roaming).
+        if activity_monitor is not None:
+            state["activity_poll_counter"] += 1
+            if state["activity_poll_counter"] >= 5:
+                state["activity_poll_counter"] = 0
+                is_active = activity_monitor.is_user_active()
+                if is_active != state["user_active"]:
+                    state["user_active"] = is_active
+                    director.set_user_active(is_active)
 
         if state["paused_by_interactive"]:
             # While hovered in interactive mode, still play the hover animation in place!
@@ -967,7 +982,8 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
         Gtk.main()
     finally:
         pointer_tracker.close()
-        activity_monitor.close()
+        if activity_monitor is not None:
+            activity_monitor.close()
 
 
 def parse_args():

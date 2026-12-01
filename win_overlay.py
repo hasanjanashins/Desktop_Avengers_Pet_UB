@@ -364,24 +364,35 @@ def run_win_pet_window(
     min_y = float(area_y)
     max_x = float(max(area_x, area_x + area_w - canvas_size))
     max_y = float(max(area_y, area_y + area_h - canvas_size))
-    left_max_x, top_max_y = compute_active_border_limits(
-        min_x,
-        min_y,
-        max_x,
-        max_y,
-        canvas_size,
-        band_cm=float(get_config_value(settings, "active_border_band_cm")),
-        monitor_width_px=float(screen_w),
-        monitor_height_px=float(screen_h),
-        monitor_width_mm=mon_w_mm,
-        monitor_height_mm=mon_h_mm,
+    active_border_enabled = bool(get_config_value(settings, "active_border_enabled"))
+    left_max_x, top_max_y = (
+        compute_active_border_limits(
+            min_x,
+            min_y,
+            max_x,
+            max_y,
+            canvas_size,
+            band_cm=float(get_config_value(settings, "active_border_band_cm")),
+            monitor_width_px=float(screen_w),
+            monitor_height_px=float(screen_h),
+            monitor_width_mm=mon_w_mm,
+            monitor_height_mm=mon_h_mm,
+        )
+        if active_border_enabled
+        else (None, None)
     )
 
-    activity_monitor = UserActivityMonitor(
-        idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+    activity_monitor = (
+        UserActivityMonitor(
+            idle_threshold_sec=float(get_config_value(settings, "idle_timeout_seconds"))
+        )
+        if active_border_enabled
+        else None
     )
-    initial_active = activity_monitor.is_user_active()
-    if initial_active:
+    initial_active = (
+        activity_monitor.is_user_active() if activity_monitor is not None else False
+    )
+    if initial_active and left_max_x is not None and top_max_y is not None:
         start_x, start_y = pick_active_border_position(
             min_x, min_y, max_x, max_y, left_max_x, top_max_y
         )
@@ -602,13 +613,14 @@ def run_win_pet_window(
                     state["cursor_was_inside"] = inside
                     director.evade_pointer(px, py, canvas_size=canvas_size)
 
-        state["activity_poll_counter"] += 1
-        if state["activity_poll_counter"] >= 5:
-            state["activity_poll_counter"] = 0
-            is_active = activity_monitor.is_user_active()
-            if is_active != state["user_active"]:
-                state["user_active"] = is_active
-                director.set_user_active(is_active)
+        if activity_monitor is not None:
+            state["activity_poll_counter"] += 1
+            if state["activity_poll_counter"] >= 5:
+                state["activity_poll_counter"] = 0
+                is_active = activity_monitor.is_user_active()
+                if is_active != state["user_active"]:
+                    state["user_active"] = is_active
+                    director.set_user_active(is_active)
 
         if interactive and state["hovered"]:
             saved_x, saved_y = ctx.x, ctx.y
@@ -734,7 +746,8 @@ def run_win_pet_window(
             user32.TranslateMessage(byref(msg))
             user32.DispatchMessageW(byref(msg))
     finally:
-        activity_monitor.close()
+        if activity_monitor is not None:
+            activity_monitor.close()
         if old_bitmap and mem_dc:
             gdi32.SelectObject(mem_dc, old_bitmap)
         if hbitmap:

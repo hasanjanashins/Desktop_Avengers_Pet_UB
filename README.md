@@ -12,7 +12,7 @@ A lightweight **Linux, macOS & Windows** desktop virtual-pet overlay using nativ
   - **Windows 10 / 11**: Native Win32 32-bit premultiplied BGRA layered window (`WS_EX_LAYERED` + `UpdateLayeredWindow`, `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, `WS_EX_NOACTIVATE`, `WS_EX_TRANSPARENT`) using Python's built-in `ctypes` + Pillow (no heavy GUI framework required).
 - **12 Animated Desktop Buddies with Proportional Widget Sizing**:
   - **8 Pokemon** (Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, and Squirtle Squad with black sunglasses) plus **4 classic characters** (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
-  - **Scaled Widget Sizes**: **Mario**, **Luigi**, and **Snorlax** render larger than standard Pokemon (`154×154`–`156×156` canvas), and **Johnny Bravo** is the biggest widget (`178×178` canvas).
+  - **Scaled Widget Sizes**: **Psyduck** and **Charmander** are compact (`110×110` canvas), standard Pokemon use `128×128`, **Mario** and **Luigi** are larger (`154×154`), **Snorlax** is extra big (`172×172`), and **Johnny Bravo** is the biggest widget (`192×192`).
 - **Cel-Shaded Cartoon Action & Power Animations**:
   - Smooth 4×-supersampled cartoon animations triggered on mouse-driven direction changes: Pikachu lightning bolts, Charmander fireballs, Meowth curved claw slashes, Snorlax snore bubble & `Z`s, Squirtle water gun, Psyduck psychic rings & teardrops, Bulbasaur spinning razor leaves, Jigglypuff musical notes, Johnny Bravo dance/jump, and Mario/Luigi jumping to bonk a `?` Question Block that pops out a **Super Mushroom** / **1-Up Mushroom**.
 - **Non-Intrusive Always-On-Top Overlay (Default)**:
@@ -25,9 +25,9 @@ A lightweight **Linux, macOS & Windows** desktop virtual-pet overlay using nativ
 - **Modular Playful & Movement Animations** ([`pet_animations.py`](./pet_animations.py)):
   - **Movement**: `animate_walk()`, `animate_sprint()` (fast dash with cartoon dust puffs), and `animate_depth_walk()` (3D front/back curved depth walks).
   - **Mouse-Triggered Powers & Dizzy Fall**: Moving your mouse near a pet triggers its signature cartoon power/jump/dance animation before scurrying away (`XQueryPointer`/Wayland motion sensor on Linux, `NSEvent.mouseLocation()` on macOS, `GetCursorPos` on Windows). Rapid direction reversals (> 6 changes within 5s by default) trigger a dizzy fall-and-lay-down animation.
-- **Activity-Aware Top & Left Border Mode**:
-  - **Active use (mouse/keyboard used within the last 60 seconds)**: Pets smoothly move to the top or left screen edge and stay confined within an L-shaped **5 cm** margin band along the top and left borders (tracked via GNOME Mutter DBus / X11 `libXss` on Linux, CoreGraphics on macOS, and Win32 `GetLastInputInfo` on Windows).
-  - **Idle (> 1 minute without mouse or keyboard activity)**: Pets automatically resume full-screen animations and roaming across the entire desktop.
+- **Full-Screen Unrestricted Roaming (Default) + Optional Border Mode**:
+  - By default, pets roam freely across the **entire screen** at all times (`"active_border_enabled": false`).
+  - Optionally set `"active_border_enabled": true` in your config file to confine pets to an L-shaped **5 cm** top/left border band while you are actively typing or moving the mouse, unlocking full-screen roaming after `idle_timeout_seconds` (default 60s).
 - **Optional Interactive Mode (`--interactive`)**: Re-enables direct dragging, hover-to-pause, double-click Poke Ball toggle, right-click close, and a subtle floating red `×` badge on hover.
 - **One-Script Install & Cleanup**: [`install.sh`](./install.sh) for Linux & macOS and [`install-windows.ps1`](./install-windows.ps1) / [`install-windows.bat`](./install-windows.bat) for Windows cleanly install or uninstall without touching your persistent settings file.
 
@@ -299,6 +299,7 @@ Optional gesture, border, and pointer-avoidance keys (see [`config.example.json`
   "fall_change_threshold": 6,
   "fall_window_seconds": 5.0,
   "fall_lay_seconds": 3.5,
+  "active_border_enabled": false,
   "idle_timeout_seconds": 60.0,
   "active_border_band_cm": 5.0,
   "pointer_avoid_enabled": true,
@@ -310,8 +311,9 @@ Optional gesture, border, and pointer-avoidance keys (see [`config.example.json`
 - `fall_change_threshold`: triggers falling when movement changes **more than** this integer count (`> 6` by default, i.e. on the 7th change).
 - `fall_window_seconds`: sliding time window in seconds for counting rapid movement changes (default `5.0`).
 - `fall_lay_seconds`: how long the pet lays down dizzy/resting before standing back up (default `3.5`).
-- `idle_timeout_seconds`: mouse/keyboard inactivity threshold before full-screen roaming resumes (default `60.0`).
-- `active_border_band_cm`: physical top & left border margin width in centimeters during active use (default `5.0`).
+- `active_border_enabled`: optional 5 cm top/left border confinement during active mouse/keyboard use (default `false` — unrestricted full-screen roaming).
+- `idle_timeout_seconds`: inactivity threshold before full-screen roaming resumes when `active_border_enabled` is `true` (default `60.0`).
+- `active_border_band_cm`: physical top & left border margin width in centimeters when `active_border_enabled` is `true` (default `5.0`).
 - `pointer_avoid_enabled` / `pointer_avoid_radius`: enables and sets the cursor avoidance radius in pixels (default `true`, `115.0`).
 
 Use `--config PATH` to choose another file. Use an absolute path with installed aliases

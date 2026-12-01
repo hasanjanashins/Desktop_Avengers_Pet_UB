@@ -313,7 +313,8 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.object(main, "load_pil_frames", Mock(return_value=frames)))
             stack.enter_context(patch.object(main, "composite_pose_image", Mock()))
             stack.enter_context(patch.object(main, "pil_to_pixbuf", Mock()))
-            main.run_pet_window("pikachu")
+            border_cfg = dict(pet_config.default_config(), active_border_enabled=True)
+            main.run_pet_window("pikachu", config=border_cfg)
 
         self.assertEqual(len(captured_ctx), 1)
         ctx = captured_ctx[0]
@@ -326,6 +327,78 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
         calls = [c.args for c in director.set_user_active.call_args_list]
         self.assertEqual(calls, [(True,), (False,), (True,)])
         monitor_instance.close.assert_called_once()
+
+    def test_default_config_unrestricts_movement_to_whole_screen(self):
+        gtk, gdk, glib = Mock(), Mock(), Mock()
+        gdk.Display.get_default.return_value = None
+        window = gtk.Window.return_value
+        window.get_window.return_value = None
+        callbacks = deque()
+
+        def timeout_add(interval, callback):
+            callbacks.append((interval, callback))
+            return len(callbacks)
+
+        def drive_gtk():
+            active_ticks = 0
+            for _ in range(120):
+                if not callbacks or active_ticks >= 10:
+                    break
+                interval, callback = callbacks.popleft()
+                if interval == 120:
+                    continue
+                repeat = callback()
+                if interval == 50:
+                    active_ticks += 1
+                if repeat:
+                    callbacks.append((interval, callback))
+
+        glib.timeout_add.side_effect = timeout_add
+        gtk.main.side_effect = drive_gtk
+
+        gi = ModuleType("gi")
+        gi.require_version = Mock()
+        gi.repository = ModuleType("gi.repository")
+        gi.repository.Gtk, gi.repository.Gdk = gtk, gdk
+        gi.repository.GLib, gi.repository.GdkPixbuf = glib, Mock()
+        x11 = ModuleType("x11_overlay")
+        x11.PointerTracker = Mock()
+        x11.PointerTracker.return_value.get_position.return_value = (10, 10)
+        x11.apply_overlay_hints = Mock()
+
+        monitor_cls = Mock()
+        captured_ctx = []
+        captured_directors = []
+
+        def make_director(pokemon, ctx, **kwargs):
+            captured_ctx.append(ctx)
+            d = Mock()
+            d.step.return_value = animations.Pose(view="front", frame_speed=1.0)
+            captured_directors.append(d)
+            return d
+
+        frames = ((object(), 70), (object(), 90))
+        with ExitStack() as stack:
+            stack.enter_context(patch.dict(sys.modules, {
+                "gi": gi, "gi.repository": gi.repository, "x11_overlay": x11,
+            }))
+            stack.enter_context(patch.dict(os.environ, {"DISPLAY": ""}))
+            stack.enter_context(patch.object(signal, "signal"))
+            stack.enter_context(patch.object(activity_monitor, "UserActivityMonitor", monitor_cls))
+            stack.enter_context(patch.object(animations, "BehaviorDirector", Mock(side_effect=make_director)))
+            stack.enter_context(patch.object(main, "get_xrandr_desktop_size", Mock(return_value=(0, 0, 1920, 1080))))
+            stack.enter_context(patch.object(main, "load_pil_frames", Mock(return_value=frames)))
+            stack.enter_context(patch.object(main, "composite_pose_image", Mock()))
+            stack.enter_context(patch.object(main, "pil_to_pixbuf", Mock()))
+            main.run_pet_window("pikachu")
+
+        self.assertEqual(len(captured_ctx), 1)
+        ctx = captured_ctx[0]
+        self.assertIsNone(ctx.active_border_left_max_x)
+        self.assertIsNone(ctx.active_border_top_max_y)
+        self.assertFalse(ctx.active_border_constrained)
+        captured_directors[0].set_user_active.assert_not_called()
+        monitor_cls.assert_not_called()
 
     def test_macos_overlay_propagates_activity_transitions_and_closes_monitor(self):
         appkit, foundation, objc = map(ModuleType, ("AppKit", "Foundation", "objc"))
@@ -392,6 +465,7 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.object(mac_overlay, "_pil_to_nsimage"))
             stack.enter_context(patch.object(mac_overlay, "UserActivityMonitor", return_value=monitor_instance))
             stack.enter_context(patch.object(mac_overlay, "BehaviorDirector", director_factory))
+            border_cfg = dict(pet_config.default_config(), active_border_enabled=True)
             mac_overlay.run_mac_pet_window(
                 "pikachu",
                 interactive=False,
@@ -402,6 +476,7 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
                 pokeball_size=44,
                 load_pil_frames=Mock(return_value=frames),
                 composite_pose_image=Mock(),
+                config=border_cfg,
             )
 
         calls = [c.args for c in director_factory.return_value.set_user_active.call_args_list]
