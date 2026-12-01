@@ -40,8 +40,11 @@ POKEMON = {
     "psyduck": ("psyduck.gif", "psyduck_back.gif"),
     "snorlax": ("snorlax.gif", "snorlax_back.gif"),
     "meowth": ("meowth.gif", "meowth_back.gif"),
-    "mew": ("mew.gif", "mew_back.gif"),
     "squirtle": ("squirtle.gif", "squirtle_back.gif"),
+    "mario": ("mario.gif", "mario_back.gif", "mario_dance.gif", "mario_jump.gif"),
+    "luigi": ("luigi.gif", "luigi_back.gif", "luigi_dance.gif", "luigi_jump.gif"),
+    "dexter": ("dexter.gif", "dexter_back.gif"),
+    "johnnybravo": ("johnnybravo.gif", "johnnybravo_back.gif", "johnnybravo_dance.gif", "johnnybravo_jump.gif"),
 }
 POKEBALL_FILE = "poke-ball.png"
 
@@ -55,8 +58,14 @@ COMMAND_POKEMON = {
     "spawn-snorlax": "snorlax",
     "spawn-snoarlax": "snorlax",
     "spawn-meowth": "meowth",
-    "spawn-mew": "mew",
     "spawn-squirtle": "squirtle",
+    "spawn-mario": "mario",
+    "spawn-luigi": "luigi",
+    "spawn-lugie": "luigi",
+    "spawn-dexter": "dexter",
+    "spawn-johnnybravo": "johnnybravo",
+    "spawn-johnny-bravo": "johnnybravo",
+    "spawn-jhony-bravo": "johnnybravo",
     "spwan-pikachu": "pikachu",
     "spwan-giglipuff": "jigglypuff",
     "spwan-bulbasaur": "bulbasaur",
@@ -65,8 +74,14 @@ COMMAND_POKEMON = {
     "spwan-snorlax": "snorlax",
     "spwan-snoarlax": "snorlax",
     "spwan-meowth": "meowth",
-    "spwan-mew": "mew",
     "spwan-squirtle": "squirtle",
+    "spwan-mario": "mario",
+    "spwan-luigi": "luigi",
+    "spwan-lugie": "luigi",
+    "spwan-dexter": "dexter",
+    "spwan-johnnybravo": "johnnybravo",
+    "spwan-johnny-bravo": "johnnybravo",
+    "spwan-jhony-bravo": "johnnybravo",
 }
 
 CANVAS_SIZE = 128
@@ -243,7 +258,7 @@ def composite_pose_image(frame_rgba, pose: "Pose", target_base=BASE_SPRITE_SIZE)
     from PIL import Image
     from pet_animations import draw_pixel_emote
 
-    needs_flip = (pose.view == "front" and pose.facing_right) or (
+    needs_flip = (pose.view != "back" and pose.facing_right) or (
         pose.view == "back" and not pose.facing_right
     )
     img = (
@@ -346,11 +361,22 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
     assets_dir = os.path.join(get_project_dir(), "assets")
-    front_file, back_file = POKEMON[pokemon_name]
+    sprite_entry = POKEMON[pokemon_name]
+    front_file, back_file = sprite_entry[0], sprite_entry[1]
+    dance_file = sprite_entry[2] if len(sprite_entry) > 2 else None
+    jump_file = sprite_entry[3] if len(sprite_entry) > 3 else None
     front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
     back_path = os.path.join(assets_dir, back_file)
     back_frames = (
         load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
+    )
+    dance_path = os.path.join(assets_dir, dance_file) if dance_file else None
+    dance_frames = (
+        load_pil_frames(dance_path) if dance_path and os.path.isfile(dance_path) else None
+    )
+    jump_path = os.path.join(assets_dir, jump_file) if jump_file else None
+    jump_frames = (
+        load_pil_frames(jump_path) if jump_path and os.path.isfile(jump_path) else None
     )
     ball_frames = load_pil_frames(os.path.join(assets_dir, POKEBALL_FILE))
 
@@ -559,11 +585,20 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
     ball_pixbuf = pil_to_pixbuf(ball_canvas, GdkPixbuf, GLib)
     image.set_from_pixbuf(ball_pixbuf)
 
+    def frames_for_view(view: str):
+        if view == "jump" and jump_frames is not None:
+            return jump_frames
+        if view == "dance" and dance_frames is not None:
+            return dance_frames
+        if view == "back":
+            return back_frames
+        return front_frames
+
     def render_current_frame(pose: Pose):
         if state["is_withdrawn"]:
             image.set_from_pixbuf(ball_pixbuf)
             return
-        frames = back_frames if pose.view == "back" else front_frames
+        frames = frames_for_view(pose.view)
         if pose.view != state["last_view"]:
             state["frame_idx"] = state["frame_idx"] % len(frames)
             state["frame_elapsed_ms"] = 0.0
@@ -696,7 +731,7 @@ def run_pet_window(pokemon_name, interactive=False, *, config=None):
         state["pose"] = pose
 
         # Advance GIF frame proportional to current behavior's playback speed.
-        frames = back_frames if pose.view == "back" else front_frames
+        frames = frames_for_view(pose.view)
         state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
             frames,
             state["frame_idx"],

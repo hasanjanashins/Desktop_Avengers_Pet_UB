@@ -58,7 +58,7 @@ class CheckAssetsTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
 
     def test_real_assets_from_unrelated_cwd_without_display_or_state_creation(self):
-        expected_total = len(main.POKEMON) * 2 + 1
+        expected_total = sum(len(entry) for entry in main.POKEMON.values()) + 1
         result = self.cli("--check-assets")
         self.assertEqual(result.returncode, 0, result)
         self.assertIn(str(expected_total), result.stdout)
@@ -66,7 +66,7 @@ class CheckAssetsTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
 
     def test_every_bundled_asset_is_required_by_filename(self):
-        expected_gifs = len(main.POKEMON) * 2
+        expected_gifs = sum(len(entry) for entry in main.POKEMON.values())
         expected_total = expected_gifs + 1
         assets = self.copy_app()
         filenames = sorted(path.name for path in assets.iterdir())

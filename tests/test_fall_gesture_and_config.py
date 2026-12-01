@@ -181,7 +181,7 @@ class FallAndLayGestureTests(unittest.TestCase):
         # Disabled via fall_enabled=False -> never falls even after 10 rapid changes.
         ctx2 = self.make_context()
         cfg_off = dict(cfg, fall_enabled=False)
-        director2 = animations.BehaviorDirector("mew", ctx2, config=cfg_off)
+        director2 = animations.BehaviorDirector("bulbasaur", ctx2, config=cfg_off)
         ctx2.behavior = "walk"
         ctx2.dx, ctx2.dy = 4.0, 0.0
         director2.step()

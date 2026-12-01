@@ -196,7 +196,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
 
             self.assertTrue(visited_top_only, "expected pet to patrol along top 5cm band")
             self.assertTrue(visited_left_only, "expected pet to patrol along left 5cm band")
-            self.assertTrue(behaviors_seen.intersection(animations.PLAYFUL_BEHAVIORS))
+            self.assertTrue(behaviors_seen.intersection(animations.MOVEMENT_BEHAVIORS))
 
     def test_idle_restores_full_screen_roaming(self):
         ctx = self.make_context(x=30.0, y=30.0, left_max_x=61.0, top_max_y=61.0)

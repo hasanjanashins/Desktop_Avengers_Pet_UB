@@ -435,6 +435,238 @@ def animate_look_around(ctx: MotionContext) -> Tuple[Pose, bool]:
     return pose, ctx.tick >= ctx.total_ticks
 
 
+POKEMON_POWER_MOVES: Dict[str, str] = {
+    "pikachu": "lightning",
+    "charmander": "fireball",
+    "meowth": "scratch",
+    "snorlax": "snore",
+    "squirtle": "watergun",
+    "psyduck": "psyduck_cry",
+    "bulbasaur": "razor_leaf",
+    "jigglypuff": "sing",
+}
+
+
+def animate_power_move(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Play a Pokemon's signature power gesture with custom body motion and pixel VFX."""
+    ctx.dx = 0.0
+    ctx.dy = 0.0
+    ctx.view = "front"
+    t = ctx.tick / max(1, ctx.total_ticks)
+    power = ctx.emote_kind or "sparkle"
+    sign = 1.0 if ctx.facing_right else -1.0
+    depth = compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y)
+
+    offset_x = 0.0
+    offset_y = 0.0
+    scale_x = 1.0
+    scale_y = 1.0
+    tilt_deg = 0.0
+    frame_speed = 1.35
+
+    if power == "lightning":
+        # Crouch-charge buzz then electric surge
+        if t < 0.3:
+            c = t / 0.3
+            scale_x = 1.0 + 0.08 * c
+            scale_y = 1.0 - 0.08 * c
+            offset_x = math.sin(ctx.tick * 2.1) * 2.5
+        else:
+            offset_x = math.sin(ctx.tick * 2.6) * 3.0
+            offset_y = -abs(math.sin((t - 0.3) * math.pi * 2.5)) * 7.0
+            scale_x = 0.96
+            scale_y = 1.06
+            frame_speed = 1.8
+    elif power == "fireball":
+        # Lean back inhale -> lunge forward spitting fireballs
+        if t < 0.25:
+            p = t / 0.25
+            tilt_deg = -sign * 9.0 * p
+            offset_x = -sign * 4.0 * p
+            scale_x, scale_y = 0.94, 1.06
+        else:
+            p = (t - 0.25) / 0.75
+            recoil = math.sin(p * math.pi * 2.0)
+            tilt_deg = sign * (7.0 + recoil * 3.0)
+            offset_x = sign * (6.0 + recoil * 2.5)
+            offset_y = -abs(recoil) * 4.0
+            frame_speed = 1.65
+    elif power == "scratch":
+        # Double rapid claw-slash lunges forward
+        slash_wave = math.sin(t * math.pi * 4.0)
+        lunge = max(0.0, slash_wave)
+        offset_x = sign * lunge * 9.0
+        offset_y = -abs(slash_wave) * 6.5
+        tilt_deg = sign * slash_wave * 11.0
+        scale_x = 1.0 + lunge * 0.08
+        scale_y = 1.0 - lunge * 0.05
+        frame_speed = 1.9
+    elif power == "snore":
+        # Deep sleepy belly-breathing squash-stretch
+        breath = math.sin(ctx.tick * 0.13)
+        offset_y = breath * 2.2
+        scale_x = 1.0 + breath * 0.08
+        scale_y = 1.0 - breath * 0.07
+        tilt_deg = breath * 2.5
+        frame_speed = 0.35
+    elif power == "watergun":
+        # Quick gulp back then braced recoil blast
+        if t < 0.20:
+            p = t / 0.20
+            offset_x = -sign * 4.0 * p
+            scale_x, scale_y = 1.08, 0.93
+        else:
+            jitter = math.sin(ctx.tick * 1.6)
+            offset_x = -sign * (3.0 + jitter * 1.5)
+            tilt_deg = -sign * (5.0 + jitter * 2.0)
+            scale_x = 1.03
+            scale_y = 0.97
+            frame_speed = 1.5
+    elif power == "psyduck_cry":
+        # Frantic head-clutching tremble, tilt & tiny panic hops
+        offset_x = math.sin(ctx.tick * 1.5) * 3.5
+        offset_y = -abs(math.sin(ctx.tick * 0.65)) * 5.0
+        tilt_deg = math.sin(ctx.tick * 0.85) * 11.0
+        scale_x = 1.0 + math.sin(ctx.tick * 0.9) * 0.06
+        scale_y = 1.0 - math.sin(ctx.tick * 0.9) * 0.06
+        frame_speed = 1.6
+    elif power == "razor_leaf":
+        # Energetic head-whip launching spinning leaves
+        whip = math.sin(t * math.pi * 4.0)
+        offset_x = sign * whip * 4.5
+        offset_y = -abs(whip) * 5.5
+        tilt_deg = whip * 9.0
+        frame_speed = 1.6
+    elif power == "sing":
+        # Rhythmic singing sway
+        sway = math.sin(ctx.tick * 0.26)
+        offset_x = sway * 3.5
+        offset_y = -abs(sway) * 4.5
+        tilt_deg = sway * 8.0
+        frame_speed = 1.2
+
+    pose = Pose(
+        view="front",
+        facing_right=ctx.facing_right,
+        offset_x=offset_x,
+        offset_y=offset_y,
+        scale_x=scale_x,
+        scale_y=scale_y,
+        tilt_deg=tilt_deg,
+        depth_scale=depth,
+        frame_speed=frame_speed,
+        emote=power,
+        emote_progress=t,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+def animate_jump(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Joyful high-arc jump gesture using dedicated jump sprite when available."""
+    ctx.view = "jump"
+    t = ctx.tick / max(1, ctx.total_ticks)
+    emote = ctx.emote_kind or "sparkle"
+
+    if emote in ("brick_mushroom", "brick_1up"):
+        # Leap up to bonk the overhead ? block around t=0.35, then land while mushroom pops out.
+        if t < 0.72:
+            jp = t / 0.72
+            jump = math.sin(jp * math.pi)
+        else:
+            jump = 0.0
+        squash = (0.28 - jump) * 0.18 if t < 0.72 else 0.0
+        pose = Pose(
+            view="jump" if t < 0.74 else "front",
+            facing_right=ctx.facing_right,
+            offset_x=0.0,
+            offset_y=-jump * 13.0,
+            scale_x=1.0 + squash,
+            scale_y=1.0 - squash,
+            tilt_deg=0.0,
+            depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+            frame_speed=1.35,
+            emote=emote,
+            emote_progress=t,
+        )
+        ctx.tick += 1
+        return pose, ctx.tick >= ctx.total_ticks
+
+    hops = ctx.extra.get("hops", 2.0) if ctx.extra else 2.0
+    hop_phase = t * hops * math.pi
+    jump = abs(math.sin(hop_phase))
+    squash = (0.30 - jump) * 0.20
+
+    pose = Pose(
+        view="jump",
+        facing_right=ctx.facing_right,
+        offset_x=0.0,
+        offset_y=-jump * 22.0,
+        scale_x=1.0 + squash,
+        scale_y=1.0 - squash,
+        tilt_deg=0.0,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.35,
+        emote=emote,
+        emote_progress=min(1.0, t * 1.1),
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+def animate_jump_turn(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Quick mid-air jump to turn into a new escape direction on mouse nudge."""
+    ctx.view = "jump"
+    extra = ctx.extra or {}
+    t = ctx.tick / max(1, ctx.total_ticks)
+    arc = math.sin(min(1.0, t) * math.pi)
+    if t >= 0.35 and "next_facing_right" in extra:
+        ctx.facing_right = bool(extra["next_facing_right"])
+    squash = (0.28 - arc) * 0.18
+
+    pose = Pose(
+        view="jump",
+        facing_right=ctx.facing_right,
+        offset_x=0.0,
+        offset_y=-arc * 24.0,
+        scale_x=1.0 + squash,
+        scale_y=1.0 - squash,
+        tilt_deg=0.0,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.6,
+        emote="sparkle" if t >= 0.35 else "dust",
+        emote_progress=t,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
+def animate_dance(ctx: MotionContext) -> Tuple[Pose, bool]:
+    """Energetic character dance gesture using dedicated dance sprite when available."""
+    ctx.view = "dance"
+    t = ctx.tick / max(1, ctx.total_ticks)
+    beat = math.sin(ctx.tick * 0.45)
+    hop = abs(math.sin(ctx.tick * 0.32))
+    # Periodically turn left/right mid-dance for extra flair.
+    facing_right = (ctx.tick // 22) % 2 == 0
+
+    pose = Pose(
+        view="dance",
+        facing_right=facing_right,
+        offset_x=beat * 4.5,
+        offset_y=-hop * 5.0,
+        scale_x=1.0 + abs(beat) * 0.04,
+        scale_y=1.0 - abs(beat) * 0.03,
+        tilt_deg=beat * 5.5,
+        depth_scale=compute_depth_scale(ctx.y, ctx.min_y, ctx.max_y),
+        frame_speed=1.35,
+        emote=ctx.emote_kind or "note",
+        emote_progress=t,
+    )
+    ctx.tick += 1
+    return pose, ctx.tick >= ctx.total_ticks
+
+
 def animate_wiggle_play(ctx: MotionContext) -> Tuple[Pose, bool]:
     """Playful excited side-to-side shimmy with tilt & floating music notes."""
     ctx.view = "front"
@@ -674,6 +906,10 @@ ANIMATION_HANDLERS = {
     "retreat_to_border": animate_retreat_to_border,
     "evade_pointer": animate_evade_pointer,
     "fall_and_lay": animate_fall_and_lay,
+    "dance": animate_dance,
+    "jump": animate_jump,
+    "jump_turn": animate_jump_turn,
+    "power_move": animate_power_move,
     "happy_hop": animate_happy_hop,
     "spin_dance": animate_spin_dance,
     "look_around": animate_look_around,
@@ -682,57 +918,104 @@ ANIMATION_HANDLERS = {
 }
 
 MOVEMENT_BEHAVIORS = ("walk", "sprint", "depth_walk")
-PLAYFUL_BEHAVIORS = ("happy_hop", "spin_dance", "look_around", "wiggle_play", "cozy_nap")
-HOVER_REACTIONS = ("happy_hop", "spin_dance", "wiggle_play")
+PLAYFUL_BEHAVIORS = ("happy_hop", "spin_dance", "look_around", "wiggle_play", "cozy_nap", "power_move")
+HOVER_REACTIONS = ("happy_hop", "spin_dance", "wiggle_play", "power_move")
 
 # Per-Pokemon personality weights (every behavior stays possible for unpredictability!)
 PERSONALITY_WEIGHTS: Dict[str, Dict[str, float]] = {
     "pikachu": {
-        "walk": 2.2, "sprint": 2.4, "depth_walk": 2.2,
+        "walk": 2.2, "sprint": 2.4, "depth_walk": 2.2, "power_move": 3.2,
         "happy_hop": 2.2, "spin_dance": 1.6, "look_around": 1.2,
         "wiggle_play": 1.8, "cozy_nap": 0.7,
     },
     "bulbasaur": {
-        "walk": 2.5, "sprint": 1.4, "depth_walk": 2.4,
+        "walk": 2.5, "sprint": 1.4, "depth_walk": 2.4, "power_move": 3.0,
         "happy_hop": 1.6, "spin_dance": 1.2, "look_around": 1.8,
         "wiggle_play": 1.4, "cozy_nap": 1.5,
     },
     "charmander": {
-        "walk": 2.2, "sprint": 2.2, "depth_walk": 2.4,
+        "walk": 2.2, "sprint": 2.2, "depth_walk": 2.4, "power_move": 3.2,
         "happy_hop": 2.0, "spin_dance": 1.8, "look_around": 1.3,
         "wiggle_play": 1.6, "cozy_nap": 0.9,
     },
     "jigglypuff": {
-        "walk": 2.0, "sprint": 1.3, "depth_walk": 2.0,
+        "walk": 2.0, "sprint": 1.3, "depth_walk": 2.0, "power_move": 3.0,
         "happy_hop": 2.0, "spin_dance": 2.2, "look_around": 1.2,
         "wiggle_play": 2.5, "cozy_nap": 1.8,
     },
     "psyduck": {
-        "walk": 2.2, "sprint": 1.2, "depth_walk": 2.2,
+        "walk": 2.2, "sprint": 1.2, "depth_walk": 2.2, "power_move": 3.4,
         "happy_hop": 1.5, "spin_dance": 2.2, "look_around": 2.5,
         "wiggle_play": 2.0, "cozy_nap": 1.4,
     },
     "snorlax": {
-        "walk": 2.0, "sprint": 0.7, "depth_walk": 2.0,
+        "walk": 2.0, "sprint": 0.7, "depth_walk": 2.0, "power_move": 3.6,
         "happy_hop": 1.2, "spin_dance": 1.0, "look_around": 1.6,
         "wiggle_play": 1.3, "cozy_nap": 3.0,
     },
     "meowth": {
-        "walk": 2.3, "sprint": 2.4, "depth_walk": 2.1,
+        "walk": 2.3, "sprint": 2.4, "depth_walk": 2.1, "power_move": 3.2,
         "happy_hop": 1.8, "spin_dance": 1.5, "look_around": 2.1,
         "wiggle_play": 2.2, "cozy_nap": 1.3,
     },
-    "mew": {
-        "walk": 2.0, "sprint": 2.1, "depth_walk": 2.5,
-        "happy_hop": 2.4, "spin_dance": 2.6, "look_around": 1.6,
-        "wiggle_play": 2.2, "cozy_nap": 0.8,
-    },
     "squirtle": {
-        "walk": 2.4, "sprint": 2.3, "depth_walk": 2.2,
+        "walk": 2.4, "sprint": 2.3, "depth_walk": 2.2, "power_move": 3.2,
         "happy_hop": 1.9, "spin_dance": 2.1, "look_around": 1.8,
         "wiggle_play": 1.8, "cozy_nap": 1.0,
     },
+    "mario": {
+        "walk": 2.2, "sprint": 2.5, "depth_walk": 2.0,
+        "happy_hop": 2.6, "spin_dance": 1.8, "look_around": 1.3,
+        "wiggle_play": 1.7, "cozy_nap": 0.7,
+    },
+    "luigi": {
+        "walk": 2.3, "sprint": 2.0, "depth_walk": 2.1,
+        "happy_hop": 2.5, "spin_dance": 1.5, "look_around": 2.2,
+        "wiggle_play": 1.6, "cozy_nap": 0.9,
+    },
+    "dexter": {
+        "walk": 2.5, "sprint": 1.9, "depth_walk": 2.2,
+        "happy_hop": 1.4, "spin_dance": 1.4, "look_around": 2.6,
+        "wiggle_play": 1.7, "cozy_nap": 0.8,
+    },
+    "johnnybravo": {
+        "walk": 2.2, "sprint": 2.2, "depth_walk": 1.8,
+        "dance": 3.4, "happy_hop": 1.6, "spin_dance": 1.8,
+        "look_around": 1.4, "wiggle_play": 2.0, "cozy_nap": 0.7,
+    },
 }
+
+DANCE_CAPABLE_CHARACTERS = frozenset({"mario", "luigi", "johnnybravo"})
+SEQUENCED_ACTION_CHARACTERS = frozenset({"mario", "luigi", "johnnybravo"})
+ACTION_SEQUENCE = ("sprint", "dance", "jump")
+STATIONARY_ACTION_SEQUENCE = ("dance", "jump")
+POKEMON_ACTION_SEQUENCE = ("move", "power_move", "play")
+POKEMON_STATIONARY_SEQUENCE = ("power_move", "happy_hop", "spin_dance", "wiggle_play")
+MOUSE_REACTION_SEQUENCES: Dict[str, Tuple[str, ...]] = {
+    "pikachu": ("power_move",),
+    "charmander": ("power_move",),
+    "meowth": ("power_move",),
+    "snorlax": ("power_move",),
+    "squirtle": ("power_move",),
+    "psyduck": ("power_move",),
+    "bulbasaur": ("power_move",),
+    "jigglypuff": ("power_move",),
+    "mario": ("jump", "dance"),
+    "luigi": ("jump", "dance"),
+    "johnnybravo": ("dance", "jump"),
+    "dexter": ("spin_dance", "wiggle_play", "happy_hop"),
+}
+MOUSE_REACTION_TICKS: Dict[str, int] = {
+    "jump": 14,
+    "dance": 28,
+    "power_move": 28,
+    "spin_dance": 22,
+    "wiggle_play": 22,
+    "happy_hop": 20,
+}
+JUMP_TURN_CHARACTERS = SEQUENCED_ACTION_CHARACTERS | frozenset(POKEMON_POWER_MOVES.keys())
+JUMP_TURN_TICKS = 10
+POKEMON_JUMP_TURN_TICKS = 7
 
 
 class BehaviorDirector:
@@ -768,6 +1051,9 @@ class BehaviorDirector:
         self.pointer_avoid_enabled = bool(get_config_value(config, "pointer_avoid_enabled"))
         self.pointer_avoid_radius = float(get_config_value(config, "pointer_avoid_radius"))
         self.user_active: bool = False
+        self._sequence_index: int = 0
+        self._reaction_index: int = 0
+        self._pending_evade: Optional[Tuple[float, float]] = None
         self._elapsed_ticks: int = 0
         self._movement_change_ticks: Deque[int] = deque()
         self._last_change_tick: int = -1
@@ -792,6 +1078,7 @@ class BehaviorDirector:
         if self.movement_speed != 1.0:
             ctx.extra["movement_speed"] = self.movement_speed
         ctx.total_ticks = FALL_FALL_TICKS + self.fall_lay_ticks + FALL_GETUP_TICKS
+        self._pending_evade = None
         self._movement_change_ticks.clear()
         self._last_motion_dir = None
 
@@ -915,10 +1202,11 @@ class BehaviorDirector:
         if not active:
             self.ctx.active_border_constrained = False
             if was_active or self.ctx.behavior == "retreat_to_border":
+                self._pending_evade = None
                 self._start_roam_into_screen()
             return
 
-        if self.reduced_motion or self.ctx.behavior == "fall_and_lay":
+        if self.reduced_motion or self.ctx.behavior == "fall_and_lay" or self._pending_evade is not None:
             return
 
         if not self._is_in_active_border():
@@ -1038,11 +1326,42 @@ class BehaviorDirector:
             ctx.dy = 0.0
             ctx.total_ticks = random.randint(44, 72)
 
+        elif behavior == "dance":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            ctx.total_ticks = random.randint(48, 84)
+            ctx.emote_kind = random.choice(("note", "sparkle", "heart"))
+
+        elif behavior == "jump":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            if self.pokemon_name == "mario":
+                ctx.emote_kind = "brick_mushroom"
+                ctx.total_ticks = 26
+            elif self.pokemon_name == "luigi":
+                ctx.emote_kind = "brick_1up"
+                ctx.total_ticks = 26
+            else:
+                hops = random.choice((2, 3))
+                ctx.extra["hops"] = float(hops)
+                ctx.total_ticks = hops * 16
+                ctx.emote_kind = "sparkle"
+
         elif behavior == "wiggle_play":
             ctx.dx = 0.0
             ctx.dy = 0.0
             ctx.total_ticks = random.randint(36, 58)
             ctx.emote_kind = random.choice(("note", "heart", "sparkle"))
+
+        elif behavior == "power_move":
+            ctx.dx = 0.0
+            ctx.dy = 0.0
+            power = POKEMON_POWER_MOVES.get(self.pokemon_name, "sparkle")
+            ctx.emote_kind = power
+            if power == "snore":
+                ctx.total_ticks = random.randint(68, 96)
+            else:
+                ctx.total_ticks = random.randint(44, 66)
 
         elif behavior == "cozy_nap":
             ctx.dx = 0.0
@@ -1075,16 +1394,39 @@ class BehaviorDirector:
             self.ctx.active_border_constrained = True
 
         if not self.roaming_enabled:
+            if self.pokemon_name in SEQUENCED_ACTION_CHARACTERS:
+                chosen = STATIONARY_ACTION_SEQUENCE[
+                    self._sequence_index % len(STATIONARY_ACTION_SEQUENCE)
+                ]
+                self._sequence_index = (self._sequence_index + 1) % len(
+                    STATIONARY_ACTION_SEQUENCE
+                )
+                self._configure_behavior(chosen)
+                return
+            if self.pokemon_name in POKEMON_POWER_MOVES:
+                chosen = POKEMON_STATIONARY_SEQUENCE[
+                    self._sequence_index % len(POKEMON_STATIONARY_SEQUENCE)
+                ]
+                self._sequence_index = (self._sequence_index + 1) % len(
+                    POKEMON_STATIONARY_SEQUENCE
+                )
+                self._configure_behavior(chosen)
+                return
             pool = PLAYFUL_BEHAVIORS
-        elif self.consecutive_category >= 2:
-            pool = (
-                PLAYFUL_BEHAVIORS
-                if self.last_category == "move"
-                else MOVEMENT_BEHAVIORS
-            )
-        else:
-            pool = MOVEMENT_BEHAVIORS + PLAYFUL_BEHAVIORS
+            candidates = [b for b in pool if b != self.last_behavior] or list(pool)
+            weights = [self.weights.get(b, 1.0) for b in candidates]
+            chosen = random.choices(candidates, weights=weights, k=1)[0]
+            self._configure_behavior(chosen)
+            return
 
+        # Autonomous roaming stays focused on running/moving; non-running gestures
+        # (Pokemon powers, Mario/Luigi jump & dance, Johnny Bravo dance & jump)
+        # trigger on mouse-driven direction changes.
+        if self.pokemon_name in SEQUENCED_ACTION_CHARACTERS:
+            self._configure_behavior("sprint")
+            return
+
+        pool = MOVEMENT_BEHAVIORS
         if (
             self.user_active
             and self.ctx.active_border_constrained
@@ -1092,9 +1434,7 @@ class BehaviorDirector:
             and self.ctx.x > self.ctx.active_border_left_max_x + 1e-6
         ):
             # In the narrow horizontal top band, skip vertical depth_walk for smooth patrolling.
-            filtered = tuple(b for b in pool if b != "depth_walk")
-            if filtered:
-                pool = filtered
+            pool = ("walk", "sprint")
 
         candidates = [b for b in pool if b != self.last_behavior]
         if not candidates:
@@ -1212,6 +1552,54 @@ class BehaviorDirector:
             dy = (uy / norm) * speed
 
         already_evading = ctx.behavior == "evade_pointer"
+        already_reacting = self._pending_evade is not None
+        prev_dx, prev_dy = ctx.dx, ctx.dy
+        prev_speed = math.hypot(prev_dx, prev_dy)
+        new_speed = math.hypot(dx, dy)
+        direction_changed = True
+        if prev_speed > 1e-6 and new_speed > 1e-6:
+            dot = (prev_dx * dx + prev_dy * dy) / (prev_speed * new_speed)
+            direction_changed = dot < 0.70
+
+        next_facing_right = (
+            True if dx > 0.25 else (False if dx < -0.25 else ctx.facing_right)
+        )
+        if already_reacting:
+            # Let the triggered power/jump/dance finish while tracking reversals for fall detection.
+            assert self._pending_evade is not None
+            prev_pdx, prev_pdy = self._pending_evade
+            prev_pspeed = math.hypot(prev_pdx, prev_pdy)
+            self._pending_evade = (dx, dy)
+            ctx.facing_right = next_facing_right
+            if prev_pspeed > 1e-6 and new_speed > 1e-6:
+                pdot = (prev_pdx * dx + prev_pdy * dy) / (prev_pspeed * new_speed)
+                if pdot < 0.50:
+                    self._last_motion_dir = (dx / new_speed, dy / new_speed)
+                    self._record_movement_change()
+            return True
+
+        reaction_seq = MOUSE_REACTION_SEQUENCES.get(self.pokemon_name)
+        if reaction_seq and ((not already_evading) or direction_changed):
+            reaction = reaction_seq[self._reaction_index % len(reaction_seq)]
+            self._reaction_index = (self._reaction_index + 1) % len(reaction_seq)
+            self._pending_evade = (dx, dy)
+            ctx.facing_right = next_facing_right
+            if new_speed > 1e-6:
+                self._last_motion_dir = (dx / new_speed, dy / new_speed)
+            if self._record_movement_change():
+                return True
+            self._configure_behavior(reaction)
+            ctx.facing_right = next_facing_right
+            if reaction == "jump":
+                if self.pokemon_name in ("mario", "luigi"):
+                    ctx.total_ticks = 26
+                else:
+                    ctx.extra["hops"] = 1.0
+                    ctx.total_ticks = MOUSE_REACTION_TICKS.get(reaction, 14)
+            else:
+                ctx.total_ticks = MOUSE_REACTION_TICKS.get(reaction, 24)
+            return True
+
         ctx.behavior = "evade_pointer"
         ctx.dx = dx
         ctx.dy = dy
@@ -1231,18 +1619,44 @@ class BehaviorDirector:
             self._record_movement_change()
         return True
 
+    def _finish_pending_evade(self) -> None:
+        """Transition from mouse-triggered power/jump/dance straight into running in the new direction."""
+        ctx = self.ctx
+        dx, dy = self._pending_evade or (POINTER_AVOID_SPEED, 0.0)
+        self._pending_evade = None
+        ctx.behavior = "evade_pointer"
+        ctx.dx = dx
+        ctx.dy = dy
+        ctx.curve_rate = 0.0
+        ctx.emote_kind = None
+        ctx.extra = {}
+        if self.movement_speed != 1.0:
+            ctx.extra["movement_speed"] = self.movement_speed
+        ctx.phase_speed = 0.60
+        ctx.tick = 0
+        ctx.total_ticks = 24
+        _update_3d_orientation(ctx, depth_threshold=0.2)
+
     def trigger_hover_play(self) -> bool:
         """Immediately trigger a playful hover reaction (respecting cooldown)."""
         if self.reduced_motion or not self.interaction_enabled:
             return False
-        if self.ctx.behavior in ("retreat_to_border", "evade_pointer", "fall_and_lay"):
+        if (
+            self._pending_evade is not None
+            or self.ctx.behavior in ("retreat_to_border", "evade_pointer", "fall_and_lay", "jump_turn")
+        ):
             return False
         if self.hover_cooldown_ticks > 0:
             return False
-        if self.ctx.behavior in HOVER_REACTIONS:
+        hover_pool = (
+            HOVER_REACTIONS + ("dance",)
+            if self.pokemon_name in DANCE_CAPABLE_CHARACTERS
+            else HOVER_REACTIONS
+        )
+        if self.ctx.behavior in hover_pool:
             return False
-        candidates = [b for b in HOVER_REACTIONS if b != self.last_behavior]
-        chosen = random.choice(candidates or list(HOVER_REACTIONS))
+        candidates = [b for b in hover_pool if b != self.last_behavior]
+        chosen = random.choice(candidates or list(hover_pool))
         self._configure_behavior(chosen)
         self.hover_cooldown_ticks = 75  # ~3.75s cooldown before re-triggering
         return True
@@ -1260,7 +1674,8 @@ class BehaviorDirector:
         if (
             self.user_active
             and self._has_active_border()
-            and self.ctx.behavior not in ("retreat_to_border", "fall_and_lay")
+            and self._pending_evade is None
+            and self.ctx.behavior not in ("retreat_to_border", "fall_and_lay", "jump_turn")
             and not self._is_in_active_border()
         ):
             self._start_retreat_to_border()
@@ -1269,10 +1684,19 @@ class BehaviorDirector:
         prev_behavior = self.ctx.behavior
         handler = ANIMATION_HANDLERS.get(prev_behavior, animate_walk)
         pose, finished = handler(self.ctx)
-        if prev_behavior != "fall_and_lay":
+        if (
+            self.pokemon_name in DANCE_CAPABLE_CHARACTERS
+            and prev_behavior in ("wiggle_play", "happy_hop")
+            and pose.view == "front"
+        ):
+            pose.view = "dance"
+        if prev_behavior not in ("fall_and_lay", "jump_turn") and self._pending_evade is None:
             self._check_velocity_change()
         if finished and self.ctx.behavior == prev_behavior:
-            self.pick_next_behavior()
+            if self._pending_evade is not None:
+                self._finish_pending_evade()
+            else:
+                self.pick_next_behavior()
         return pose
 
 
@@ -1294,7 +1718,19 @@ def draw_pixel_emote(
     w, h = canvas.size
     p = min(1.0, max(0.0, progress))
     # Smooth fade-in then fade-out
-    if emote == "dizzy":
+    if emote in (
+        "dizzy",
+        "lightning",
+        "fireball",
+        "scratch",
+        "snore",
+        "watergun",
+        "psyduck_cry",
+        "razor_leaf",
+        "sing",
+        "brick_mushroom",
+        "brick_1up",
+    ):
         alpha = 255
     elif p < 0.2:
         alpha = int(255 * (p / 0.2))
@@ -1380,3 +1816,245 @@ def draw_pixel_emote(
             sy = int(round(cy + math.sin(angle) * 5.5))
             draw.rectangle((sx, sy - 3, sx + 1, sy + 4), fill=col)
             draw.rectangle((sx - 3, sy, sx + 4, sy + 1), fill=col)
+
+    elif emote == "lightning":
+        # Crackling golden lightning bolts & electric sparks around Pikachu
+        flicker = int(p * 18) % 2
+        bolt_yellow = (255, 232, 48, 245)
+        bolt_white = (255, 255, 230, 255)
+        bolt_orange = (255, 175, 20, 220)
+        # Left bolt, right bolt, and top-arc bolt
+        bolts = (
+            [(22, 22), (32, 38), (24, 52), (36, 68), (26, 86)] if flicker == 0
+            else [(28, 18), (18, 36), (30, 50), (20, 70), (32, 86)],
+            [(104, 20), (94, 38), (104, 52), (90, 68), (100, 86)] if flicker == 0
+            else [(98, 22), (108, 40), (94, 54), (106, 72), (94, 88)],
+            [(46, 12), (58, 22), (52, 30), (68, 24), (78, 12)] if flicker == 0
+            else [(42, 16), (54, 10), (62, 24), (72, 14), (84, 20)],
+        )
+        for pts in bolts:
+            draw.line(pts, fill=bolt_orange, width=5)
+            draw.line(pts, fill=bolt_yellow, width=3)
+            draw.line(pts, fill=bolt_white, width=1)
+        # Electric sparks popping outward
+        for idx in range(5):
+            ang = p * math.tau * 2.0 + idx * (math.tau / 5.0)
+            rad = 30.0 + (idx % 2) * 14.0
+            sx = int(round(w * 0.5 + math.cos(ang) * rad))
+            sy = int(round(h * 0.48 + math.sin(ang) * rad * 0.75))
+            draw.rectangle((sx - 2, sy - 2, sx + 2, sy + 2), fill=bolt_white)
+            draw.rectangle((sx - 4, sy, sx + 4, sy), fill=bolt_yellow)
+
+    elif emote == "fireball":
+        # Blazing pixel fireballs spit forward from Charmander
+        if p >= 0.20:
+            fp = (p - 0.20) / 0.80
+            direction = 1 if facing_right else -1
+            mouth_x = w * (0.62 if facing_right else 0.38)
+            mouth_y = h * 0.52
+            for idx, delay in enumerate((0.0, 0.32)):
+                lp = (fp - delay) / (1.0 - delay)
+                if lp <= 0.0 or lp > 1.0:
+                    continue
+                fx = int(round(mouth_x + direction * lp * 44.0))
+                fy = int(round(mouth_y - math.sin(lp * math.pi) * 10.0 + idx * 4 - 2))
+                # Outer crimson flame tail
+                tx = fx - direction * 8
+                draw.ellipse((tx - 6, fy - 5, tx + 6, fy + 5), fill=(224, 40, 28, 235))
+                # Mid orange fireball
+                draw.ellipse((fx - 8, fy - 7, fx + 8, fy + 7), fill=(255, 122, 24, 245))
+                # Bright yellow hot core
+                draw.ellipse((fx - 4, fy - 4, fx + 4, fy + 4), fill=(255, 242, 92, 255))
+                # Trailing embers
+                for e in range(2):
+                    ex = tx - direction * (5 + e * 5)
+                    ey = fy + (3 if (e + idx) % 2 == 0 else -4)
+                    draw.rectangle((ex - 1, ey - 1, ex + 1, ey + 1), fill=(255, 200, 50, 230))
+
+    elif emote == "scratch":
+        # Triple bold diagonal gleaming claw-slash arcs in front of Meowth
+        cycle = (p * 2.5) % 1.0
+        direction = 1 if facing_right else -1
+        base_x = int(w * (0.72 if facing_right else 0.28))
+        base_y = int(h * 0.56)
+        span = int(12 + 24 * min(1.0, cycle * 1.6))
+        fade = int(255 * (1.0 if cycle < 0.78 else max(0.0, (1.0 - cycle) / 0.22)))
+        if fade > 10:
+            for offset in (-11, 0, 11):
+                x0 = base_x - direction * 8 + offset
+                y0 = base_y - 18 + abs(offset) // 2
+                x1 = x0 + direction * span
+                y1 = y0 + span
+                draw.line([(x0, y0), (x1, y1)], fill=(255, 88, 108, int(fade * 0.85)), width=5)
+                draw.line([(x0, y0), (x1, y1)], fill=(255, 255, 240, fade), width=2)
+
+    elif emote == "snore":
+        # Pulsing translucent sky-blue snore bubble + floating pixel zZ for Snorlax
+        bubble_phase = (math.sin(p * math.tau * 2.0) + 1.0) * 0.5
+        r = int(round(5 + bubble_phase * 7))
+        bx = int(w * (0.64 if facing_right else 0.36))
+        by = int(h * 0.42)
+        draw.ellipse((bx - r, by - r, bx + r, by + r), fill=(150, 220, 255, 155), outline=(225, 248, 255, 235), width=2)
+        # Bubble shine glint
+        gx, gy = bx - max(1, r // 3), by - max(1, r // 3)
+        draw.rectangle((gx - 1, gy - 1, gx + 1, gy + 1), fill=(255, 255, 255, 240))
+        # Floating Z letter drifting up
+        zp = (p * 2.0) % 1.0
+        z_alpha = int(255 * (1.0 - zp))
+        zx = int(w * 0.68 + zp * 10)
+        zy = int(28 - zp * 20)
+        zcol = (180, 225, 255, z_alpha)
+        draw.rectangle((zx, zy, zx + 7, zy + 1), fill=zcol)
+        draw.rectangle((zx + 4, zy + 2, zx + 5, zy + 3), fill=zcol)
+        draw.rectangle((zx + 2, zy + 4, zx + 3, zy + 5), fill=zcol)
+        draw.rectangle((zx, zy + 6, zx + 7, zy + 7), fill=zcol)
+
+    elif emote == "watergun":
+        # Pressurized cyan/blue pixel water jet & splash droplets from Squirtle
+        if p >= 0.18:
+            wp = (p - 0.18) / 0.82
+            direction = 1 if facing_right else -1
+            mx = int(w * (0.62 if facing_right else 0.38))
+            my = int(h * 0.52)
+            jet_len = int(min(48.0, wp * 68.0))
+            pts = []
+            for step in range(0, jet_len + 1, 6):
+                wx = mx + direction * step
+                wy = my + int(round(math.sin(step * 0.25 - p * 18.0) * 2.5))
+                pts.append((wx, wy))
+            if len(pts) >= 2:
+                draw.line(pts, fill=(32, 152, 255, 235), width=7)
+                draw.line(pts, fill=(120, 228, 255, 245), width=4)
+                draw.line(pts, fill=(240, 252, 255, 255), width=2)
+                tx, ty = pts[-1]
+                for idx, (ox, oy) in enumerate(((-4, -9), (4, -7), (6, 2), (-3, 8), (2, 10))):
+                    dx_s = tx + direction * (ox + int((p * 12) % 5))
+                    dy_s = ty + oy
+                    draw.ellipse((dx_s - 2, dy_s - 2, dx_s + 2, dy_s + 2), fill=(160, 238, 255, 235))
+
+    elif emote == "psyduck_cry":
+        # Concentric psychic headache ripples + streaming blue teardrops around Psyduck
+        cx = int(w * 0.5)
+        cy = int(h * 0.34)
+        for ring in range(2):
+            rp = (p * 2.2 + ring * 0.5) % 1.0
+            rad = int(10 + rp * 26)
+            r_alpha = int(225 * (1.0 - rp))
+            col = (212, 88, 255, r_alpha) if ring == 0 else (255, 118, 214, r_alpha)
+            draw.ellipse((cx - rad, cy - rad // 2, cx + rad, cy + rad // 2), outline=col, width=2)
+        # Streaming cartoon pixel teardrops spraying from both sides of face
+        for side in (-1, 1):
+            for idx in range(3):
+                tp = (p * 3.0 + idx * 0.33) % 1.0
+                tx = int(cx + side * (12 + tp * 20))
+                ty = int(h * 0.44 - math.sin(tp * math.pi) * 10 + tp * 14)
+                draw.ellipse((tx - 3, ty - 2, tx + 3, ty + 3), fill=(95, 205, 255, 245))
+                draw.rectangle((tx - 1, ty - 1, tx, ty), fill=(240, 252, 255, 255))
+
+    elif emote == "razor_leaf":
+        # Spinning emerald-green razor leaves flying forward from Bulbasaur
+        direction = 1 if facing_right else -1
+        ox = w * (0.58 if facing_right else 0.42)
+        oy = h * 0.48
+        for idx in range(3):
+            lp = (p * 1.4 - idx * 0.18)
+            if lp <= 0.0 or lp > 1.0:
+                continue
+            lx = int(round(ox + direction * lp * 46.0))
+            ly = int(round(oy + (idx - 1) * 12 + math.sin(lp * math.tau * 2.0) * 4.0))
+            draw.polygon(
+                [(lx - 6, ly), (lx, ly - 4), (lx + 7, ly), (lx, ly + 4)],
+                fill=(48, 212, 72, 245),
+                outline=(20, 120, 38, 255),
+            )
+            draw.line([(lx - 3, ly), (lx + 4, ly)], fill=(175, 255, 145, 255), width=1)
+
+    elif emote == "sing":
+        # Floating colorful musical notes & soft sound arcs from Jigglypuff
+        colors = ((255, 118, 196, 245), (105, 220, 255, 245), (255, 224, 88, 245))
+        for idx, col in enumerate(colors):
+            np = (p * 1.6 + idx * 0.33) % 1.0
+            nx = int(w * (0.28 + idx * 0.24) + math.sin(np * math.tau) * 5)
+            ny = int(34 - np * 24)
+            draw.rectangle((nx, ny + 6, nx + 4, ny + 9), fill=col)
+            draw.rectangle((nx + 3, ny - 2, nx + 4, ny + 8), fill=col)
+            draw.rectangle((nx + 4, ny - 2, nx + 9, ny), fill=col)
+
+    elif emote in ("brick_mushroom", "brick_1up"):
+        # Classic Super Mario ? Question Block bumped from below -> Mushroom pops out!
+        hit_t = 0.35
+        was_hit = p >= hit_t
+        bump_y = 0
+        if hit_t <= p <= 0.56:
+            bp = (p - hit_t) / (0.56 - hit_t)
+            bump_y = -int(round(math.sin(bp * math.pi) * 7.0))
+
+        # Block dimensions (22x22) centered above Mario/Luigi's raised fist
+        bw = 22
+        bx = w // 2 - bw // 2
+        by = 20 + bump_y
+
+        # Draw Mushroom emerging from top of the block AFTER hit_t
+        if p >= 0.42:
+            mp = min(1.0, (p - 0.42) / 0.36)
+            hop_out = math.sin(min(1.0, max(0.0, (p - 0.78) / 0.22)) * math.pi) * 3.0 if p > 0.78 else 0.0
+            mx = w // 2
+            # Rises smoothly from inside block top (by) to sitting cleanly on top (by - 16)
+            my = max(1, int(round(by + 2 - mp * 17.0 - hop_out)))
+            cap_col = (232, 36, 36, 255) if emote == "brick_mushroom" else (38, 198, 56, 255)
+            outline = (24, 18, 18, 255)
+            stem_col = (255, 224, 178, 255)
+            spot_col = (255, 255, 255, 255)
+
+            # Mushroom stem (only pixels above block top so it emerges cleanly out of the brick!)
+            stem_bottom = min(by, my + 16)
+            if stem_bottom > my + 9:
+                draw.rectangle((mx - 5, my + 9, mx + 5, stem_bottom), fill=stem_col, outline=outline)
+                if stem_bottom >= my + 13:
+                    # Cute vertical pixel eyes on stem
+                    draw.rectangle((mx - 2, my + 11, mx - 2, my + 13), fill=outline)
+                    draw.rectangle((mx + 2, my + 11, mx + 2, my + 13), fill=outline)
+            # Mushroom dome cap
+            cap_bottom = min(by, my + 10)
+            if cap_bottom > my:
+                draw.ellipse((mx - 9, my, mx + 9, my + 11), fill=cap_col, outline=outline)
+                # Classic white spots on mushroom cap
+                draw.ellipse((mx - 3, my + 2, mx + 3, my + 7), fill=spot_col)
+                draw.ellipse((mx - 8, my + 4, mx - 5, my + 8), fill=spot_col)
+                draw.ellipse((mx + 5, my + 4, mx + 8, my + 8), fill=spot_col)
+
+        # Draw the ? Block (golden before hit, bronze empty block after hit)
+        outline = (28, 20, 14, 255)
+        if not was_hit:
+            fill_col = (248, 184, 36, 255)
+            hi_col = (255, 228, 118, 255)
+            sh_col = (196, 118, 18, 255)
+        else:
+            fill_col = (176, 112, 56, 255)
+            hi_col = (212, 152, 92, 255)
+            sh_col = (122, 72, 32, 255)
+
+        draw.rectangle((bx, by, bx + bw - 1, by + bw - 1), fill=fill_col, outline=outline)
+        # Pixel bevel highlight & shadow
+        draw.line([(bx + 1, by + 1), (bx + bw - 2, by + 1)], fill=hi_col, width=1)
+        draw.line([(bx + 1, by + 1), (bx + 1, by + bw - 2)], fill=hi_col, width=1)
+        draw.line([(bx + 2, by + bw - 2), (bx + bw - 2, by + bw - 2)], fill=sh_col, width=1)
+        draw.line([(bx + bw - 2, by + 2), (bx + bw - 2, by + bw - 2)], fill=sh_col, width=1)
+        # Corner rivets
+        for rx, ry in ((bx + 3, by + 3), (bx + bw - 4, by + 3), (bx + 3, by + bw - 4), (bx + bw - 4, by + bw - 4)):
+            draw.point((rx, ry), fill=outline)
+        if not was_hit:
+            # Crisp white pixel '?' mark with shadow
+            qx, qy = bx + 7, by + 5
+            for dx_q, dy_q, col in ((1, 1, outline), (0, 0, (255, 255, 255, 255))):
+                draw.rectangle((qx + dx_q + 1, qy + dy_q, qx + dx_q + 6, qy + dy_q + 1), fill=col)
+                draw.rectangle((qx + dx_q, qy + dy_q + 1, qx + dx_q + 1, qy + dy_q + 3), fill=col)
+                draw.rectangle((qx + dx_q + 5, qy + dy_q + 1, qx + dx_q + 7, qy + dy_q + 4), fill=col)
+                draw.rectangle((qx + dx_q + 3, qy + dy_q + 4, qx + dx_q + 5, qy + dy_q + 6), fill=col)
+                draw.rectangle((qx + dx_q + 3, qy + dy_q + 7, qx + dx_q + 4, qy + dy_q + 9), fill=col)
+                draw.rectangle((qx + dx_q + 3, qy + dy_q + 11, qx + dx_q + 4, qy + dy_q + 12), fill=col)
+        elif hit_t <= p <= 0.56:
+            # Golden impact sparkles around the bumped block
+            for sx, sy in ((bx - 6, by + 10), (bx + bw + 4, by + 8), (bx + bw // 2, by - 6)):
+                draw.rectangle((sx, sy - 3, sx + 1, sy + 4), fill=(255, 240, 120, 255))
+                draw.rectangle((sx - 3, sy, sx + 4, sy + 1), fill=(255, 240, 120, 255))

@@ -60,8 +60,11 @@ ALIASES=(
     spawn-psyduck spwan-psyduck
     spawn-snorlax spwan-snorlax spawn-snoarlax spwan-snoarlax
     spawn-meowth spwan-meowth
-    spawn-mew spwan-mew
     spawn-squirtle spwan-squirtle
+    spawn-mario spwan-mario
+    spawn-luigi spwan-luigi spawn-lugie spwan-lugie
+    spawn-dexter spwan-dexter
+    spawn-johnnybravo spwan-johnnybravo spawn-johnny-bravo spwan-johnny-bravo spawn-jhony-bravo spwan-jhony-bravo
     spawn-all spwan-all
     stop-pokemon stop-all
 )
@@ -75,7 +78,6 @@ SPRITE_SPECS=(
     psyduck:54
     snorlax:143
     meowth:52
-    mew:151
     squirtle:7
 )
 
@@ -436,8 +438,11 @@ case "$cmd" in
     spawn-psyduck|spwan-psyduck) pokemon=psyduck ;;
     spawn-snorlax|spwan-snorlax|spawn-snoarlax|spwan-snoarlax) pokemon=snorlax ;;
     spawn-meowth|spwan-meowth) pokemon=meowth ;;
-    spawn-mew|spwan-mew) pokemon=mew ;;
     spawn-squirtle|spwan-squirtle) pokemon=squirtle ;;
+    spawn-mario|spwan-mario) pokemon=mario ;;
+    spawn-luigi|spwan-luigi|spawn-lugie|spwan-lugie) pokemon=luigi ;;
+    spawn-dexter|spwan-dexter) pokemon=dexter ;;
+    spawn-johnnybravo|spwan-johnnybravo|spawn-johnny-bravo|spwan-johnny-bravo|spawn-jhony-bravo|spwan-jhony-bravo) pokemon=johnnybravo ;;
     spawn-all|spwan-all) pokemon=--all ;;
     launch.sh) pokemon="${1:-pikachu}"; [[ $# -eq 0 ]] || shift ;;
     *) echo "Unknown Pokemon command: $cmd" >&2; exit 2 ;;
@@ -528,8 +533,9 @@ Reload your shell PATH (first time only):
 Available commands:
   spawn-pikachu     spawn-bulbasaur   spawn-charmander
   spawn-jigglypuff  spawn-psyduck     spawn-snorlax
-  spawn-meowth      spawn-mew         spawn-squirtle
-  spawn-all         (launches all 9 buddies at once)
+  spawn-meowth      spawn-squirtle    spawn-mario
+  spawn-luigi       spawn-dexter      spawn-johnnybravo
+  spawn-all         (launches all 12 buddies at once)
   stop-pokemon      (stops all running buddies, or 'stop-pokemon psyduck')
   stop-all          (stops all running buddies)
 

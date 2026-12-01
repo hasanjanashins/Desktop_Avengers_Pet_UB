@@ -9,7 +9,7 @@ A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pix
 - **Pure Transparent Floating Sprites (Linux & macOS)**:
   - **Linux**: GTK3 32-bit RGBA visual + undecorated window + transparent CSS + X11/XWayland `XFixes` click-through.
   - **macOS**: Native `NSPanel` (`NSWindowStyleMaskBorderless`, `opaque=False`, `clearColor`, `hasShadow=False`, `ignoresMouseEvents=True`, `NSApplicationActivationPolicyAccessory`).
-- **9 Animated Pixel-Art Pokemon**: Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, Mew, and Squirtle (Squirtle Squad edition with black sunglasses; Gen V front & back animated sprites from [PokeAPI](https://pokeapi.co/)).
+- **12 Animated Pixel-Art & Cartoon Desktop Buddies**: 8 Pokemon (Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, and Squirtle Squad with black sunglasses) plus 4 classic characters (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
 - **Non-Intrusive Always-On-Top Overlay (Default)**:
   - **100% Click-Through & Scroll-Through**: Clicks, drags, text selection, and scrolling pass straight through the pet to apps underneath.
   - **Never Steals Focus**: Active editors, browsers, and terminals never lose keyboard focus.
@@ -41,9 +41,12 @@ A lightweight **Linux & macOS** desktop virtual-pet overlay using native per-pix
 | **Psyduck** | `psyduck` | `spawn-psyduck` | `spwan-psyduck` |
 | **Snorlax** | `snorlax` | `spawn-snorlax` | `spwan-snorlax`, `spawn-snoarlax`, `spwan-snoarlax` |
 | **Meowth** | `meowth` | `spawn-meowth` | `spwan-meowth` |
-| **Mew** | `mew` | `spawn-mew` | `spwan-mew` |
 | **Squirtle** *(black specs)* | `squirtle` | `spawn-squirtle` | `spwan-squirtle` |
-| **All 9 at once** | `--all` | `spawn-all` | `spwan-all` |
+| **Mario** | `mario` | `spawn-mario` | `spwan-mario` |
+| **Luigi** | `luigi` | `spawn-luigi` | `spwan-luigi`, `spawn-lugie`, `spwan-lugie` |
+| **Dexter** | `dexter` | `spawn-dexter` | `spwan-dexter` |
+| **Johnny Bravo** | `johnnybravo` | `spawn-johnnybravo` | `spawn-johnny-bravo`, `spawn-jhony-bravo` |
+| **All 12 at once** | `--all` | `spawn-all` | `spwan-all` |
 | **Stop pets** | `--stop [name]` | `stop-pokemon` | `stop-all` |
 
 ---
@@ -383,8 +386,11 @@ Desktop-PokemonPet/
     ├── psyduck.gif / psyduck_back.gif
     ├── snorlax.gif / snorlax_back.gif
     ├── meowth.gif / meowth_back.gif
-    ├── mew.gif / mew_back.gif
     ├── squirtle.gif / squirtle_back.gif
+    ├── mario.gif / mario_back.gif / mario_dance.gif / mario_jump.gif
+    ├── luigi.gif / luigi_back.gif / luigi_dance.gif / luigi_jump.gif
+    ├── dexter.gif / dexter_back.gif
+    ├── johnnybravo.gif / johnnybravo_back.gif / johnnybravo_dance.gif / johnnybravo_jump.gif
     └── poke-ball.png
 ```
 

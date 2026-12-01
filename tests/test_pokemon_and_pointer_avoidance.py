@@ -22,8 +22,9 @@ ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 
 
 class NewPokemonCatalogTests(unittest.TestCase):
-    def test_meowth_mew_and_squirtle_are_registered_with_commands_and_personalities(self):
-        for name in ("meowth", "mew", "squirtle"):
+    def test_meowth_and_squirtle_are_registered_with_commands_and_personalities(self):
+        self.assertNotIn("mew", main.POKEMON)
+        for name in ("meowth", "squirtle"):
             with self.subTest(pokemon=name):
                 self.assertIn(name, main.POKEMON)
                 front, back = main.POKEMON[name]
@@ -32,6 +33,130 @@ class NewPokemonCatalogTests(unittest.TestCase):
                 self.assertEqual(main.COMMAND_POKEMON[f"spawn-{name}"], name)
                 self.assertEqual(main.COMMAND_POKEMON[f"spwan-{name}"], name)
                 self.assertIn(name, animations.PERSONALITY_WEIGHTS)
+
+    def test_pokemon_signature_powers_trigger_on_mouse_direction_change(self):
+        expected_powers = {
+            "pikachu": "lightning",
+            "charmander": "fireball",
+            "meowth": "scratch",
+            "snorlax": "snore",
+            "squirtle": "watergun",
+            "psyduck": "psyduck_cry",
+            "bulbasaur": "razor_leaf",
+            "jigglypuff": "sing",
+        }
+        for name, expected_emote in expected_powers.items():
+            with self.subTest(pokemon=name):
+                ctx = animations.MotionContext(300.0, 300.0, 0.0, 0.0, 1200.0, 800.0)
+                with patch.object(animations, "random", random.Random(55)):
+                    director = animations.BehaviorDirector(name, ctx)
+                    # Autonomous roaming stays on movement/running behaviors.
+                    for _ in range(8):
+                        self.assertIn(ctx.behavior, animations.MOVEMENT_BEHAVIORS)
+                        director.pick_next_behavior()
+
+                    # Mouse nudge triggers signature power move before running in the new direction.
+                    px = (ctx.x + 64.0) - 35.0
+                    py = ctx.y + 64.0
+                    self.assertTrue(director.evade_pointer(px, py, canvas_size=128.0))
+                    self.assertEqual(ctx.behavior, "power_move")
+                    pose = director.step()
+                    self.assertEqual(pose.emote, expected_emote)
+                    frames = main.load_pil_frames(str(ASSETS_DIR / main.POKEMON[name][0]))
+                    canvas = main.composite_pose_image(frames[0][0], pose)
+                    self.assertEqual(canvas.size, (main.CANVAS_SIZE, main.CANVAS_SIZE))
+
+                    # Finishing power_move transitions immediately into running away (evade_pointer).
+                    for _ in range(animations.MOUSE_REACTION_TICKS["power_move"] - 1):
+                        director.step()
+                    self.assertEqual(ctx.behavior, "evade_pointer")
+                    self.assertGreater(ctx.dx, 0.0)
+
+    def test_classic_characters_are_registered_with_transparent_animated_gifs(self):
+        aliases = {
+            "mario": ("spawn-mario", "spwan-mario"),
+            "luigi": ("spawn-luigi", "spawn-lugie", "spwan-lugie"),
+            "dexter": ("spawn-dexter", "spwan-dexter"),
+            "johnnybravo": ("spawn-johnnybravo", "spawn-johnny-bravo", "spawn-jhony-bravo"),
+        }
+        for name, cmd_list in aliases.items():
+            with self.subTest(character=name):
+                self.assertIn(name, main.POKEMON)
+                self.assertIn(name, animations.PERSONALITY_WEIGHTS)
+                front, back = main.POKEMON[name][:2]
+                for fn in main.POKEMON[name]:
+                    path = ASSETS_DIR / fn
+                    self.assertTrue(path.is_file(), f"missing {fn}")
+                    with Image.open(path) as im:
+                        self.assertEqual(im.format, "GIF")
+                        frames = [f.convert("RGBA") for f in ImageSequence.Iterator(im)]
+                    self.assertGreaterEqual(len(frames), 3, f"{fn} should be animated")
+                    alpha = frames[0].getchannel("A")
+                    has_transparent = any(a < 128 for a in alpha.getdata())
+                    self.assertTrue(has_transparent, f"{fn} should have transparent background")
+                for cmd in cmd_list:
+                    self.assertEqual(main.COMMAND_POKEMON[cmd], name)
+
+    def test_mario_luigi_and_johnnybravo_trigger_jump_and_dance_on_mouse_direction_change(self):
+        expected_acts = {
+            "mario": ("jump", "dance", "brick_mushroom"),
+            "luigi": ("jump", "dance", "brick_1up"),
+            "johnnybravo": ("dance", "jump", "sparkle"),
+        }
+        for name, (first_act, second_act, jump_emote) in expected_acts.items():
+            with self.subTest(character=name):
+                self.assertEqual(len(main.POKEMON[name]), 4)
+                self.assertEqual(main.POKEMON[name][2], f"{name}_dance.gif")
+                self.assertEqual(main.POKEMON[name][3], f"{name}_jump.gif")
+
+                ctx = animations.MotionContext(300.0, 300.0, 0.0, 0.0, 1200.0, 800.0)
+                with patch.object(animations, "random", random.Random(101)):
+                    director = animations.BehaviorDirector(name, ctx)
+                    # Autonomous roaming stays on running ("sprint").
+                    for _ in range(4):
+                        self.assertEqual(ctx.behavior, "sprint")
+                        director.pick_next_behavior()
+
+                    # First mouse nudge triggers first signature action before running rightward.
+                    px = (ctx.x + 64.0) - 35.0
+                    py = ctx.y + 64.0
+                    self.assertTrue(director.evade_pointer(px, py, canvas_size=128.0))
+                    self.assertEqual(ctx.behavior, first_act)
+                    expected_first_ticks = (
+                        26
+                        if (first_act == "jump" and name in ("mario", "luigi"))
+                        else animations.MOUSE_REACTION_TICKS[first_act]
+                    )
+                    self.assertEqual(ctx.total_ticks, expected_first_ticks)
+                    poses = [director.step() for _ in range(expected_first_ticks)]
+                    self.assertEqual(poses[0].view, first_act)
+                    if first_act == "jump":
+                        self.assertEqual(poses[0].emote, jump_emote)
+                        frames = main.load_pil_frames(str(ASSETS_DIR / main.POKEMON[name][3]))
+                        for sample_idx in (2, 10, expected_first_ticks - 2):
+                            canvas = main.composite_pose_image(frames[0][0], poses[sample_idx])
+                            self.assertEqual(canvas.size, (main.CANVAS_SIZE, main.CANVAS_SIZE))
+                    self.assertEqual(ctx.behavior, "evade_pointer")
+                    self.assertGreater(ctx.dx, 0.0)
+
+                    # Second mouse nudge from opposite side triggers second signature action before running leftward.
+                    px2 = (ctx.x + 64.0) + 35.0
+                    self.assertTrue(director.evade_pointer(px2, ctx.y + 64.0, canvas_size=128.0))
+                    self.assertEqual(ctx.behavior, second_act)
+                    expected_second_ticks = (
+                        26
+                        if (second_act == "jump" and name in ("mario", "luigi"))
+                        else animations.MOUSE_REACTION_TICKS[second_act]
+                    )
+                    self.assertEqual(ctx.total_ticks, expected_second_ticks)
+                    second_pose = director.step()
+                    self.assertEqual(second_pose.view, second_act)
+                    if second_act == "jump":
+                        self.assertEqual(second_pose.emote, jump_emote)
+                    for _ in range(expected_second_ticks - 1):
+                        director.step()
+                    self.assertEqual(ctx.behavior, "evade_pointer")
+                    self.assertLess(ctx.dx, 0.0)
 
     def test_squirtle_front_sprite_has_black_specs_across_frames(self):
         with Image.open(ASSETS_DIR / "squirtle.gif") as im:
@@ -76,6 +201,9 @@ class PointerAvoidanceTests(unittest.TestCase):
         before_dist = math.hypot((ctx.x + 64.0) - px, (ctx.y + 64.0) - py)
 
         self.assertTrue(director.evade_pointer(px, py, canvas_size=128.0))
+        self.assertEqual(ctx.behavior, "power_move")
+        for _ in range(animations.MOUSE_REACTION_TICKS["power_move"]):
+            director.step()
         self.assertEqual(ctx.behavior, "evade_pointer")
         for _ in range(10):
             director.step()
@@ -85,7 +213,7 @@ class PointerAvoidanceTests(unittest.TestCase):
 
     def test_ignores_far_pointer(self):
         ctx = self.make_context(x=600.0, y=500.0)
-        director = animations.BehaviorDirector("mew", ctx)
+        director = animations.BehaviorDirector("pikachu", ctx)
         before_behavior = ctx.behavior
         self.assertFalse(director.evade_pointer(100.0, 100.0, canvas_size=128.0))
         self.assertEqual(ctx.behavior, before_behavior)
@@ -121,7 +249,7 @@ class PointerAvoidanceTests(unittest.TestCase):
         before_y = ctx.y
         self.assertTrue(director.evade_pointer(px, py, canvas_size=128.0))
 
-        for _ in range(25):
+        for _ in range(animations.MOUSE_REACTION_TICKS["power_move"] + 25):
             director.step()
             self.assertTrue(
                 animations.is_in_active_border(ctx.x, ctx.y, 61.0, 61.0),
@@ -131,19 +259,20 @@ class PointerAvoidanceTests(unittest.TestCase):
 
     def test_evade_in_top_left_corner_chooses_arm_away_from_pointer(self):
         ctx = self.make_context(x=20.0, y=20.0, left_max_x=61.0, top_max_y=61.0)
-        director = animations.BehaviorDirector("mew", ctx)
+        director = animations.BehaviorDirector("dexter", ctx)
         director.set_user_active(True)
 
-        # Pointer on the top band to the right of corner -> pet escapes down the left band.
+        # Pointer on the top band to the right of corner -> pet escapes down the left band after reaction.
         self.assertTrue(director.evade_pointer(150.0, 60.0, canvas_size=128.0))
-        self.assertGreater(ctx.dy, 0.0)
-        self.assertAlmostEqual(ctx.dx, 0.0)
+        self.assertIsNotNone(director._pending_evade)
+        self.assertGreater(director._pending_evade[1], 0.0)
+        self.assertAlmostEqual(director._pending_evade[0], 0.0)
 
-        # Pointer on the left band below corner -> pet escapes right along the top band.
+        # Pointer on the left band below corner -> pet escapes right along the top band after reaction.
         ctx.x, ctx.y = 20.0, 20.0
         self.assertTrue(director.evade_pointer(60.0, 150.0, canvas_size=128.0))
-        self.assertGreater(ctx.dx, 0.0)
-        self.assertAlmostEqual(ctx.dy, 0.0)
+        self.assertGreater(director._pending_evade[0], 0.0)
+        self.assertAlmostEqual(director._pending_evade[1], 0.0)
 
     def test_respects_roaming_disabled_reduced_motion_and_interaction_disabled(self):
         for flag in ("roaming_enabled", "interaction_enabled"):
@@ -200,8 +329,8 @@ class WaylandAndHiDPIDodgeTests(unittest.TestCase):
         def drive_gtk():
             active_ticks = 0
             fired_motion = False
-            for _ in range(160):
-                if not callbacks or active_ticks >= 12:
+            for _ in range(260):
+                if not callbacks or active_ticks >= 42:
                     break
                 interval, callback = callbacks.popleft()
                 if interval == 120:

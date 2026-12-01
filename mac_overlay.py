@@ -67,11 +67,22 @@ def run_mac_pet_window(
     settings = default_config() if config is None else config
     interactive = interactive and settings["interaction_enabled"]
 
-    front_file, back_file = pokemon_map[pokemon_name]
+    sprite_entry = pokemon_map[pokemon_name]
+    front_file, back_file = sprite_entry[0], sprite_entry[1]
+    dance_file = sprite_entry[2] if len(sprite_entry) > 2 else None
+    jump_file = sprite_entry[3] if len(sprite_entry) > 3 else None
     front_frames = load_pil_frames(os.path.join(assets_dir, front_file))
     back_path = os.path.join(assets_dir, back_file)
     back_frames = (
         load_pil_frames(back_path) if os.path.isfile(back_path) else front_frames
+    )
+    dance_path = os.path.join(assets_dir, dance_file) if dance_file else None
+    dance_frames = (
+        load_pil_frames(dance_path) if dance_path and os.path.isfile(dance_path) else None
+    )
+    jump_path = os.path.join(assets_dir, jump_file) if jump_file else None
+    jump_frames = (
+        load_pil_frames(jump_path) if jump_path and os.path.isfile(jump_path) else None
     )
     ball_frames = load_pil_frames(os.path.join(assets_dir, "poke-ball.png"))
 
@@ -209,11 +220,20 @@ def run_mac_pet_window(
         | AppKit.NSWindowCollectionBehaviorFullScreenAuxiliary
     )
 
+    def frames_for_view(view: str):
+        if view == "jump" and jump_frames is not None:
+            return jump_frames
+        if view == "dance" and dance_frames is not None:
+            return dance_frames
+        if view == "back":
+            return back_frames
+        return front_frames
+
     def render_current_frame(pose: Pose):
         if state["is_withdrawn"]:
             state["current_nsimage"] = ball_nsimage
             return
-        frames = back_frames if pose.view == "back" else front_frames
+        frames = frames_for_view(pose.view)
         if pose.view != state["last_view"]:
             state["frame_idx"] = state["frame_idx"] % len(frames)
             state["frame_elapsed_ms"] = 0.0
@@ -439,7 +459,7 @@ def run_mac_pet_window(
 
             state["pose"] = pose
 
-            frames = back_frames if pose.view == "back" else front_frames
+            frames = frames_for_view(pose.view)
             state["frame_idx"], state["frame_elapsed_ms"] = advance_sprite_frames(
                 frames,
                 state["frame_idx"],
