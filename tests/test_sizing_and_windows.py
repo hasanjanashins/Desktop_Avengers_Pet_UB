@@ -22,37 +22,36 @@ ASSETS_DIR = ROOT_DIR / "assets"
 
 
 class CharacterWidgetSizingTests(unittest.TestCase):
-    def test_mario_luigi_snorlax_bigger_than_pokemon_and_johnnybravo_biggest(self):
-        standard_pokemon = (
-            "pikachu",
-            "bulbasaur",
-            "jigglypuff",
-            "meowth",
-            "squirtle",
+    def test_mario_luigi_hulk_bigger_than_standard_avengers_and_johnnybravo_biggest(self):
+        standard_avengers = (
+            "ironman",
+            "captainamerica",
+            "thor",
+            "spiderman",
+            "blackwidow",
+            "hawkeye",
+            "doctorstrange",
+            "blackpanther",
+            "scarletwitch",
+            "dexter",
         )
-        std_sizes = {main.get_widget_dimensions(p) for p in standard_pokemon}
+        std_sizes = {main.get_widget_dimensions(p) for p in standard_avengers}
         self.assertEqual(std_sizes, {(main.CANVAS_SIZE, main.BASE_SPRITE_SIZE)})
 
         std_canvas, std_sprite = main.CANVAS_SIZE, main.BASE_SPRITE_SIZE
-        for smaller in ("psyduck", "charmander"):
-            with self.subTest(character=smaller):
-                c_size, s_size = main.get_widget_dimensions(smaller)
-                self.assertLess(c_size, std_canvas)
-                self.assertLess(s_size, std_sprite)
-
-        for bigger in ("mario", "luigi", "snorlax"):
+        for bigger in ("mario", "luigi", "hulk"):
             with self.subTest(character=bigger):
                 c_size, s_size = main.get_widget_dimensions(bigger)
                 self.assertGreater(c_size, std_canvas)
                 self.assertGreater(s_size, std_sprite)
 
-        # Snorlax is bigger than Mario/Luigi, and Johnny Bravo remains the biggest widget overall.
+        # Hulk is bigger than Mario/Luigi, and Johnny Bravo remains the biggest widget overall.
         self.assertGreater(
-            main.get_widget_dimensions("snorlax")[0],
+            main.get_widget_dimensions("hulk")[0],
             main.get_widget_dimensions("mario")[0],
         )
         self.assertGreater(
-            main.get_widget_dimensions("snorlax")[1],
+            main.get_widget_dimensions("hulk")[1],
             main.get_widget_dimensions("mario")[1],
         )
 
@@ -66,12 +65,15 @@ class CharacterWidgetSizingTests(unittest.TestCase):
 
     def test_composite_pose_image_scales_to_character_canvas_with_cartoon_emotes(self):
         cases = (
-            ("psyduck", "psyduck_cry", 0.50),
-            ("charmander", "fireball", 0.52),
-            ("pikachu", "lightning", 0.50),
+            ("ironman", "repulsor", 0.50),
+            ("captainamerica", "shield_throw", 0.52),
+            ("thor", "mjolnir_thunder", 0.50),
+            ("hulk", "hulk_smash", 0.58),
+            ("spiderman", "web_shot", 0.55),
+            ("doctorstrange", "eldritch_magic", 0.50),
+            ("scarletwitch", "chaos_magic", 0.50),
             ("mario", "brick_mushroom", 0.85),
             ("luigi", "brick_1up", 0.85),
-            ("snorlax", "snore", 0.45),
             ("johnnybravo", "heart", 0.45),
         )
         for name, emote, prog in cases:

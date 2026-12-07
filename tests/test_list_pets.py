@@ -49,7 +49,7 @@ class ListPetsTests(unittest.TestCase):
     def test_preserves_existing_pet_state(self):
         pids = self.state / "poke-deskbuddy" / "pids"
         pids.mkdir(parents=True)
-        marker = pids / "pikachu.fixture.pid"
+        marker = pids / "ironman.fixture.pid"
         marker.write_bytes(b"existing state")
         before = list(self.state.rglob("*"))
 
@@ -58,7 +58,7 @@ class ListPetsTests(unittest.TestCase):
         self.assertEqual(marker.read_bytes(), b"existing state")
 
     def test_conflicts_are_usage_errors_without_creating_state(self):
-        for conflict in ("pikachu", "--all", "--interactive", "--stop", "--check-assets"):
+        for conflict in ("ironman", "--all", "--interactive", "--stop", "--check-assets"):
             with self.subTest(conflict=conflict):
                 result = self.cli(str(SCRIPT), "--list-pets", conflict)
                 self.assertEqual(result.returncode, 2, result)
@@ -74,7 +74,7 @@ class ListPetsTests(unittest.TestCase):
 
     def test_alias_can_list_without_assets_or_desktop_imports(self):
         # Copy only the entry point: no bundled sprites or rendering modules.
-        alias = self.root / "spawn-pikachu"
+        alias = self.root / "spawn-ironman"
         shutil.copyfile(SCRIPT, alias)
         probe = dedent("""\
             import runpy

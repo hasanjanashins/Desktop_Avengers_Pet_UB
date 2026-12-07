@@ -10,11 +10,11 @@ A lightweight **Linux, macOS & Windows** desktop virtual-pet overlay using nativ
   - **Linux**: GTK3 32-bit RGBA visual + undecorated window + transparent CSS + X11/XWayland `XFixes` click-through.
   - **macOS**: Native `NSPanel` (`NSWindowStyleMaskBorderless`, `opaque=False`, `clearColor`, `hasShadow=False`, `ignoresMouseEvents=True`, `NSApplicationActivationPolicyAccessory`).
   - **Windows 10 / 11**: Native Win32 32-bit premultiplied BGRA layered window (`WS_EX_LAYERED` + `UpdateLayeredWindow`, `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, `WS_EX_NOACTIVATE`, `WS_EX_TRANSPARENT`) using Python's built-in `ctypes` + Pillow (no heavy GUI framework required).
-- **12 Animated Desktop Buddies with Proportional Widget Sizing**:
-  - **8 Pokemon** (Pikachu, Bulbasaur, Charmander, Jigglypuff, Psyduck, Snorlax, Meowth, and Squirtle Squad with black sunglasses) plus **4 classic characters** (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
-  - **Scaled Widget Sizes**: **Psyduck** and **Charmander** are compact (`110×110` canvas), standard Pokemon use `128×128`, **Mario** and **Luigi** are larger (`154×154`), **Snorlax** is extra big (`172×172`), and **Johnny Bravo** is the biggest widget (`192×192`).
+- **14 Animated Desktop Buddies with Proportional Widget Sizing**:
+  - **10 Avengers Superheroes** (Iron Man, Captain America, Thor, Hulk, Spider-Man, Black Widow, Hawkeye, Doctor Strange, Black Panther, and Scarlet Witch) plus **4 classic characters** (**Mario**, **Luigi**, **Dexter**, and **Johnny Bravo**).
+  - **Scaled Widget Sizes**: Standard Avengers & Dexter use `128×128`, **Mario** and **Luigi** are larger (`154×154`), **Hulk** is extra big (`172×172`), and **Johnny Bravo** is the biggest widget (`192×192`).
 - **Cel-Shaded Cartoon Action & Power Animations**:
-  - Smooth 4×-supersampled cartoon animations triggered on mouse-driven direction changes: Pikachu lightning bolts, Charmander fireballs, Meowth curved claw slashes, Snorlax snore bubble & `Z`s, Squirtle water gun, Psyduck psychic rings & teardrops, Bulbasaur spinning razor leaves, Jigglypuff musical notes, Johnny Bravo dance/jump, and Mario/Luigi jumping to bonk a `?` Question Block that pops out a **Super Mushroom** / **1-Up Mushroom**.
+  - Smooth 4×-supersampled cartoon animations triggered on mouse-driven direction changes: Iron Man repulsor blasts, Captain America shield throws, Thor Mjolnir & Asgardian lightning, Hulk ground smash & shockwaves, Spider-Man web shots, Black Widow widow's bite darts, Hawkeye arrow volleys, Doctor Strange spinning Tao Mandala rings, Black Panther vibranium claw slashes, Scarlet Witch chaos magic wisps, Johnny Bravo dance/jump, and Mario/Luigi jumping to bonk a `?` Question Block that pops out a **Super Mushroom** / **1-Up Mushroom**.
 - **Non-Intrusive Always-On-Top Overlay (Default)**:
   - **100% Click-Through & Scroll-Through**: Clicks, drags, text selection, and scrolling pass straight through the pet to apps underneath.
   - **Never Steals Focus**: Active editors, browsers, and terminals never lose keyboard focus.
@@ -33,24 +33,26 @@ A lightweight **Linux, macOS & Windows** desktop virtual-pet overlay using nativ
 
 ---
 
-## Available Pokemon
+## Available Buddies
 
-| Pokemon | CLI Argument | Primary Command | Aliases |
+| Character | CLI Argument | Primary Command | Aliases |
 | :--- | :--- | :--- | :--- |
-| **Pikachu** *(default)* | `pikachu` | `spawn-pikachu` | `spwan-pikachu` |
-| **Bulbasaur** | `bulbasaur` | `spawn-bulbasaur` | `spwan-bulbasaur` |
-| **Charmander** | `charmander` | `spawn-charmander` | `spwan-charmander`, `spwan-charmender` |
-| **Jigglypuff** | `jigglypuff` | `spawn-jigglypuff` | `spwan-jigglypuff`, `spwan-giglipuff` |
-| **Psyduck** | `psyduck` | `spawn-psyduck` | `spwan-psyduck` |
-| **Snorlax** | `snorlax` | `spawn-snorlax` | `spwan-snorlax`, `spawn-snoarlax`, `spwan-snoarlax` |
-| **Meowth** | `meowth` | `spawn-meowth` | `spwan-meowth` |
-| **Squirtle** *(black specs)* | `squirtle` | `spawn-squirtle` | `spwan-squirtle` |
+| **Iron Man** *(default)* | `ironman` | `spawn-ironman` | `spawn-iron-man`, `spwan-ironman`, `spwan-iron-man` |
+| **Captain America** | `captainamerica` | `spawn-captainamerica` | `spawn-captain-america`, `spawn-cap`, `spwan-captainamerica`, `spwan-captain-america` |
+| **Thor** | `thor` | `spawn-thor` | `spwan-thor` |
+| **Hulk** | `hulk` | `spawn-hulk` | `spwan-hulk` |
+| **Spider-Man** | `spiderman` | `spawn-spiderman` | `spawn-spider-man`, `spwan-spiderman`, `spwan-spider-man` |
+| **Black Widow** | `blackwidow` | `spawn-blackwidow` | `spawn-black-widow`, `spwan-blackwidow`, `spwan-black-widow` |
+| **Hawkeye** | `hawkeye` | `spawn-hawkeye` | `spawn-hawk-eye`, `spwan-hawkeye` |
+| **Doctor Strange** | `doctorstrange` | `spawn-doctorstrange` | `spawn-doctor-strange`, `spawn-drstrange`, `spawn-dr-strange`, `spwan-doctorstrange`, `spwan-doctor-strange` |
+| **Black Panther** | `blackpanther` | `spawn-blackpanther` | `spawn-black-panther`, `spwan-blackpanther`, `spwan-black-panther` |
+| **Scarlet Witch** | `scarletwitch` | `spawn-scarletwitch` | `spawn-scarlet-witch`, `spwan-scarletwitch`, `spwan-scarlet-witch` |
 | **Mario** | `mario` | `spawn-mario` | `spwan-mario` |
 | **Luigi** | `luigi` | `spawn-luigi` | `spwan-luigi`, `spawn-lugie`, `spwan-lugie` |
 | **Dexter** | `dexter` | `spawn-dexter` | `spwan-dexter` |
 | **Johnny Bravo** | `johnnybravo` | `spawn-johnnybravo` | `spawn-johnny-bravo`, `spawn-jhony-bravo` |
-| **All 12 at once** | `--all` | `spawn-all` | `spwan-all` |
-| **Stop pets** | `--stop [name]` | `stop-pokemon` | `stop-all` |
+| **All 14 at once** | `--all` | `spawn-all` | `spwan-all` |
+| **Stop buddies** | `--stop [name]` | `stop-pokemon` | `stop-all` |
 
 ---
 
@@ -146,13 +148,15 @@ install-windows.bat
 
 After installation finishes, **open a new PowerShell or Command Prompt window** so the updated User `PATH` takes effect, then run:
 ```powershell
-spawn-pikachu
+spawn-ironman
+spawn-captainamerica
+spawn-thor
+spawn-hulk
+spawn-spiderman
 spawn-mario
-spawn-luigi
-spawn-snorlax
 spawn-johnny-bravo
 
-# Launch all 12 buddies at once
+# Launch all 14 buddies at once
 spawn-all
 
 # Stop running buddies
@@ -216,14 +220,14 @@ The [persistent JSON settings file](#persistent-pet-configuration) survives rein
 ### Launch as Non-Intrusive Overlays (Default)
 
 ```bash
-spawn-pikachu
-spawn-bulbasaur
-spawn-charmander
-spawn-jigglypuff
-spawn-psyduck
-spawn-snorlax
+spawn-ironman
+spawn-captainamerica
+spawn-thor
+spawn-hulk
+spawn-spiderman
+spawn-doctorstrange
 
-# Launch all 6 Pokemon at once
+# Launch all 14 buddies at once
 spawn-all
 ```
 
@@ -235,10 +239,10 @@ stop-pokemon
 # or
 stop-all
 
-# Stop a specific Pokemon
-stop-pokemon psyduck
+# Stop a specific buddy
+stop-pokemon ironman
 # or
-spawn-psyduck --stop
+spawn-ironman --stop
 ```
 
 ### Interactive Mode
@@ -246,7 +250,7 @@ spawn-psyduck --stop
 Pass `--interactive` to enable direct mouse interaction (still borderless and transparent):
 
 ```bash
-spawn-psyduck --interactive
+spawn-ironman --interactive
 spawn-all --interactive
 ```
 
@@ -449,7 +453,7 @@ does not repair or remove it. `--list-pets`, `--check-assets`, and
     ```powershell
     powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
     ```
-- **`spawn-pikachu` is not recognized after installing**:
+- **`spawn-ironman` is not recognized after installing**:
   - Open a **new** PowerShell or Command Prompt window so Windows reloads your updated User `PATH`, and verify `%LOCALAPPDATA%\PokeDeskBuddy\bin` exists.
 - **Pet does not appear on screen or closes immediately**:
   - Run in foreground debug mode to view any Python errors directly:

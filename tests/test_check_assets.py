@@ -79,15 +79,15 @@ class CheckAssetsTests(unittest.TestCase):
 
     def test_corrupt_gif_and_png_are_both_reported(self):
         assets = self.copy_app()
-        for name in ("bulbasaur_back.gif", "poke-ball.png"):
+        for name in ("captainamerica_back.gif", "poke-ball.png"):
             (assets / name).write_bytes(b"not an image")
         self.assert_invalid(
-            self.cli("--check-assets", project=self.app), "bulbasaur_back.gif", "poke-ball.png"
+            self.cli("--check-assets", project=self.app), "captainamerica_back.gif", "poke-ball.png"
         )
 
     def test_gif_with_truncated_second_frame_is_invalid(self):
         assets = self.copy_app()
-        path = assets / "pikachu.gif"
+        path = assets / "ironman.gif"
         Image.new("RGB", (16, 16), "red").save(
             path, save_all=True, append_images=[Image.new("RGB", (16, 16), "blue")]
         )
@@ -100,7 +100,7 @@ class CheckAssetsTests(unittest.TestCase):
 
     def test_malformed_gif_extension_is_reported_without_a_traceback(self):
         assets = self.copy_app()
-        path = assets / "bulbasaur.gif"
+        path = assets / "captainamerica.gif"
         path.write_bytes(path.read_bytes()[:-1] + b"!\xf9\x01\x01\x00;")
         self.assert_invalid(self.cli("--check-assets", project=self.app), path.name)
 
@@ -113,13 +113,13 @@ class CheckAssetsTests(unittest.TestCase):
     def test_valid_image_in_wrong_format_is_invalid(self):
         assets = self.copy_app()
         path = assets / "poke-ball.png"
-        shutil.copyfile(assets / "pikachu.gif", path)
+        shutil.copyfile(assets / "ironman.gif", path)
         self.assert_invalid(self.cli("--check-assets", project=self.app), path.name)
 
     def test_permission_error_is_reported_and_other_assets_are_checked(self):
         assets = self.copy_app()
         (assets / "poke-ball.png").unlink()
-        denied = assets / "pikachu.gif"
+        denied = assets / "ironman.gif"
         real_open = open
 
         def open_fixture(path, *args, **kwargs):
@@ -137,13 +137,13 @@ class CheckAssetsTests(unittest.TestCase):
             result = main.check_assets()
         self.assertEqual(result, 1)
         self.assertEqual(stdout.getvalue(), "")
-        self.assertIn("pikachu.gif: [Errno 13]", stderr.getvalue())
+        self.assertIn("ironman.gif: [Errno 13]", stderr.getvalue())
         self.assertIn("poke-ball.png:", stderr.getvalue())
 
     def test_existing_pet_state_is_unchanged(self):
         pids = self.state / "poke-deskbuddy" / "pids"
         pids.mkdir(parents=True)
-        marker = pids / "pikachu.fixture.pid"
+        marker = pids / "ironman.fixture.pid"
         marker.write_bytes(b"existing state")
         before = list(self.state.rglob("*"))
         result = self.cli("--check-assets")
@@ -152,7 +152,7 @@ class CheckAssetsTests(unittest.TestCase):
         self.assertEqual(marker.read_bytes(), b"existing state")
 
     def test_launch_and_stop_conflicts_are_usage_errors(self):
-        for arg in ("pikachu", "--all", "--interactive", "--stop"):
+        for arg in ("ironman", "--all", "--interactive", "--stop"):
             with self.subTest(arg=arg):
                 result = self.cli("--check-assets", arg)
                 self.assertEqual(result.returncode, 2, result)
@@ -164,7 +164,7 @@ class CheckAssetsTests(unittest.TestCase):
         self.assertEqual(help_result.returncode, 0, help_result)
         for flag in ("--all", "--interactive", "--stop", "--check-assets"):
             self.assertIn(flag, help_result.stdout)
-        for args, label in ((("--stop",), "all"), (("pikachu", "--stop"), "pikachu")):
+        for args, label in ((("--stop",), "all"), (("ironman", "--stop"), "ironman")):
             with self.subTest(args=args):
                 result = self.cli(*args)
                 self.assertEqual(result.returncode, 0, result)

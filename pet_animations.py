@@ -436,19 +436,21 @@ def animate_look_around(ctx: MotionContext) -> Tuple[Pose, bool]:
 
 
 POKEMON_POWER_MOVES: Dict[str, str] = {
-    "pikachu": "lightning",
-    "charmander": "fireball",
-    "meowth": "scratch",
-    "snorlax": "snore",
-    "squirtle": "watergun",
-    "psyduck": "psyduck_cry",
-    "bulbasaur": "razor_leaf",
-    "jigglypuff": "sing",
+    "ironman": "repulsor",
+    "captainamerica": "shield_throw",
+    "thor": "mjolnir_thunder",
+    "hulk": "hulk_smash",
+    "spiderman": "web_shot",
+    "blackwidow": "widow_bite",
+    "hawkeye": "arrow_volley",
+    "doctorstrange": "eldritch_magic",
+    "blackpanther": "vibranium_slash",
+    "scarletwitch": "chaos_magic",
 }
 
 
 def animate_power_move(ctx: MotionContext) -> Tuple[Pose, bool]:
-    """Play a Pokemon's signature power gesture with custom body motion and pixel VFX."""
+    """Play an Avenger's signature power gesture with custom body motion and cel-shaded VFX."""
     ctx.dx = 0.0
     ctx.dy = 0.0
     ctx.view = "front"
@@ -464,86 +466,127 @@ def animate_power_move(ctx: MotionContext) -> Tuple[Pose, bool]:
     tilt_deg = 0.0
     frame_speed = 1.35
 
-    if power == "lightning":
-        # Crouch-charge buzz then electric surge
-        if t < 0.3:
-            c = t / 0.3
-            scale_x = 1.0 + 0.08 * c
-            scale_y = 1.0 - 0.08 * c
-            offset_x = math.sin(ctx.tick * 2.1) * 2.5
-        else:
-            offset_x = math.sin(ctx.tick * 2.6) * 3.0
-            offset_y = -abs(math.sin((t - 0.3) * math.pi * 2.5)) * 7.0
-            scale_x = 0.96
-            scale_y = 1.06
-            frame_speed = 1.8
-    elif power == "fireball":
-        # Lean back inhale -> lunge forward spitting fireballs
+    if power == "repulsor":
+        # Hover-charge then palm-repulsor recoil brace
         if t < 0.25:
             p = t / 0.25
-            tilt_deg = -sign * 9.0 * p
-            offset_x = -sign * 4.0 * p
-            scale_x, scale_y = 0.94, 1.06
+            offset_y = -4.0 * p
+            tilt_deg = -sign * 6.0 * p
+            scale_x, scale_y = 0.96, 1.04
         else:
-            p = (t - 0.25) / 0.75
-            recoil = math.sin(p * math.pi * 2.0)
-            tilt_deg = sign * (7.0 + recoil * 3.0)
-            offset_x = sign * (6.0 + recoil * 2.5)
-            offset_y = -abs(recoil) * 4.0
+            buzz = math.sin(ctx.tick * 1.9)
+            offset_x = -sign * (3.5 + buzz * 1.2)
+            offset_y = -5.0 + buzz * 1.5
+            tilt_deg = -sign * (5.0 + buzz * 2.0)
             frame_speed = 1.65
-    elif power == "scratch":
-        # Double rapid claw-slash lunges forward
+    elif power == "shield_throw":
+        # Wind-up twist back -> forward shield sling & catch follow-through
+        if t < 0.22:
+            p = t / 0.22
+            tilt_deg = -sign * 13.0 * p
+            offset_x = -sign * 4.5 * p
+        elif t < 0.72:
+            p = (t - 0.22) / 0.50
+            swing = math.sin(min(1.0, p * 2.0) * math.pi * 0.5)
+            tilt_deg = sign * 11.0 * swing
+            offset_x = sign * 6.0 * swing
+            offset_y = -math.sin(p * math.pi) * 4.5
+            frame_speed = 1.6
+        else:
+            p = (t - 0.72) / 0.28
+            tilt_deg = sign * 6.0 * (1.0 - p)
+            offset_x = -sign * 2.5 * math.sin(p * math.pi)
+    elif power == "mjolnir_thunder":
+        # Leap skyward summoning thunder, then slam down with lightning
+        if t < 0.38:
+            p = t / 0.38
+            offset_y = -math.sin(p * math.pi * 0.5) * 14.0
+            tilt_deg = -sign * 8.0 * p
+            scale_x, scale_y = 0.95, 1.07
+        else:
+            p = (t - 0.38) / 0.62
+            drop = max(0.0, 1.0 - p * 3.0)
+            offset_y = -drop * 14.0
+            offset_x = math.sin(ctx.tick * 2.4) * 2.8
+            scale_x = 1.08 if p < 0.3 else 1.0
+            scale_y = 0.92 if p < 0.3 else 1.0
+            frame_speed = 1.85
+    elif power == "hulk_smash":
+        # Heavy leap up followed by seismic ground slam and quake tremor
+        if t < 0.35:
+            p = t / 0.35
+            offset_y = -math.sin(p * math.pi * 0.5) * 16.0
+            scale_x, scale_y = 0.94, 1.08
+        elif t < 0.52:
+            p = (t - 0.35) / 0.17
+            offset_y = -(1.0 - p) * 16.0
+            scale_x, scale_y = 1.0 + 0.16 * p, 1.0 - 0.14 * p
+        else:
+            decay = max(0.0, 1.0 - (t - 0.52) / 0.48)
+            offset_x = math.sin(ctx.tick * 2.8) * 4.2 * decay
+            offset_y = abs(math.sin(ctx.tick * 2.2)) * 2.0 * decay
+            scale_x = 1.0 + 0.10 * decay
+            scale_y = 1.0 - 0.08 * decay
+            frame_speed = 1.5
+    elif power == "web_shot":
+        # Agile spider-crouch then crisp wrist-flick thwip lunge
+        if t < 0.20:
+            p = t / 0.20
+            scale_x, scale_y = 1.0 + 0.10 * p, 1.0 - 0.10 * p
+            offset_y = 2.0 * p
+        else:
+            p = (t - 0.20) / 0.80
+            lunge = math.sin(min(1.0, p * 1.6) * math.pi)
+            offset_x = sign * lunge * 6.5
+            offset_y = -lunge * 5.0
+            tilt_deg = sign * lunge * 10.0
+            frame_speed = 1.75
+    elif power == "widow_bite":
+        # Acrobatic flip-dash hop firing twin electric wrist blasts
+        hop = abs(math.sin(t * math.pi * 2.0))
+        offset_x = sign * math.sin(t * math.pi) * 6.0
+        offset_y = -hop * 7.5
+        tilt_deg = sign * math.sin(t * math.pi * 2.0) * 11.0
+        frame_speed = 1.8
+    elif power == "arrow_volley":
+        # Draw bow back steadily, then snap release recoil
+        if t < 0.32:
+            p = t / 0.32
+            offset_x = -sign * 4.5 * p
+            tilt_deg = -sign * 7.0 * p
+            scale_x, scale_y = 0.96, 1.04
+        else:
+            p = (t - 0.32) / 0.68
+            snap = math.sin(min(1.0, p * 2.4) * math.pi)
+            offset_x = sign * snap * 4.5
+            tilt_deg = sign * snap * 6.0
+            frame_speed = 1.6
+    elif power == "eldritch_magic":
+        # Mystic levitating hover sway conjuring spinning mandalas
+        sway = math.sin(ctx.tick * 0.26)
+        offset_y = -4.5 - math.sin(t * math.pi) * 4.0
+        offset_x = sway * 2.5
+        tilt_deg = sway * 5.5
+        frame_speed = 1.3
+    elif power == "vibranium_slash":
+        # Fierce pounce and double vibranium claw swipe
         slash_wave = math.sin(t * math.pi * 4.0)
         lunge = max(0.0, slash_wave)
-        offset_x = sign * lunge * 9.0
-        offset_y = -abs(slash_wave) * 6.5
-        tilt_deg = sign * slash_wave * 11.0
+        offset_x = sign * lunge * 9.5
+        offset_y = -abs(slash_wave) * 7.0
+        tilt_deg = sign * slash_wave * 12.0
         scale_x = 1.0 + lunge * 0.08
         scale_y = 1.0 - lunge * 0.05
         frame_speed = 1.9
-    elif power == "snore":
-        # Deep sleepy belly-breathing squash-stretch
-        breath = math.sin(ctx.tick * 0.13)
-        offset_y = breath * 2.2
-        scale_x = 1.0 + breath * 0.08
-        scale_y = 1.0 - breath * 0.07
-        tilt_deg = breath * 2.5
-        frame_speed = 0.35
-    elif power == "watergun":
-        # Quick gulp back then braced recoil blast
-        if t < 0.20:
-            p = t / 0.20
-            offset_x = -sign * 4.0 * p
-            scale_x, scale_y = 1.08, 0.93
-        else:
-            jitter = math.sin(ctx.tick * 1.6)
-            offset_x = -sign * (3.0 + jitter * 1.5)
-            tilt_deg = -sign * (5.0 + jitter * 2.0)
-            scale_x = 1.03
-            scale_y = 0.97
-            frame_speed = 1.5
-    elif power == "psyduck_cry":
-        # Frantic head-clutching tremble, tilt & tiny panic hops
-        offset_x = math.sin(ctx.tick * 1.5) * 3.5
-        offset_y = -abs(math.sin(ctx.tick * 0.65)) * 5.0
-        tilt_deg = math.sin(ctx.tick * 0.85) * 11.0
-        scale_x = 1.0 + math.sin(ctx.tick * 0.9) * 0.06
-        scale_y = 1.0 - math.sin(ctx.tick * 0.9) * 0.06
-        frame_speed = 1.6
-    elif power == "razor_leaf":
-        # Energetic head-whip launching spinning leaves
-        whip = math.sin(t * math.pi * 4.0)
-        offset_x = sign * whip * 4.5
-        offset_y = -abs(whip) * 5.5
-        tilt_deg = whip * 9.0
-        frame_speed = 1.6
-    elif power == "sing":
-        # Rhythmic singing sway
-        sway = math.sin(ctx.tick * 0.26)
-        offset_x = sway * 3.5
-        offset_y = -abs(sway) * 4.5
-        tilt_deg = sway * 8.0
-        frame_speed = 1.2
+    elif power == "chaos_magic":
+        # Floating chaos-magic surge with rhythmic levitation pulse
+        pulse = math.sin(ctx.tick * 0.32)
+        offset_y = -5.5 - math.sin(t * math.pi) * 5.0 + pulse * 1.5
+        offset_x = math.cos(ctx.tick * 0.22) * 2.5
+        tilt_deg = pulse * 7.0
+        scale_x = 1.0 + 0.04 * pulse
+        scale_y = 1.0 - 0.04 * pulse
+        frame_speed = 1.45
 
     pose = Pose(
         view="front",
@@ -921,47 +964,57 @@ MOVEMENT_BEHAVIORS = ("walk", "sprint", "depth_walk")
 PLAYFUL_BEHAVIORS = ("happy_hop", "spin_dance", "look_around", "wiggle_play", "cozy_nap", "power_move")
 HOVER_REACTIONS = ("happy_hop", "spin_dance", "wiggle_play", "power_move")
 
-# Per-Pokemon personality weights (every behavior stays possible for unpredictability!)
+# Per-character personality weights (every behavior stays possible for unpredictability!)
 PERSONALITY_WEIGHTS: Dict[str, Dict[str, float]] = {
-    "pikachu": {
-        "walk": 2.2, "sprint": 2.4, "depth_walk": 2.2, "power_move": 3.2,
-        "happy_hop": 2.2, "spin_dance": 1.6, "look_around": 1.2,
-        "wiggle_play": 1.8, "cozy_nap": 0.7,
+    "ironman": {
+        "walk": 2.1, "sprint": 2.7, "depth_walk": 2.3, "power_move": 3.4,
+        "happy_hop": 1.8, "spin_dance": 1.6, "look_around": 1.4,
+        "wiggle_play": 1.5, "cozy_nap": 0.6,
     },
-    "bulbasaur": {
-        "walk": 2.5, "sprint": 1.4, "depth_walk": 2.4, "power_move": 3.0,
-        "happy_hop": 1.6, "spin_dance": 1.2, "look_around": 1.8,
-        "wiggle_play": 1.4, "cozy_nap": 1.5,
+    "captainamerica": {
+        "walk": 2.5, "sprint": 2.2, "depth_walk": 2.3, "power_move": 3.2,
+        "happy_hop": 1.7, "spin_dance": 1.3, "look_around": 1.8,
+        "wiggle_play": 1.4, "cozy_nap": 0.8,
     },
-    "charmander": {
-        "walk": 2.2, "sprint": 2.2, "depth_walk": 2.4, "power_move": 3.2,
-        "happy_hop": 2.0, "spin_dance": 1.8, "look_around": 1.3,
-        "wiggle_play": 1.6, "cozy_nap": 0.9,
+    "thor": {
+        "walk": 2.1, "sprint": 2.1, "depth_walk": 2.0, "power_move": 3.6,
+        "happy_hop": 1.9, "spin_dance": 1.5, "look_around": 1.4,
+        "wiggle_play": 1.5, "cozy_nap": 0.9,
     },
-    "jigglypuff": {
-        "walk": 2.0, "sprint": 1.3, "depth_walk": 2.0, "power_move": 3.0,
-        "happy_hop": 2.0, "spin_dance": 2.2, "look_around": 1.2,
-        "wiggle_play": 2.5, "cozy_nap": 1.8,
+    "hulk": {
+        "walk": 2.2, "sprint": 1.6, "depth_walk": 2.1, "power_move": 3.8,
+        "happy_hop": 1.8, "spin_dance": 0.9, "look_around": 1.5,
+        "wiggle_play": 1.2, "cozy_nap": 1.6,
     },
-    "psyduck": {
-        "walk": 2.2, "sprint": 1.2, "depth_walk": 2.2, "power_move": 3.4,
-        "happy_hop": 1.5, "spin_dance": 2.2, "look_around": 2.5,
-        "wiggle_play": 2.0, "cozy_nap": 1.4,
+    "spiderman": {
+        "walk": 2.0, "sprint": 2.8, "depth_walk": 2.2, "power_move": 3.3,
+        "happy_hop": 2.7, "spin_dance": 2.2, "look_around": 1.9,
+        "wiggle_play": 2.2, "cozy_nap": 0.6,
     },
-    "snorlax": {
-        "walk": 2.0, "sprint": 0.7, "depth_walk": 2.0, "power_move": 3.6,
-        "happy_hop": 1.2, "spin_dance": 1.0, "look_around": 1.6,
-        "wiggle_play": 1.3, "cozy_nap": 3.0,
+    "blackwidow": {
+        "walk": 2.3, "sprint": 2.6, "depth_walk": 2.2, "power_move": 3.2,
+        "happy_hop": 1.8, "spin_dance": 1.7, "look_around": 2.1,
+        "wiggle_play": 1.6, "cozy_nap": 0.7,
     },
-    "meowth": {
-        "walk": 2.3, "sprint": 2.4, "depth_walk": 2.1, "power_move": 3.2,
-        "happy_hop": 1.8, "spin_dance": 1.5, "look_around": 2.1,
-        "wiggle_play": 2.2, "cozy_nap": 1.3,
+    "hawkeye": {
+        "walk": 2.4, "sprint": 2.1, "depth_walk": 2.2, "power_move": 3.3,
+        "happy_hop": 1.5, "spin_dance": 1.2, "look_around": 2.6,
+        "wiggle_play": 1.5, "cozy_nap": 0.9,
     },
-    "squirtle": {
-        "walk": 2.4, "sprint": 2.3, "depth_walk": 2.2, "power_move": 3.2,
-        "happy_hop": 1.9, "spin_dance": 2.1, "look_around": 1.8,
-        "wiggle_play": 1.8, "cozy_nap": 1.0,
+    "doctorstrange": {
+        "walk": 2.0, "sprint": 1.5, "depth_walk": 2.4, "power_move": 3.5,
+        "happy_hop": 1.3, "spin_dance": 2.0, "look_around": 2.3,
+        "wiggle_play": 1.6, "cozy_nap": 1.0,
+    },
+    "blackpanther": {
+        "walk": 2.2, "sprint": 2.8, "depth_walk": 2.3, "power_move": 3.4,
+        "happy_hop": 2.1, "spin_dance": 1.4, "look_around": 2.0,
+        "wiggle_play": 1.5, "cozy_nap": 0.8,
+    },
+    "scarletwitch": {
+        "walk": 2.0, "sprint": 1.7, "depth_walk": 2.3, "power_move": 3.6,
+        "happy_hop": 1.6, "spin_dance": 2.1, "look_around": 1.9,
+        "wiggle_play": 1.8, "cozy_nap": 0.9,
     },
     "mario": {
         "walk": 2.2, "sprint": 2.5, "depth_walk": 2.0,
@@ -992,14 +1045,16 @@ STATIONARY_ACTION_SEQUENCE = ("dance", "jump")
 POKEMON_ACTION_SEQUENCE = ("move", "power_move", "play")
 POKEMON_STATIONARY_SEQUENCE = ("power_move", "happy_hop", "spin_dance", "wiggle_play")
 MOUSE_REACTION_SEQUENCES: Dict[str, Tuple[str, ...]] = {
-    "pikachu": ("power_move",),
-    "charmander": ("power_move",),
-    "meowth": ("power_move",),
-    "snorlax": ("power_move",),
-    "squirtle": ("power_move",),
-    "psyduck": ("power_move",),
-    "bulbasaur": ("power_move",),
-    "jigglypuff": ("power_move",),
+    "ironman": ("power_move",),
+    "captainamerica": ("power_move",),
+    "thor": ("power_move",),
+    "hulk": ("power_move",),
+    "spiderman": ("power_move",),
+    "blackwidow": ("power_move",),
+    "hawkeye": ("power_move",),
+    "doctorstrange": ("power_move",),
+    "blackpanther": ("power_move",),
+    "scarletwitch": ("power_move",),
     "mario": ("jump", "dance"),
     "luigi": ("jump", "dance"),
     "johnnybravo": ("dance", "jump"),
@@ -1030,7 +1085,7 @@ class BehaviorDirector:
         self.pokemon_name = pokemon_name
         self.ctx = ctx
         self.weights = PERSONALITY_WEIGHTS.get(
-            pokemon_name, PERSONALITY_WEIGHTS["pikachu"]
+            pokemon_name, PERSONALITY_WEIGHTS["ironman"]
         )
         self.last_behavior: Optional[str] = None
         self.consecutive_category: int = 0
@@ -2262,14 +2317,16 @@ def draw_pixel_emote(
     # Smooth fade-in then fade-out for ambient emotes; full vivid presence for powers & brick hits
     if emote in (
         "dizzy",
-        "lightning",
-        "fireball",
-        "scratch",
-        "snore",
-        "watergun",
-        "psyduck_cry",
-        "razor_leaf",
-        "sing",
+        "repulsor",
+        "shield_throw",
+        "mjolnir_thunder",
+        "hulk_smash",
+        "web_shot",
+        "widow_bite",
+        "arrow_volley",
+        "eldritch_magic",
+        "vibranium_slash",
+        "chaos_magic",
         "brick_mushroom",
         "brick_1up",
     ):
@@ -2399,130 +2456,284 @@ def draw_pixel_emote(
                 highlight=(255, 255, 240, 235),
             )
 
-    elif emote == "lightning":
-        # Smooth glowing anime lightning bolts, branching arcs & cartoon electric sparks
-        flicker = int(p * 18) % 2
-        glow_col = (255, 188, 24, 95)
-        edge_col = (255, 148, 16, 235)
-        body_col = (255, 236, 62, 255)
-        core_col = (255, 255, 240, 255)
-        bolts = (
-            [(20, 18), (33, 35), (22, 49), (37, 66), (25, 86)] if flicker == 0
-            else [(27, 16), (16, 34), (31, 49), (19, 68), (33, 86)],
-            [(108, 18), (94, 36), (105, 50), (89, 67), (102, 86)] if flicker == 0
-            else [(100, 18), (112, 37), (95, 52), (107, 70), (93, 88)],
-            [(42, 14), (56, 24), (51, 31), (68, 22), (82, 12)] if flicker == 0
-            else [(40, 18), (54, 10), (63, 25), (74, 13), (86, 20)],
-        )
-        # Soft pulsing electric aura around Pikachu
-        aura_r = 34.0 + math.sin(p * math.tau * 4.0) * 4.0
+    elif emote == "repulsor":
+        # Glowing cyan-white Iron Man repulsor beam + pulsing arc reactor ring
+        direction = 1.0 if facing_right else -1.0
+        ox = w * (0.64 if facing_right else 0.36)
+        oy = h * 0.54
+        ring_r = 7.0 + math.sin(p * math.tau * 3.0) * 2.5
         draw.ellipse(
-            ((w * 0.5 - aura_r) * S, (h * 0.52 - aura_r * 0.85) * S, (w * 0.5 + aura_r) * S, (h * 0.52 + aura_r * 0.85) * S),
-            outline=(255, 230, 82, 105),
-            width=max(2, int(3.0 * S)),
+            ((ox - ring_r) * S, (oy - ring_r) * S, (ox + ring_r) * S, (oy + ring_r) * S),
+            outline=(118, 242, 255, 220),
+            width=max(2, int(2.2 * S)),
         )
-        for pts in bolts:
-            # Draw sharp tapered cartoon lightning bolts (pointed tips instead of blunt line ends)
-            _draw_tapered_ribbon(draw, pts, 5.2, glow_col, S)
-            _draw_tapered_ribbon(draw, pts, 3.0, edge_col, S)
-            _draw_tapered_ribbon(draw, pts, 1.9, body_col, S)
-            _draw_tapered_ribbon(draw, pts, 0.85, core_col, S)
-            # Mini side branch spark off mid-vertex
-            mx, my = pts[2]
-            bx = mx + (10 if mx < w * 0.5 else -10)
-            by = my - 8
-            branch = [(mx, my), ((mx + bx) * 0.5 + 2.0, (my + by) * 0.5 - 2.0), (bx, by)]
-            _draw_tapered_ribbon(draw, branch, 1.7, edge_col, S)
-            _draw_tapered_ribbon(draw, branch, 0.85, core_col, S)
-        # Crisp 4-point cartoon electric stars popping outward
-        for idx in range(5):
-            ang = p * math.tau * 2.0 + idx * (math.tau / 5.0)
-            rad = 31.0 + (idx % 2) * 14.0
-            sx = w * 0.5 + math.cos(ang) * rad
-            sy = h * 0.47 + math.sin(ang) * rad * 0.74
+        if p >= 0.16:
+            bp = (p - 0.16) / 0.84
+            beam_len = min(48.0, bp * 76.0)
+            pts = [(ox, oy), (ox + direction * beam_len * 0.5, oy), (ox + direction * beam_len, oy)]
+            _draw_tapered_ribbon(draw, pts, 7.2, (56, 198, 255, 110), S)
+            _draw_tapered_ribbon(draw, pts, 4.4, (118, 242, 255, 235), S)
+            _draw_tapered_ribbon(draw, pts, 2.0, (242, 255, 255, 255), S)
+            tx = ox + direction * beam_len
             _draw_cartoon_star(
-                draw,
-                sx,
-                sy,
-                4.8,
-                1.6,
-                4,
-                ang,
-                body_col,
-                edge_col,
-                0.85,
-                S,
-                highlight=core_col,
+                draw, tx, oy, 7.5, 2.6, 4, p * 4.0,
+                (172, 248, 255, 250), (42, 168, 238, 235), 0.9, S,
+                highlight=(255, 255, 255, 255),
             )
 
-    elif emote == "fireball":
-        # Dynamic cel-shaded anime fireballs with wavy teardrop flame tongues & embers
-        if p >= 0.16:
-            fp = (p - 0.16) / 0.84
+    elif emote == "shield_throw":
+        # Captain America's spinning red-white-blue vibranium shield flying in an arc
+        if p >= 0.12:
+            sp = (p - 0.12) / 0.88
             direction = 1.0 if facing_right else -1.0
-            mouth_x = w * (0.66 if facing_right else 0.34)
-            mouth_y = h * 0.55
-            for idx, delay in enumerate((0.0, 0.30)):
-                lp = (fp - delay) / (1.0 - delay)
-                if lp <= 0.0 or lp > 1.0:
-                    continue
-                fx = mouth_x + direction * lp * 44.0
-                fy = mouth_y - math.sin(lp * math.pi) * 11.0 + (idx * 5.0 - 2.5)
-                flick = math.sin(p * 32.0 + idx * 2.1) * 2.2
-                # Soft warm glow halo
+            out_arc = math.sin(sp * math.pi)
+            sx = w * (0.56 if facing_right else 0.44) + direction * out_arc * 44.0
+            sy = h * 0.48 - math.sin(sp * math.tau) * 8.5
+            # Motion blur streak trail
+            trail = [
+                (sx - direction * 18.0 * (1.0 - sp * 0.5), sy + 2.0),
+                (sx - direction * 8.0, sy),
+                (sx, sy),
+            ]
+            _draw_tapered_ribbon(draw, trail, 3.8, (118, 206, 255, 160), S)
+            # Shield concentric circles
+            for rad, col, out_col in (
+                (10.5, (218, 36, 44, 255), (120, 16, 24, 255)),
+                (7.6, (245, 248, 255, 255), None),
+                (4.8, (34, 88, 186, 255), None),
+            ):
                 draw.ellipse(
-                    ((fx - 13.5) * S, (fy - 11.0) * S, (fx + 13.5) * S, (fy + 11.0) * S),
-                    fill=(255, 118, 28, 70),
+                    ((sx - rad) * S, (sy - rad) * S, (sx + rad) * S, (sy + rad) * S),
+                    fill=col,
+                    outline=out_col,
+                    width=max(2, int(1.3 * S)) if out_col else 0,
                 )
-                # Flowing outer crimson flame teardrop with animated tail tongues
-                outer_pts = [
-                    (fx + direction * 10.5, fy),
-                    (fx + direction * 6.5, fy - 7.8),
-                    (fx - direction * 2.0, fy - 8.2),
-                    (fx - direction * 13.5, fy - 4.2 + flick),
-                    (fx - direction * 9.5, fy - 0.8),
-                    (fx - direction * 17.5, fy + flick * 0.8),
-                    (fx - direction * 9.8, fy + 2.6),
-                    (fx - direction * 13.0, fy + 6.4 - flick * 0.7),
-                    (fx - direction * 2.0, fy + 8.0),
-                    (fx + direction * 6.5, fy + 7.4),
+            _draw_cartoon_star(
+                draw, sx, sy, 3.6, 1.5, 5, sp * math.tau * 3.0,
+                (250, 252, 255, 255), (28, 66, 146, 220), 0.6, S,
+            )
+
+    elif emote == "mjolnir_thunder":
+        # Thor's spinning Mjolnir & crackling Asgardian blue/white lightning bolts
+        flicker = int(p * 18) % 2
+        glow_col = (56, 178, 255, 110)
+        edge_col = (28, 128, 242, 240)
+        body_col = (146, 236, 255, 255)
+        core_col = (248, 255, 255, 255)
+        bolts = (
+            [(22, 10), (35, 30), (24, 46), (38, 66), (26, 86)] if flicker == 0
+            else [(28, 10), (17, 32), (32, 48), (20, 68), (34, 88)],
+            [(106, 10), (92, 32), (104, 48), (88, 68), (100, 88)] if flicker == 0
+            else [(98, 10), (110, 34), (94, 50), (106, 70), (92, 88)],
+        )
+        for pts in bolts:
+            _draw_tapered_ribbon(draw, pts, 5.4, glow_col, S)
+            _draw_tapered_ribbon(draw, pts, 3.0, edge_col, S)
+            _draw_tapered_ribbon(draw, pts, 1.8, body_col, S)
+            _draw_tapered_ribbon(draw, pts, 0.85, core_col, S)
+        # Orbiting Mjolnir strike emblem overhead
+        direction = 1.0 if facing_right else -1.0
+        mx = w * 0.5 + direction * math.sin(p * math.pi) * 26.0
+        my = 22.0 + math.cos(p * math.pi * 2.0) * 6.0
+        # Handle + silver hammer head
+        draw.line(
+            [((mx - direction * 7.0) * S, (my + 7.0) * S), (mx * S, my * S)],
+            fill=(136, 82, 38, 255),
+            width=max(2, int(2.6 * S)),
+        )
+        draw.rectangle(
+            ((mx - 7.5) * S, (my - 5.0) * S, (mx + 7.5) * S, (my + 4.5) * S),
+            fill=(196, 208, 226, 255),
+            outline=(58, 70, 92, 255),
+            width=max(2, int(1.3 * S)),
+        )
+
+    elif emote == "hulk_smash":
+        # Hulk seismic emerald shockwave rings + jagged ground cracks & flying rubble
+        cx = w * 0.5
+        cy = h * 0.84
+        if p >= 0.35:
+            sp = (p - 0.35) / 0.65
+            for ring in range(2):
+                rp = (sp * 1.4 + ring * 0.35) % 1.0
+                rx = 16.0 + rp * 38.0
+                ry = 5.5 + rp * 11.0
+                ra = int(245 * (1.0 - rp))
+                if ra > 12:
+                    box = ((cx - rx) * S, (cy - ry) * S, (cx + rx) * S, (cy + ry) * S)
+                    draw.ellipse(box, outline=(86, 232, 76, int(ra * 0.55)), width=max(3, int(4.4 * S)))
+                    draw.ellipse(box, outline=(192, 255, 168, ra), width=max(2, int(2.0 * S)))
+            # Jagged ground fissure lines + flying emerald-lit rock chunks
+            for side in (-1.0, 1.0):
+                crack = [
+                    (cx + side * 6.0, cy),
+                    (cx + side * 18.0, cy - 3.0),
+                    (cx + side * 28.0, cy + 2.0),
+                    (cx + side * 42.0, cy - 2.0),
                 ]
-                s_outer = [(x * S, y * S) for x, y in outer_pts]
-                draw.polygon(s_outer, fill=(236, 46, 26, 250))
-                draw.line(s_outer + [s_outer[0]], fill=(138, 18, 14, 245), width=max(2, int(1.4 * S)), joint="curve")
-                # Vibrant tangerine mid-flame
-                mid_pts = [
-                    (fx + direction * 8.2, fy),
-                    (fx + direction * 4.2, fy - 5.4),
-                    (fx - direction * 3.0, fy - 5.2),
-                    (fx - direction * 11.0, fy - 1.5 + flick * 0.6),
-                    (fx - direction * 3.2, fy + 5.2),
-                    (fx + direction * 4.2, fy + 5.4),
-                ]
-                draw.polygon([(x * S, y * S) for x, y in mid_pts], fill=(255, 146, 24, 255))
-                # Bright yellow-white hot core
-                draw.ellipse(
-                    ((fx - 4.6) * S, (fy - 4.4) * S, (fx + 4.6) * S, (fy + 4.4) * S),
-                    fill=(255, 244, 110, 255),
-                )
-                draw.ellipse(
-                    ((fx + direction * 1.0 - 2.2) * S, (fy - 2.0) * S, (fx + direction * 1.0 + 2.2) * S, (fy + 2.0) * S),
-                    fill=(255, 255, 235, 255),
-                )
-                # Glowing trailing sparks & tiny curls
-                for e in range(3):
-                    ex = fx - direction * (14.5 + e * 5.0)
-                    ey = fy + math.sin(p * 24.0 + e * 1.9 + idx) * 5.0
-                    er = 2.1 - e * 0.35
-                    draw.ellipse(
-                        ((ex - er) * S, (ey - er) * S, (ex + er) * S, (ey + er) * S),
-                        fill=(255, 214, 72, 235),
-                        outline=(198, 56, 18, 220),
-                        width=max(1, int(0.7 * S)),
+                _draw_tapered_ribbon(draw, crack, 2.4, (44, 152, 46, 235), S)
+                _draw_tapered_ribbon(draw, crack, 1.1, (204, 255, 176, 245), S)
+                for idx in range(3):
+                    rx_p = cx + side * (12.0 + sp * (24.0 + idx * 8.0))
+                    ry_p = cy - math.sin(min(1.0, sp * 1.2) * math.pi) * (20.0 + idx * 7.0)
+                    rr = 3.2 - idx * 0.5
+                    draw.rectangle(
+                        ((rx_p - rr) * S, (ry_p - rr) * S, (rx_p + rr) * S, (ry_p + rr) * S),
+                        fill=(108, 122, 106, 245),
+                        outline=(40, 56, 40, 245),
+                        width=max(1, int(1.0 * S)),
                     )
 
-    elif emote == "scratch":
-        # Three sweeping curved razor-sharp anime claw slashes with gleaming tips
+    elif emote == "web_shot":
+        # Crisp white Spider-Man web strands shooting out + web burst fan
+        if p >= 0.16:
+            wp = (p - 0.16) / 0.84
+            direction = 1.0 if facing_right else -1.0
+            ox = w * (0.62 if facing_right else 0.38)
+            oy = h * 0.52
+            web_len = min(48.0, wp * 72.0)
+            tx = ox + direction * web_len
+            ty = oy - web_len * 0.28
+            # Main web strand with subtle sine wiggle
+            pts = []
+            for i in range(9):
+                u = i / 8.0
+                wx = ox + (tx - ox) * u
+                wy = oy + (ty - oy) * u + math.sin(u * math.tau * 2.0 - p * 12.0) * 1.4
+                pts.append((wx, wy))
+            spts = [(x * S, y * S) for x, y in pts]
+            draw.line(spts, fill=(138, 166, 198, 225), width=max(2, int(3.6 * S)), joint="curve")
+            draw.line(spts, fill=(250, 252, 255, 255), width=max(2, int(2.0 * S)), joint="curve")
+            # Mini spider-web burst at target end
+            if wp > 0.25:
+                r_web = 11.0 * min(1.0, (wp - 0.25) / 0.45)
+                spokes = []
+                for k in range(6):
+                    ang = k * (math.tau / 6.0) + 0.2
+                    spokes.append((tx + math.cos(ang) * r_web, ty + math.sin(ang) * r_web))
+                    draw.line(
+                        [(tx * S, ty * S), (spokes[-1][0] * S, spokes[-1][1] * S)],
+                        fill=(248, 252, 255, 245),
+                        width=max(1, int(1.4 * S)),
+                    )
+                for ring_mul in (0.48, 0.85):
+                    ring_pts = [
+                        ((tx + (sx - tx) * ring_mul) * S, (ty + (sy - ty) * ring_mul) * S)
+                        for sx, sy in spokes
+                    ]
+                    draw.line(
+                        ring_pts + [ring_pts[0]],
+                        fill=(230, 242, 255, 230),
+                        width=max(1, int(1.2 * S)),
+                    )
+
+    elif emote == "widow_bite":
+        # Twin electric-cyan Widow's Bite energy darts & crackling arcs
+        direction = 1.0 if facing_right else -1.0
+        ox = w * (0.60 if facing_right else 0.40)
+        for idx, y_off in enumerate((-8.0, 6.0)):
+            dp = (p * 1.45 - idx * 0.14)
+            if dp <= 0.0 or dp > 1.0:
+                continue
+            dx_b = ox + direction * dp * 46.0
+            dy_b = h * 0.50 + y_off + math.sin(dp * 18.0 + idx) * 2.2
+            trail = [
+                (dx_b - direction * 16.0, dy_b),
+                (dx_b - direction * 7.0, dy_b + math.sin(p * 30.0) * 2.0),
+                (dx_b, dy_b),
+            ]
+            _draw_tapered_ribbon(draw, trail, 4.0, (36, 186, 255, 160), S)
+            _draw_tapered_ribbon(draw, trail, 2.0, (182, 250, 255, 255), S)
+            _draw_cartoon_star(
+                draw, dx_b, dy_b, 4.6, 1.5, 4, p * 6.0 + idx,
+                (146, 244, 255, 255), (28, 128, 218, 240), 0.75, S,
+                highlight=(255, 255, 255, 255),
+            )
+
+    elif emote == "arrow_volley":
+        # Sleek purple-fletched Hawkeye arrows streaking forward with wind trails
+        if p >= 0.20:
+            ap = (p - 0.20) / 0.80
+            direction = 1.0 if facing_right else -1.0
+            ox = w * (0.58 if facing_right else 0.42)
+            oy = h * 0.48
+            for idx, y_off in enumerate((-7.0, 0.0, 7.0)):
+                lp = (ap * 1.35 - idx * 0.12)
+                if lp <= 0.0 or lp > 1.0:
+                    continue
+                ax = ox + direction * lp * 48.0
+                ay = oy + y_off
+                tail_x = ax - direction * 18.0
+                # Wind trail
+                _draw_tapered_ribbon(
+                    draw, [(tail_x - direction * 10.0, ay), (tail_x, ay)], 2.2, (196, 120, 255, 150), S
+                )
+                # Shaft
+                draw.line(
+                    [(tail_x * S, ay * S), (ax * S, ay * S)],
+                    fill=(46, 36, 62, 255),
+                    width=max(2, int(2.0 * S)),
+                )
+                # Purple fletching feathers
+                draw.polygon(
+                    [
+                        (tail_x * S, ay * S),
+                        ((tail_x - direction * 4.0) * S, (ay - 3.2) * S),
+                        ((tail_x + direction * 2.0) * S, (ay - 0.5) * S),
+                    ],
+                    fill=(176, 72, 242, 255),
+                )
+                # Glowing silver/violet arrowhead
+                tip = [
+                    ((ax + direction * 5.2) * S, ay * S),
+                    ((ax - direction * 1.5) * S, (ay - 2.8) * S),
+                    ((ax - direction * 1.5) * S, (ay + 2.8) * S),
+                ]
+                draw.polygon(tip, fill=(226, 234, 248, 255))
+
+    elif emote == "eldritch_magic":
+        # Doctor Strange spinning golden-orange Tao Mandala magic circles
+        direction = 1.0 if facing_right else -1.0
+        mx = w * (0.68 if facing_right else 0.32)
+        my = h * 0.48
+        rad = 15.0 + math.sin(p * math.pi) * 6.0
+        # Outer glowing mandala rings
+        draw.ellipse(
+            ((mx - rad) * S, (my - rad) * S, (mx + rad) * S, (my + rad) * S),
+            outline=(255, 138, 24, 150),
+            width=max(3, int(3.8 * S)),
+        )
+        draw.ellipse(
+            ((mx - rad) * S, (my - rad) * S, (mx + rad) * S, (my + rad) * S),
+            outline=(255, 224, 96, 250),
+            width=max(2, int(1.6 * S)),
+        )
+        # Rotating inscribed square + rotated square (8-point mystic mandala star)
+        for rot_off in (0.0, math.pi / 4.0):
+            sq = []
+            for k in range(4):
+                ang = p * math.tau * 1.5 + rot_off + k * (math.pi / 2.0)
+                sq.append(((mx + math.cos(ang) * rad * 0.86) * S, (my + math.sin(ang) * rad * 0.86) * S))
+            draw.line(sq + [sq[0]], fill=(255, 198, 66, 240), width=max(2, int(1.4 * S)))
+        # Inner core glyph ring
+        ir = rad * 0.48
+        draw.ellipse(
+            ((mx - ir) * S, (my - ir) * S, (mx + ir) * S, (my + ir) * S),
+            outline=(255, 246, 178, 245),
+            width=max(1, int(1.3 * S)),
+        )
+        # Orbiting golden sparks
+        for idx in range(4):
+            ang = -p * math.tau * 2.0 + idx * (math.pi / 2.0)
+            sx = mx + math.cos(ang) * (rad + 4.5)
+            sy = my + math.sin(ang) * (rad + 4.5)
+            _draw_cartoon_star(
+                draw, sx, sy, 3.6, 1.2, 4, ang,
+                (255, 232, 112, 250), (224, 118, 20, 235), 0.7, S,
+            )
+
+    elif emote == "vibranium_slash":
+        # Triple glowing purple vibranium kinetic claw slashes
         cycle = (p * 2.5) % 1.0
         direction = 1.0 if facing_right else -1.0
         base_x = w * (0.72 if facing_right else 0.28)
@@ -2537,235 +2748,50 @@ def draw_pixel_emote(
                 spine = []
                 for step in range(13):
                     u = step / 12.0
-                    # Sweeping curved claw arc
                     bow = math.sin(u * math.pi) * (6.5 * direction)
                     sx = x0 + direction * span * u + bow
                     sy = y0 + span * u - abs(bow) * 0.25
                     spine.append((sx, sy))
-                _draw_tapered_ribbon(draw, spine, 4.2, (255, 58, 96, int(a_int * 0.72)), S)
-                _draw_tapered_ribbon(draw, spine, 2.7, (255, 134, 162, int(a_int * 0.92)), S)
-                _draw_tapered_ribbon(draw, spine, 1.45, (255, 255, 248, a_int), S)
+                _draw_tapered_ribbon(draw, spine, 4.4, (132, 46, 236, int(a_int * 0.75)), S)
+                _draw_tapered_ribbon(draw, spine, 2.7, (198, 120, 255, int(a_int * 0.94)), S)
+                _draw_tapered_ribbon(draw, spine, 1.4, (248, 238, 255, a_int), S)
                 if idx == 1 and cycle > 0.20:
                     tip_x, tip_y = spine[-2]
                     _draw_cartoon_star(
-                        draw,
-                        tip_x,
-                        tip_y,
-                        5.2,
-                        1.4,
-                        4,
-                        0.4,
-                        (255, 255, 245, a_int),
-                        (255, 78, 118, a_int),
-                        0.8,
-                        S,
+                        draw, tip_x, tip_y, 5.2, 1.4, 4, 0.4,
+                        (248, 240, 255, a_int), (156, 68, 246, a_int), 0.8, S,
                     )
 
-    elif emote == "snore":
-        # Glossy translucent cel-shaded sleep bubble + twin bold cartoon Z letters
-        bubble_phase = (math.sin(p * math.tau * 2.0) + 1.0) * 0.5
-        r = 6.2 + bubble_phase * 7.8
-        bx = w * (0.65 if facing_right else 0.35)
-        by = h * 0.42
-        # Translucent sky-blue bubble with cel-shaded bottom crescent
-        draw.ellipse(
-            ((bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S),
-            fill=(152, 224, 255, 145),
-        )
-        draw.chord(
-            ((bx - r + 0.8) * S, (by - r + 0.8) * S, (bx + r - 0.8) * S, (by + r - 0.8) * S),
-            start=22,
-            end=158,
-            fill=(102, 186, 248, 120),
-        )
-        # Crisp glossy bubble outline
-        draw.ellipse(
-            ((bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S),
-            outline=(58, 136, 208, 230),
-            width=max(2, int(1.5 * S)),
-        )
-        # Curved glossy white highlight arc + tiny dot
-        draw.arc(
-            ((bx - r * 0.72) * S, (by - r * 0.72) * S, (bx + r * 0.72) * S, (by + r * 0.72) * S),
-            start=200,
-            end=265,
-            fill=(255, 255, 255, 238),
-            width=max(2, int(1.8 * S)),
-        )
-        dot_x, dot_y = bx - r * 0.42, by + r * 0.12
-        draw.ellipse(
-            ((dot_x - 1.1) * S, (dot_y - 1.1) * S, (dot_x + 1.1) * S, (dot_y + 1.1) * S),
-            fill=(255, 255, 255, 215),
-        )
-        # Two staggered floating bold cartoon 'Z' letters
-        for idx, phase_off in enumerate((0.0, 0.5)):
-            zp = (p * 1.8 + phase_off) % 1.0
-            za = int(255 * math.sin(zp * math.pi))
-            if za > 12:
-                zx = w * (0.64 + idx * 0.08) + zp * 11.0
-                zy = 30.0 - zp * 21.0
-                zsize = 6.2 + zp * 3.2
-                _draw_cartoon_z(draw, zx, zy, zsize, (192, 236, 255, za), (34, 76, 146, za), S)
-
-    elif emote == "watergun":
-        # Pressurized cartoon water stream with foam streaks, splash crown & glossy teardrops
-        if p >= 0.16:
-            wp = (p - 0.16) / 0.84
-            direction = 1.0 if facing_right else -1.0
-            mx = w * (0.60 if facing_right else 0.40)
-            my = h * 0.52
-            jet_len = min(49.0, wp * 72.0)
-            pts = []
-            steps = max(2, int(jet_len / 3.0))
-            for i in range(steps + 1):
-                u = i / max(1, steps)
-                dist = u * jet_len
-                wx = mx + direction * dist
-                wy = my + math.sin(dist * 0.24 - p * 20.0) * (1.8 + u * 2.2)
-                pts.append((wx, wy))
-            if len(pts) >= 2:
-                spts = [(x * S, y * S) for x, y in pts]
-                # Deep cobalt cartoon outline + turquoise water body + sky highlight + foamy white core
-                draw.line(spts, fill=(18, 92, 186, 240), width=max(4, int(10.5 * S)), joint="curve")
-                draw.line(spts, fill=(36, 168, 255, 250), width=max(3, int(7.6 * S)), joint="curve")
-                draw.line(spts, fill=(138, 232, 255, 250), width=max(2, int(4.4 * S)), joint="curve")
-                draw.line(spts, fill=(242, 252, 255, 255), width=max(1, int(1.9 * S)), joint="curve")
-                # Frothy nozzle collar & splash burst at stream tip
-                tx, ty = pts[-1]
-                for cx_f, cy_f, fr in ((mx, my, 4.5), (tx, ty, 6.2)):
-                    draw.ellipse(
-                        ((cx_f - fr) * S, (cy_f - fr) * S, (cx_f + fr) * S, (cy_f + fr) * S),
-                        fill=(186, 242, 255, 235),
-                        outline=(24, 112, 206, 235),
-                        width=max(1, int(1.2 * S)),
-                    )
-                # Pointed glossy cartoon splash droplets spraying from tip
-                for idx, (ang_deg, dist_mul) in enumerate(((-62, 1.0), (-25, 1.15), (18, 1.1), (58, 0.95), (-95, 0.85))):
-                    ang = math.radians(ang_deg if facing_right else (180 - ang_deg))
-                    d_off = 6.5 + ((p * 18.0 + idx * 2.7) % 8.5) * dist_mul
-                    dx_s = tx + math.cos(ang) * d_off
-                    dy_s = ty + math.sin(ang) * d_off
-                    _draw_cartoon_teardrop(
-                        draw,
-                        dx_s,
-                        dy_s,
-                        2.6,
-                        3.8,
-                        ang + math.pi * 0.5,
-                        (142, 234, 255, 245),
-                        (24, 108, 198, 235),
-                        S,
-                    )
-
-    elif emote == "psyduck_cry":
-        # Glowing violet/magenta cartoon psychic waves + plump glossy anime teardrops
+    elif emote == "chaos_magic":
+        # Scarlet Witch swirling crimson-magenta chaos energy wisps & hex aura
         cx = w * 0.5
-        cy = h * 0.34
-        for ring in range(3):
-            rp = (p * 2.1 + ring / 3.0) % 1.0
-            rx = 10.0 + rp * 28.0
-            ry = 5.5 + rp * 14.5
-            r_alpha = int(240 * (1.0 - rp))
-            if r_alpha > 10:
-                glow = (206, 78, 255, int(r_alpha * 0.45)) if ring % 2 == 0 else (255, 104, 208, int(r_alpha * 0.45))
-                core = (224, 118, 255, r_alpha) if ring % 2 == 0 else (255, 148, 224, r_alpha)
-                box = ((cx - rx) * S, (cy - ry) * S, (cx + rx) * S, (cy + ry) * S)
-                draw.ellipse(box, outline=glow, width=max(3, int(4.2 * S)))
-                draw.ellipse(box, outline=core, width=max(2, int(1.9 * S)))
-        # Streaming cartoon teardrop fountains spraying symmetrically from both sides
-        for side in (-1.0, 1.0):
-            for idx in range(3):
-                tp = (p * 2.8 + idx * 0.33) % 1.0
-                tx = cx + side * (12.0 + tp * 22.0)
-                ty = h * 0.44 - math.sin(tp * math.pi) * 11.5 + tp * 14.0
-                # Orient teardrop along its ballistic arc
-                arc_ang = side * (0.55 + tp * 0.85)
-                _draw_cartoon_teardrop(
-                    draw,
-                    tx,
-                    ty,
-                    3.2,
-                    4.4,
-                    arc_ang,
-                    (104, 212, 255, 248),
-                    (28, 106, 186, 240),
-                    S,
+        cy = h * 0.46
+        for ring in range(2):
+            rp = (p * 1.8 + ring * 0.5) % 1.0
+            rad = 18.0 + rp * 26.0
+            ra = int(210 * (1.0 - rp))
+            if ra > 10:
+                draw.ellipse(
+                    ((cx - rad) * S, (cy - rad * 0.78) * S, (cx + rad) * S, (cy + rad * 0.78) * S),
+                    outline=(255, 42, 112, ra),
+                    width=max(2, int(3.0 * S)),
                 )
-
-    elif emote == "razor_leaf":
-        # Spinning cartoon cel-shaded emerald leaves with crisp midribs & wind trails
-        direction = 1.0 if facing_right else -1.0
-        ox = w * (0.56 if facing_right else 0.44)
-        oy = h * 0.48
-        for idx in range(3):
-            lp = p * 1.45 - idx * 0.17
-            if lp <= 0.0 or lp > 1.0:
-                continue
-            lx = ox + direction * lp * 46.0
-            ly = oy + (idx - 1) * 12.5 + math.sin(lp * math.tau * 2.0) * 4.5
-            # Sweeping wind-slash motion trail behind the leaf
-            trail = [
-                (lx - direction * 15.0, ly + 2.0),
-                (lx - direction * 8.0, ly - 0.8),
-                (lx - direction * 2.0, ly),
-            ]
-            _draw_tapered_ribbon(draw, trail, 2.2, (148, 252, 146, 165), S)
-            # Smooth almond-shaped rotating cartoon leaf
-            spin = lp * math.tau * 2.2 + idx * 1.1
-            cs, ss = math.cos(spin), math.sin(spin)
-            upper = []
-            lower = []
-            for k in range(11):
-                u = (k / 10.0) * 2.0 - 1.0  # -1..1
-                x_loc = u * 8.2
-                y_bow = (1.0 - u * u) * 4.4
-                upper.append(((lx + x_loc * cs - (-y_bow) * ss) * S, (ly + x_loc * ss + (-y_bow) * cs) * S))
-                lower.append(((lx + x_loc * cs - y_bow * ss) * S, (ly + x_loc * ss + y_bow * cs) * S))
-            leaf_poly = upper + list(reversed(lower))
-            draw.polygon(leaf_poly, fill=(44, 196, 68, 255))
-            # Lighter mint cel-shaded upper half
-            mid_line = [upper[0], upper[-1]]
-            draw.polygon(upper + [upper[-1], upper[0]], fill=(104, 236, 98, 255))
-            # Crisp central vein
-            draw.line(mid_line, fill=(214, 255, 190, 245), width=max(1, int(1.1 * S)))
-            # Dark forest ink outline
-            draw.line(leaf_poly + [leaf_poly[0]], fill=(18, 92, 32, 255), width=max(2, int(1.3 * S)), joint="curve")
-
-    elif emote == "sing":
-        # Floating pastel cartoon musical notes + soft curving sound wave arcs
-        for w_idx in range(2):
-            wp = (p * 1.8 + w_idx * 0.5) % 1.0
-            wa = int(170 * (1.0 - wp))
-            if wa > 10:
-                rad = 16.0 + wp * 26.0
-                draw.arc(
-                    ((w * 0.5 - rad) * S, (h * 0.44 - rad * 0.7) * S, (w * 0.5 + rad) * S, (h * 0.44 + rad * 0.7) * S),
-                    start=205,
-                    end=335,
-                    fill=(255, 166, 224, wa),
-                    width=max(2, int(1.8 * S)),
-                )
-        note_specs = (
-            ((255, 114, 192, 250), (146, 28, 94, 245), False),
-            ((98, 214, 255, 250), (24, 86, 152, 245), True),
-            ((255, 224, 78, 250), (168, 106, 16, 245), False),
-        )
-        for idx, (col, out, beamed) in enumerate(note_specs):
-            np = (p * 1.5 + idx * 0.33) % 1.0
-            na = int(255 * math.sin(min(1.0, np) * math.pi))
-            if na > 15:
-                nx = w * (0.24 + idx * 0.23) + math.sin(np * math.tau) * 5.0
-                ny = 32.0 - np * 22.0
-                _draw_cartoon_note(
-                    draw,
-                    nx,
-                    ny,
-                    1.0,
-                    _scale_rgba(col, na / 255.0),
-                    _scale_rgba(out, na / 255.0),
-                    S,
-                    beamed=beamed,
-                )
+        for arm in range(3):
+            pts = []
+            base_ang = p * math.tau * 2.2 + arm * (math.tau / 3.0)
+            for step in range(10):
+                u = step / 9.0
+                ang = base_ang + u * 2.2
+                r_arm = 10.0 + u * 28.0
+                pts.append((cx + math.cos(ang) * r_arm, cy + math.sin(ang) * r_arm * 0.75))
+            _draw_tapered_ribbon(draw, pts, 3.8, (226, 26, 86, 175), S)
+            _draw_tapered_ribbon(draw, pts, 1.8, (255, 168, 206, 245), S)
+            tx, ty = pts[-1]
+            _draw_cartoon_star(
+                draw, tx, ty, 4.4, 1.4, 4, base_ang,
+                (255, 118, 172, 250), (176, 18, 66, 235), 0.75, S,
+                highlight=(255, 238, 246, 255),
+            )
 
     elif emote in ("brick_mushroom", "brick_1up"):
         _draw_cartoon_brick_mushroom(overlay, draw, w, h, p, emote == "brick_1up", S)

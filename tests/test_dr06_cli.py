@@ -90,7 +90,7 @@ class ConfigCommandTests(unittest.TestCase):
 
     def test_missing_linux_config_uses_fresh_defaults_without_creating_directories(self):
         for args in ((), (), ("--config", "uncreated/config.json")):
-            status, _, stderr = self.invoke("pikachu", *args)
+            status, _, stderr = self.invoke("ironman", *args)
             self.assertEqual(status, 0, stderr)
         self.assertEqual(self.linux.call_count, 3)
         supplied = [call.kwargs["config"] for call in self.linux.call_args_list]
@@ -104,27 +104,27 @@ class ConfigCommandTests(unittest.TestCase):
 
     def test_relative_explicit_config_reaches_linux_from_foreign_working_directory(self):
         path = self.write_fixture("pet settings.json", json.dumps(self.settings).encode())
-        status, _, stderr = self.invoke("psyduck", "--interactive", "--config", path.name)
+        status, _, stderr = self.invoke("thor", "--interactive", "--config", path.name)
         self.assertEqual(status, 0, stderr)
         self.linux.assert_called_once()
         args, kwargs = self.linux.call_args
-        self.assertEqual(args[0], "psyduck")
+        self.assertEqual(args[0], "thor")
         self.assertIs(kwargs["interactive"], True)
         self.assert_normalized(kwargs["config"])
-        self.register.assert_called_once_with("psyduck")
+        self.register.assert_called_once_with("thor")
         self.mac.assert_not_called()
         self.popen.assert_not_called()
 
     def test_darwin_dispatch_passes_settings_to_the_mac_backend(self):
         path = self.write_fixture("mac.json", json.dumps(self.settings).encode())
-        status, _, stderr = self.invoke("snorlax", "--config", str(path), platform="darwin")
+        status, _, stderr = self.invoke("hulk", "--config", str(path), platform="darwin")
         self.assertEqual(status, 0, stderr)
         self.mac.assert_called_once()
         args, kwargs = self.mac.call_args
-        self.assertEqual(args[0], "snorlax")
+        self.assertEqual(args[0], "hulk")
         self.assertIs(kwargs["interactive"], False)
         self.assert_normalized(kwargs["config"])
-        self.register.assert_called_once_with("snorlax")
+        self.register.assert_called_once_with("hulk")
         self.linux.assert_not_called()
         self.popen.assert_not_called()
 
@@ -132,7 +132,7 @@ class ConfigCommandTests(unittest.TestCase):
         for name, contents in (("bad-json.json", b"{"), ("bad-schema.json", b'{"roaming_enabled": false}')):
             with self.subTest(file=name):
                 path = self.write_fixture(name, contents)
-                status, stdout, stderr = self.invoke("pikachu", "--config", str(path))
+                status, stdout, stderr = self.invoke("ironman", "--config", str(path))
                 self.assertEqual(status, 1)
                 self.assertIn(str(path), stdout + stderr)
                 self.assert_no_launch()
@@ -191,7 +191,7 @@ class ConfigCommandTests(unittest.TestCase):
             (("--list-pets", "--count"), str(len(names)) + "\n"),
             (("--check-assets",), "All 13 bundled assets are valid.\n"),
             (("--check-assets", "--json"), {"total": 13, "invalid": 0, "valid": 13, "errors": []}),
-            (("--stop", "psyduck"), "Stopped 2 Poke-DeskBuddy instance(s) (psyduck).\n"),
+            (("--stop", "thor"), "Stopped 2 Poke-DeskBuddy instance(s) (thor).\n"),
         )
         # Observe the real loader's file access even if dispatch imported it by name.
         with patch.object(pet_config, "open", wraps=open, create=True) as config_open:
@@ -208,7 +208,7 @@ class ConfigCommandTests(unittest.TestCase):
                     else:
                         self.assets.assert_not_called()
                     if args[0] == "--stop":
-                        self.stop.assert_called_once_with("psyduck")
+                        self.stop.assert_called_once_with("thor")
                     else:
                         self.stop.assert_not_called()
                     self.assert_no_launch()

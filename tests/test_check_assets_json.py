@@ -109,13 +109,13 @@ class CheckAssetsJsonTests(unittest.TestCase):
         app.mkdir()
         shutil.copyfile(PROJECT / "main.py", app / "main.py")
         assets = shutil.copytree(PROJECT / "assets", app / "assets")
-        (assets / "pikachu.gif").unlink()
-        (assets / "bulbasaur_back.gif").write_bytes(b"not an image")
+        (assets / "ironman.gif").unlink()
+        (assets / "captainamerica_back.gif").write_bytes(b"not an image")
 
         result = self.cli("--check-assets", "--json", project=app)
         errors = self.assert_report(result, invalid=2)
         self.assertEqual([entry["asset"] for entry in errors], [
-            "bulbasaur_back.gif", "pikachu.gif",
+            "captainamerica_back.gif", "ironman.gif",
         ], result)
         self.assertRegex(
             errors[0]["error"],
@@ -131,7 +131,7 @@ class CheckAssetsJsonTests(unittest.TestCase):
     def test_headless_without_desktop_imports_preserves_pid_state(self):
         pids = self.state / "poke-deskbuddy" / "pids"
         pids.mkdir(parents=True)
-        marker = pids / "pikachu.fixture.pid"
+        marker = pids / "ironman.fixture.pid"
         sentinel = b"not a process ID\n"
         marker.write_bytes(sentinel)
         before = set(self.state.rglob("*"))

@@ -33,14 +33,16 @@ if TYPE_CHECKING:
     from pet_animations import Pose
 
 POKEMON = {
-    "pikachu": ("pikachu.gif", "pikachu_back.gif"),
-    "bulbasaur": ("bulbasaur.gif", "bulbasaur_back.gif"),
-    "charmander": ("charmander.gif", "charmander_back.gif"),
-    "jigglypuff": ("jigglypuff.gif", "jigglypuff_back.gif"),
-    "psyduck": ("psyduck.gif", "psyduck_back.gif"),
-    "snorlax": ("snorlax.gif", "snorlax_back.gif"),
-    "meowth": ("meowth.gif", "meowth_back.gif"),
-    "squirtle": ("squirtle.gif", "squirtle_back.gif"),
+    "ironman": ("ironman.gif", "ironman_back.gif"),
+    "captainamerica": ("captainamerica.gif", "captainamerica_back.gif"),
+    "thor": ("thor.gif", "thor_back.gif"),
+    "hulk": ("hulk.gif", "hulk_back.gif"),
+    "spiderman": ("spiderman.gif", "spiderman_back.gif"),
+    "blackwidow": ("blackwidow.gif", "blackwidow_back.gif"),
+    "hawkeye": ("hawkeye.gif", "hawkeye_back.gif"),
+    "doctorstrange": ("doctorstrange.gif", "doctorstrange_back.gif"),
+    "blackpanther": ("blackpanther.gif", "blackpanther_back.gif"),
+    "scarletwitch": ("scarletwitch.gif", "scarletwitch_back.gif"),
     "mario": ("mario.gif", "mario_back.gif", "mario_dance.gif", "mario_jump.gif"),
     "luigi": ("luigi.gif", "luigi_back.gif", "luigi_dance.gif", "luigi_jump.gif"),
     "dexter": ("dexter.gif", "dexter_back.gif"),
@@ -50,15 +52,44 @@ POKEBALL_FILE = "poke-ball.png"
 
 # Keep these command names as requested, including their spelling.
 COMMAND_POKEMON = {
-    "spawn-pikachu": "pikachu",
-    "spawn-jigglypuff": "jigglypuff",
-    "spawn-bulbasaur": "bulbasaur",
-    "spawn-charmander": "charmander",
-    "spawn-psyduck": "psyduck",
-    "spawn-snorlax": "snorlax",
-    "spawn-snoarlax": "snorlax",
-    "spawn-meowth": "meowth",
-    "spawn-squirtle": "squirtle",
+    "spawn-ironman": "ironman",
+    "spawn-iron-man": "ironman",
+    "spwan-ironman": "ironman",
+    "spwan-iron-man": "ironman",
+    "spawn-captainamerica": "captainamerica",
+    "spawn-captain-america": "captainamerica",
+    "spawn-cap": "captainamerica",
+    "spwan-captainamerica": "captainamerica",
+    "spwan-captain-america": "captainamerica",
+    "spawn-thor": "thor",
+    "spwan-thor": "thor",
+    "spawn-hulk": "hulk",
+    "spwan-hulk": "hulk",
+    "spawn-spiderman": "spiderman",
+    "spawn-spider-man": "spiderman",
+    "spwan-spiderman": "spiderman",
+    "spwan-spider-man": "spiderman",
+    "spawn-blackwidow": "blackwidow",
+    "spawn-black-widow": "blackwidow",
+    "spwan-blackwidow": "blackwidow",
+    "spwan-black-widow": "blackwidow",
+    "spawn-hawkeye": "hawkeye",
+    "spawn-hawk-eye": "hawkeye",
+    "spwan-hawkeye": "hawkeye",
+    "spawn-doctorstrange": "doctorstrange",
+    "spawn-doctor-strange": "doctorstrange",
+    "spawn-drstrange": "doctorstrange",
+    "spawn-dr-strange": "doctorstrange",
+    "spwan-doctorstrange": "doctorstrange",
+    "spwan-doctor-strange": "doctorstrange",
+    "spawn-blackpanther": "blackpanther",
+    "spawn-black-panther": "blackpanther",
+    "spwan-blackpanther": "blackpanther",
+    "spwan-black-panther": "blackpanther",
+    "spawn-scarletwitch": "scarletwitch",
+    "spawn-scarlet-witch": "scarletwitch",
+    "spwan-scarletwitch": "scarletwitch",
+    "spwan-scarlet-witch": "scarletwitch",
     "spawn-mario": "mario",
     "spawn-luigi": "luigi",
     "spawn-lugie": "luigi",
@@ -66,15 +97,6 @@ COMMAND_POKEMON = {
     "spawn-johnnybravo": "johnnybravo",
     "spawn-johnny-bravo": "johnnybravo",
     "spawn-jhony-bravo": "johnnybravo",
-    "spwan-pikachu": "pikachu",
-    "spwan-giglipuff": "jigglypuff",
-    "spwan-bulbasaur": "bulbasaur",
-    "spwan-charmender": "charmander",
-    "spwan-psyduck": "psyduck",
-    "spwan-snorlax": "snorlax",
-    "spwan-snoarlax": "snorlax",
-    "spwan-meowth": "meowth",
-    "spwan-squirtle": "squirtle",
     "spwan-mario": "mario",
     "spwan-luigi": "luigi",
     "spwan-lugie": "luigi",
@@ -90,14 +112,12 @@ POKEBALL_SIZE = 44
 TICK_MS = 50
 
 # Per-character (canvas_size, base_sprite_size) overrides.
-# Psyduck and Charmander are smaller; Mario, Luigi, and Snorlax are larger than standard Pokemon;
+# Mario and Luigi are larger than standard heroes; Hulk is extra big;
 # Johnny Bravo remains the biggest widget.
 CHARACTER_WIDGET_SIZES = {
-    "psyduck": (110, 62),
-    "charmander": (110, 62),
     "mario": (154, 94),
     "luigi": (154, 94),
-    "snorlax": (172, 114),
+    "hulk": (172, 114),
     "johnnybravo": (192, 128),
 }
 
@@ -998,7 +1018,7 @@ def parse_args():
         nargs="?",
         default=None,
         choices=POKEMON,
-        help="Pokemon to launch (default: inferred from the command, or pikachu)",
+        help="Desktop buddy to launch (default: inferred from the command, or ironman)",
     )
     parser.add_argument(
         "--all",
@@ -1054,7 +1074,7 @@ def parse_args():
     if args.check_assets and (args.pokemon or args.all or args.interactive or args.stop):
         parser.error("--check-assets cannot be combined with a Pokemon name, --all, --interactive, or --stop")
     args.command_pokemon = command_pokemon
-    args.resolved_pokemon = args.pokemon or command_pokemon or "pikachu"
+    args.resolved_pokemon = args.pokemon or command_pokemon or "ironman"
     return args
 
 

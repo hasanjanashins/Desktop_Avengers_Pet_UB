@@ -12,7 +12,7 @@ from main import POKEMON
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "main.py"
-ACTIONS = ("--check-assets", "--stop", "--all", "--interactive", "pikachu")
+ACTIONS = ("--check-assets", "--stop", "--all", "--interactive", "ironman")
 GUARDED_ENTRYPOINT = dedent("""\
     import os
     import runpy
@@ -90,7 +90,7 @@ class ListPetsJsonTests(unittest.TestCase):
     def test_json_discovery_without_pillow_or_desktop_imports_preserves_state(self):
         pids = self.state / "poke-deskbuddy" / "pids"
         pids.mkdir(parents=True)
-        marker = pids / "pikachu.fixture.pid"
+        marker = pids / "ironman.fixture.pid"
         contents = b"existing state"
         marker.write_bytes(contents)
         before = list(self.state.rglob("*"))

@@ -128,7 +128,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_active_user_retreats_smoothly_to_top_border_when_closer(self):
         ctx = self.make_context(x=900.0, y=260.0)
         with patch.object(animations, "random", random.Random(42)):
-            director = animations.BehaviorDirector("pikachu", ctx)
+            director = animations.BehaviorDirector("ironman", ctx)
             director.set_user_active(True)
             self.assertEqual(ctx.behavior, "retreat_to_border")
             # Hover reactions must not interrupt retreating out of the workspace.
@@ -151,7 +151,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_active_user_retreats_smoothly_to_left_border_when_closer(self):
         ctx = self.make_context(x=240.0, y=720.0)
         with patch.object(animations, "random", random.Random(99)):
-            director = animations.BehaviorDirector("psyduck", ctx)
+            director = animations.BehaviorDirector("thor", ctx)
             director.set_user_active(True)
             self.assertEqual(ctx.behavior, "retreat_to_border")
 
@@ -172,7 +172,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_active_movement_stays_strictly_inside_top_and_left_5cm_band(self):
         ctx = self.make_context(x=30.0, y=30.0, left_max_x=61.0, top_max_y=61.0)
         with patch.object(animations, "random", random.Random(1234)):
-            director = animations.BehaviorDirector("charmander", ctx)
+            director = animations.BehaviorDirector("spiderman", ctx)
             director.set_user_active(True)
 
             visited_top_only = False
@@ -201,7 +201,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_idle_restores_full_screen_roaming(self):
         ctx = self.make_context(x=30.0, y=30.0, left_max_x=61.0, top_max_y=61.0)
         with patch.object(animations, "random", random.Random(7)):
-            director = animations.BehaviorDirector("pikachu", ctx)
+            director = animations.BehaviorDirector("ironman", ctx)
             director.set_user_active(True)
             self.assertTrue(ctx.active_border_constrained)
 
@@ -228,7 +228,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_dragged_outside_border_while_active_returns_to_border(self):
         ctx = self.make_context(x=30.0, y=30.0, left_max_x=61.0, top_max_y=61.0)
         with patch.object(animations, "random", random.Random(15)):
-            director = animations.BehaviorDirector("bulbasaur", ctx)
+            director = animations.BehaviorDirector("captainamerica", ctx)
             director.set_user_active(True)
             # Simulate user dragging pet to center in interactive mode.
             ctx.x, ctx.y = 500.0, 400.0
@@ -238,7 +238,7 @@ class ActiveBorderBehaviorTests(unittest.TestCase):
     def test_reduced_motion_remains_static_when_active(self):
         ctx = self.make_context(x=500.0, y=400.0)
         cfg = dict(pet_config.default_config(), reduced_motion=True)
-        director = animations.BehaviorDirector("snorlax", ctx, config=cfg)
+        director = animations.BehaviorDirector("hulk", ctx, config=cfg)
         director.set_user_active(True)
         pose = director.step()
         self.assertEqual((ctx.x, ctx.y), (500.0, 400.0))
@@ -314,7 +314,7 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.object(main, "composite_pose_image", Mock()))
             stack.enter_context(patch.object(main, "pil_to_pixbuf", Mock()))
             border_cfg = dict(pet_config.default_config(), active_border_enabled=True)
-            main.run_pet_window("pikachu", config=border_cfg)
+            main.run_pet_window("ironman", config=border_cfg)
 
         self.assertEqual(len(captured_ctx), 1)
         ctx = captured_ctx[0]
@@ -390,7 +390,7 @@ class OverlayActivityIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.object(main, "load_pil_frames", Mock(return_value=frames)))
             stack.enter_context(patch.object(main, "composite_pose_image", Mock()))
             stack.enter_context(patch.object(main, "pil_to_pixbuf", Mock()))
-            main.run_pet_window("pikachu")
+            main.run_pet_window("ironman")
 
         self.assertEqual(len(captured_ctx), 1)
         ctx = captured_ctx[0]

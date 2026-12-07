@@ -22,31 +22,54 @@ ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 
 
 class NewPokemonCatalogTests(unittest.TestCase):
-    def test_meowth_and_squirtle_are_registered_with_commands_and_personalities(self):
-        self.assertNotIn("mew", main.POKEMON)
-        for name in ("meowth", "squirtle"):
-            with self.subTest(pokemon=name):
+    def test_avengers_are_registered_with_commands_personalities_and_transparent_gifs(self):
+        for removed in ("pikachu", "bulbasaur", "charmander", "jigglypuff", "psyduck", "snorlax", "meowth", "squirtle"):
+            self.assertNotIn(removed, main.POKEMON)
+        avengers = (
+            "ironman",
+            "captainamerica",
+            "thor",
+            "hulk",
+            "spiderman",
+            "blackwidow",
+            "hawkeye",
+            "doctorstrange",
+            "blackpanther",
+            "scarletwitch",
+        )
+        for name in avengers:
+            with self.subTest(avenger=name):
                 self.assertIn(name, main.POKEMON)
                 front, back = main.POKEMON[name]
-                self.assertTrue((ASSETS_DIR / front).is_file())
-                self.assertTrue((ASSETS_DIR / back).is_file())
+                for fn in (front, back):
+                    path = ASSETS_DIR / fn
+                    self.assertTrue(path.is_file(), f"missing {fn}")
+                    with Image.open(path) as im:
+                        self.assertEqual(im.format, "GIF")
+                        frames = [f.convert("RGBA") for f in ImageSequence.Iterator(im)]
+                    self.assertGreaterEqual(len(frames), 3, f"{fn} should be animated")
+                    alpha = frames[0].getchannel("A")
+                    has_transparent = any(a < 128 for a in alpha.getdata())
+                    self.assertTrue(has_transparent, f"{fn} should have transparent background")
                 self.assertEqual(main.COMMAND_POKEMON[f"spawn-{name}"], name)
                 self.assertEqual(main.COMMAND_POKEMON[f"spwan-{name}"], name)
                 self.assertIn(name, animations.PERSONALITY_WEIGHTS)
 
     def test_pokemon_signature_powers_trigger_on_mouse_direction_change(self):
         expected_powers = {
-            "pikachu": "lightning",
-            "charmander": "fireball",
-            "meowth": "scratch",
-            "snorlax": "snore",
-            "squirtle": "watergun",
-            "psyduck": "psyduck_cry",
-            "bulbasaur": "razor_leaf",
-            "jigglypuff": "sing",
+            "ironman": "repulsor",
+            "captainamerica": "shield_throw",
+            "thor": "mjolnir_thunder",
+            "hulk": "hulk_smash",
+            "spiderman": "web_shot",
+            "blackwidow": "widow_bite",
+            "hawkeye": "arrow_volley",
+            "doctorstrange": "eldritch_magic",
+            "blackpanther": "vibranium_slash",
+            "scarletwitch": "chaos_magic",
         }
         for name, expected_emote in expected_powers.items():
-            with self.subTest(pokemon=name):
+            with self.subTest(avenger=name):
                 ctx = animations.MotionContext(300.0, 300.0, 0.0, 0.0, 1200.0, 800.0)
                 with patch.object(animations, "random", random.Random(55)):
                     director = animations.BehaviorDirector(name, ctx)
@@ -56,15 +79,18 @@ class NewPokemonCatalogTests(unittest.TestCase):
                         director.pick_next_behavior()
 
                     # Mouse nudge triggers signature power move before running in the new direction.
-                    px = (ctx.x + 64.0) - 35.0
-                    py = ctx.y + 64.0
-                    self.assertTrue(director.evade_pointer(px, py, canvas_size=128.0))
+                    canvas_sz, sprite_sz = main.get_widget_dimensions(name)
+                    px = (ctx.x + canvas_sz * 0.5) - 35.0
+                    py = ctx.y + canvas_sz * 0.5
+                    self.assertTrue(director.evade_pointer(px, py, canvas_size=float(canvas_sz)))
                     self.assertEqual(ctx.behavior, "power_move")
                     pose = director.step()
                     self.assertEqual(pose.emote, expected_emote)
                     frames = main.load_pil_frames(str(ASSETS_DIR / main.POKEMON[name][0]))
-                    canvas = main.composite_pose_image(frames[0][0], pose)
-                    self.assertEqual(canvas.size, (main.CANVAS_SIZE, main.CANVAS_SIZE))
+                    canvas = main.composite_pose_image(
+                        frames[0][0], pose, target_base=sprite_sz, canvas_size=canvas_sz
+                    )
+                    self.assertEqual(canvas.size, (canvas_sz, canvas_sz))
 
                     # Finishing power_move transitions immediately into running away (evade_pointer).
                     for _ in range(animations.MOUSE_REACTION_TICKS["power_move"] - 1):
@@ -158,24 +184,23 @@ class NewPokemonCatalogTests(unittest.TestCase):
                     self.assertEqual(ctx.behavior, "evade_pointer")
                     self.assertLess(ctx.dx, 0.0)
 
-    def test_squirtle_front_sprite_has_black_specs_across_frames(self):
-        with Image.open(ASSETS_DIR / "squirtle.gif") as im:
+    def test_ironman_front_sprite_has_arc_reactor_glow_across_frames(self):
+        with Image.open(ASSETS_DIR / "ironman.gif") as im:
             frames = [f.convert("RGBA") for f in ImageSequence.Iterator(im)]
-        self.assertGreaterEqual(len(frames), 20)
-        # Every frame should contain crisp dark sunglasses pixels in the eye band (rows 6..16).
+        self.assertGreaterEqual(len(frames), 8)
         for idx, frame in enumerate(frames):
             px = frame.load()
-            w, _ = frame.size
-            dark_eye_band = sum(
+            w, h = frame.size
+            cyan_pixels = sum(
                 1
-                for y in range(6, 17)
-                for x in range(3, min(w, 23))
-                if px[x, y][3] >= 128 and px[x, y][0] < 40 and px[x, y][1] < 40 and px[x, y][2] < 48
+                for y in range(h)
+                for x in range(w)
+                if px[x, y][3] >= 128 and px[x, y][2] > 200 and px[x, y][1] > 180 and px[x, y][0] < 160
             )
             self.assertGreaterEqual(
-                dark_eye_band,
-                25,
-                f"frame {idx} missing expected black sunglasses pixels",
+                cyan_pixels,
+                2,
+                f"frame {idx} missing Iron Man cyan arc reactor pixels",
             )
 
 
@@ -195,7 +220,7 @@ class PointerAvoidanceTests(unittest.TestCase):
 
     def test_moves_away_from_nearby_pointer_in_full_screen_mode(self):
         ctx = self.make_context(x=600.0, y=500.0)
-        director = animations.BehaviorDirector("meowth", ctx)
+        director = animations.BehaviorDirector("spiderman", ctx)
         # Place pointer to the upper-left of pet center (664, 564).
         px, py = 620.0, 520.0
         before_dist = math.hypot((ctx.x + 64.0) - px, (ctx.y + 64.0) - py)
@@ -213,14 +238,14 @@ class PointerAvoidanceTests(unittest.TestCase):
 
     def test_ignores_far_pointer(self):
         ctx = self.make_context(x=600.0, y=500.0)
-        director = animations.BehaviorDirector("pikachu", ctx)
+        director = animations.BehaviorDirector("ironman", ctx)
         before_behavior = ctx.behavior
         self.assertFalse(director.evade_pointer(100.0, 100.0, canvas_size=128.0))
         self.assertEqual(ctx.behavior, before_behavior)
 
     def test_evade_in_active_top_band_stays_strictly_inside_5cm_border(self):
         ctx = self.make_context(x=500.0, y=30.0, left_max_x=61.0, top_max_y=61.0)
-        director = animations.BehaviorDirector("squirtle", ctx)
+        director = animations.BehaviorDirector("thor", ctx)
         director.set_user_active(True)
         self.assertTrue(ctx.active_border_constrained)
 
@@ -241,7 +266,7 @@ class PointerAvoidanceTests(unittest.TestCase):
 
     def test_evade_in_active_left_band_stays_strictly_inside_5cm_border(self):
         ctx = self.make_context(x=25.0, y=420.0, left_max_x=61.0, top_max_y=61.0)
-        director = animations.BehaviorDirector("meowth", ctx)
+        director = animations.BehaviorDirector("blackpanther", ctx)
         director.set_user_active(True)
 
         # Pointer approaches from right-above pet center (89, 484) -> must flee downward along left band!
@@ -279,18 +304,18 @@ class PointerAvoidanceTests(unittest.TestCase):
             with self.subTest(disabled_flag=flag):
                 ctx = self.make_context(x=500.0, y=400.0)
                 cfg = dict(pet_config.default_config(), **{flag: False})
-                director = animations.BehaviorDirector("squirtle", ctx, config=cfg)
+                director = animations.BehaviorDirector("captainamerica", ctx, config=cfg)
                 self.assertFalse(director.evade_pointer(564.0, 464.0, canvas_size=128.0))
 
         ctx = self.make_context(x=500.0, y=400.0)
         cfg = dict(pet_config.default_config(), reduced_motion=True)
-        director = animations.BehaviorDirector("squirtle", ctx, config=cfg)
+        director = animations.BehaviorDirector("captainamerica", ctx, config=cfg)
         self.assertFalse(director.evade_pointer(564.0, 464.0, canvas_size=128.0))
 
     def test_does_not_interrupt_retreat_to_border(self):
         ctx = self.make_context(x=700.0, y=500.0, left_max_x=61.0, top_max_y=61.0)
         with patch.object(animations, "random", random.Random(3)):
-            director = animations.BehaviorDirector("meowth", ctx)
+            director = animations.BehaviorDirector("hawkeye", ctx)
             director.set_user_active(True)
             self.assertEqual(ctx.behavior, "retreat_to_border")
             self.assertFalse(director.evade_pointer(764.0, 564.0, canvas_size=128.0))
@@ -392,7 +417,7 @@ class WaylandAndHiDPIDodgeTests(unittest.TestCase):
             stack.enter_context(patch.object(main, "load_pil_frames", Mock(return_value=frames)))
             stack.enter_context(patch.object(main, "composite_pose_image", Mock()))
             stack.enter_context(patch.object(main, "pil_to_pixbuf", Mock()))
-            main.run_pet_window("squirtle")
+            main.run_pet_window("spiderman")
 
         # Must connect motion-notify-event without connecting interactive click/enter/leave handlers
         self.assertIn("motion-notify-event", connected)

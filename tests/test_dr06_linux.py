@@ -83,7 +83,7 @@ class LinuxConfigTests(unittest.TestCase):
                 stack.enter_context(patch.object(animations, name, replacement, create=True))
                 if hasattr(main, name):
                     stack.enter_context(patch.object(main, name, replacement))
-            main.run_pet_window("pikachu", **kwargs)
+            main.run_pet_window("ironman", **kwargs)
 
         self.assertGreaterEqual(director.step.call_count, 3)
         self.assertIn(50, intervals)

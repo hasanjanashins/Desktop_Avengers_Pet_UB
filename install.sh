@@ -53,32 +53,22 @@ REQUESTED_PYTHON="${PYTHON_BIN:-}"
 PYTHON_CMD=""
 
 ALIASES=(
-    spawn-pikachu spwan-pikachu
-    spawn-bulbasaur spwan-bulbasaur
-    spawn-jigglypuff spwan-jigglypuff spwan-giglipuff
-    spawn-charmander spwan-charmander spwan-charmender
-    spawn-psyduck spwan-psyduck
-    spawn-snorlax spwan-snorlax spawn-snoarlax spwan-snoarlax
-    spawn-meowth spwan-meowth
-    spawn-squirtle spwan-squirtle
+    spawn-ironman spawn-iron-man spwan-ironman spwan-iron-man
+    spawn-captainamerica spawn-captain-america spawn-cap spwan-captainamerica spwan-captain-america
+    spawn-thor spwan-thor
+    spawn-hulk spwan-hulk
+    spawn-spiderman spawn-spider-man spwan-spiderman spwan-spider-man
+    spawn-blackwidow spawn-black-widow spwan-blackwidow spwan-black-widow
+    spawn-hawkeye spawn-hawk-eye spwan-hawkeye
+    spawn-doctorstrange spawn-doctor-strange spawn-drstrange spawn-dr-strange spwan-doctorstrange spwan-doctor-strange
+    spawn-blackpanther spawn-black-panther spwan-blackpanther spwan-black-panther
+    spawn-scarletwitch spawn-scarlet-witch spwan-scarletwitch spwan-scarlet-witch
     spawn-mario spwan-mario
     spawn-luigi spwan-luigi spawn-lugie spwan-lugie
     spawn-dexter spwan-dexter
     spawn-johnnybravo spwan-johnnybravo spawn-johnny-bravo spwan-johnny-bravo spawn-jhony-bravo spwan-jhony-bravo
     spawn-all spwan-all
     stop-pokemon stop-all
-)
-
-# Bash 3.2 compatible name:pokedex_id pairs (no associative arrays).
-SPRITE_SPECS=(
-    pikachu:25
-    bulbasaur:1
-    charmander:4
-    jigglypuff:39
-    psyduck:54
-    snorlax:143
-    meowth:52
-    squirtle:7
 )
 
 log()  { printf '[PokeDeskBuddy] %s\n' "$*"; }
@@ -326,38 +316,18 @@ setup_macos_runtime() {
 }
 
 ensure_assets() {
-    log "Verifying Pokemon front & back sprite assets..."
+    log "Verifying bundled Avengers & classic character sprite assets..."
     mkdir -p "$ASSETS_DIR"
 
-    local base_url="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated"
-    local back_base_url="$base_url/back"
     local ball_url="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
-
-    local spec name dex_id file back_file
-    for spec in "${SPRITE_SPECS[@]}"; do
-        name="${spec%%:*}"
-        dex_id="${spec##*:}"
-
-        file="$ASSETS_DIR/${name}.gif"
-        if [[ ! -s "$file" ]]; then
-            command -v curl >/dev/null 2>&1 || die "Missing $file and curl is not installed."
-            log "Downloading missing sprite: ${name}.gif"
-            curl -fsSL "$base_url/${dex_id}.gif" -o "$file"
-        fi
-
-        back_file="$ASSETS_DIR/${name}_back.gif"
-        if [[ ! -s "$back_file" ]]; then
-            command -v curl >/dev/null 2>&1 || die "Missing $back_file and curl is not installed."
-            log "Downloading missing 3D back sprite: ${name}_back.gif"
-            curl -fsSL "$back_base_url/${dex_id}.gif" -o "$back_file"
-        fi
-    done
-
     if [[ ! -s "$ASSETS_DIR/poke-ball.png" ]]; then
         command -v curl >/dev/null 2>&1 || die "Missing $ASSETS_DIR/poke-ball.png and curl is not installed."
         log "Downloading missing sprite: poke-ball.png"
         curl -fsSL "$ball_url" -o "$ASSETS_DIR/poke-ball.png"
     fi
+
+    "$PYTHON_CMD" "$PROJECT_DIR/main.py" --check-assets \
+        || die "Bundled asset check failed. Ensure all sprites in assets/ are complete."
 }
 
 write_entrypoints() {
@@ -431,20 +401,22 @@ case "$cmd" in
         fi
         exec "$exe" --stop
         ;;
-    spawn-pikachu|spwan-pikachu) pokemon=pikachu ;;
-    spawn-bulbasaur|spwan-bulbasaur) pokemon=bulbasaur ;;
-    spawn-jigglypuff|spwan-jigglypuff|spwan-giglipuff) pokemon=jigglypuff ;;
-    spawn-charmander|spwan-charmander|spwan-charmender) pokemon=charmander ;;
-    spawn-psyduck|spwan-psyduck) pokemon=psyduck ;;
-    spawn-snorlax|spwan-snorlax|spawn-snoarlax|spwan-snoarlax) pokemon=snorlax ;;
-    spawn-meowth|spwan-meowth) pokemon=meowth ;;
-    spawn-squirtle|spwan-squirtle) pokemon=squirtle ;;
+    spawn-ironman|spawn-iron-man|spwan-ironman|spwan-iron-man) pokemon=ironman ;;
+    spawn-captainamerica|spawn-captain-america|spawn-cap|spwan-captainamerica|spwan-captain-america) pokemon=captainamerica ;;
+    spawn-thor|spwan-thor) pokemon=thor ;;
+    spawn-hulk|spwan-hulk) pokemon=hulk ;;
+    spawn-spiderman|spawn-spider-man|spwan-spiderman|spwan-spider-man) pokemon=spiderman ;;
+    spawn-blackwidow|spawn-black-widow|spwan-blackwidow|spwan-black-widow) pokemon=blackwidow ;;
+    spawn-hawkeye|spawn-hawk-eye|spwan-hawkeye) pokemon=hawkeye ;;
+    spawn-doctorstrange|spawn-doctor-strange|spawn-drstrange|spawn-dr-strange|spwan-doctorstrange|spwan-doctor-strange) pokemon=doctorstrange ;;
+    spawn-blackpanther|spawn-black-panther|spwan-blackpanther|spwan-black-panther) pokemon=blackpanther ;;
+    spawn-scarletwitch|spawn-scarlet-witch|spwan-scarletwitch|spwan-scarlet-witch) pokemon=scarletwitch ;;
     spawn-mario|spwan-mario) pokemon=mario ;;
     spawn-luigi|spwan-luigi|spawn-lugie|spwan-lugie) pokemon=luigi ;;
     spawn-dexter|spwan-dexter) pokemon=dexter ;;
     spawn-johnnybravo|spwan-johnnybravo|spawn-johnny-bravo|spwan-johnny-bravo|spawn-jhony-bravo|spwan-jhony-bravo) pokemon=johnnybravo ;;
     spawn-all|spwan-all) pokemon=--all ;;
-    launch.sh) pokemon="${1:-pikachu}"; [[ $# -eq 0 ]] || shift ;;
+    launch.sh) pokemon="${1:-ironman}"; [[ $# -eq 0 ]] || shift ;;
     *) echo "Unknown Pokemon command: $cmd" >&2; exit 2 ;;
 esac
 
@@ -531,12 +503,13 @@ Reload your shell PATH (first time only):
   $reload_cmd
 
 Available commands:
-  spawn-pikachu     spawn-bulbasaur   spawn-charmander
-  spawn-jigglypuff  spawn-psyduck     spawn-snorlax
-  spawn-meowth      spawn-squirtle    spawn-mario
-  spawn-luigi       spawn-dexter      spawn-johnnybravo
-  spawn-all         (launches all 12 buddies at once)
-  stop-pokemon      (stops all running buddies, or 'stop-pokemon psyduck')
+  spawn-ironman     spawn-captainamerica  spawn-thor
+  spawn-hulk        spawn-spiderman       spawn-blackwidow
+  spawn-hawkeye     spawn-doctorstrange   spawn-blackpanther
+  spawn-scarletwitch spawn-mario          spawn-luigi
+  spawn-dexter      spawn-johnnybravo
+  spawn-all         (launches all 14 buddies at once)
+  stop-pokemon      (stops all running buddies, or 'stop-pokemon ironman')
   stop-all          (stops all running buddies)
 
 By default, pets render as pure transparent floating sprites (zero window
@@ -544,8 +517,8 @@ outline or titlebar) that stay always on top, never steal focus, react
 playfully to cursor hovers, and let clicks & scrolling pass straight through.
 
 Optional flags:
-  spawn-psyduck --interactive   Enable dragging, hover-pause, double-click Poke Ball, and close badge
-  spawn-psyduck --debug         Run in the foreground with logs in terminal
+  spawn-ironman --interactive   Enable dragging, hover-pause, double-click Poke Ball, and close badge
+  spawn-ironman --debug         Run in the foreground with logs in terminal
 
 Runtime logs:
   $STATE_DIR
